@@ -10,7 +10,6 @@ import Contact from '@/components/Contact';
 import Sidebar from '@/components/Sidebar';
 import LoadingScreen from '@/components/LoadingScreen';
 import Footer from '@/components/Footer';
-import ThreeBackground from '@/components/ThreeBackground';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -21,7 +20,6 @@ export default function Home() {
 
   return (
     <>
-      <ThreeBackground />
       <AnimatePresence mode="wait">
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       </AnimatePresence>

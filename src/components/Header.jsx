@@ -237,7 +237,7 @@ export default function Header() {
               <motion.div key={item.name} variants={itemVariants}>
                 <button
                   onClick={() => handleNavClick(item.href)}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 group relative overflow-hidden ${
+                  className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 group relative overflow-hidden cursor-pointer ${
                     activeSection === item.href
                       ? 'text-green-400 bg-green-500/10'
                       : 'text-white hover:text-green-400 hover:bg-green-500/10'
@@ -321,7 +321,7 @@ export default function Header() {
                 <motion.div key={item.name} variants={mobileItemVariants}>
                   <button
                     onClick={() => handleNavClick(item.href)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
                       activeSection === item.href
                         ? 'bg-green-500/20 text-white border border-green-500/40'
                         : 'text-white hover:bg-green-500/10 hover:text-green-400'

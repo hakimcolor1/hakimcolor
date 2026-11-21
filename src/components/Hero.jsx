@@ -231,7 +231,7 @@ export default function Hero() {
               link.target = '_blank';
               link.click();
             }}
-            className="flex-1 sm:flex-none h-12 sm:h-14 px-5 sm:px-8 rounded-full bg-green-500 hover:bg-green-600 text-white font-title font-bold text-sm sm:text-base shadow-lg shadow-green-500/25 flex items-center justify-center gap-2 transition-colors"
+            className="flex-1 sm:flex-none h-12 sm:h-14 px-5 sm:px-8 rounded-full bg-green-500 hover:bg-green-600 text-white font-title font-bold text-sm sm:text-base shadow-lg shadow-green-500/25 flex items-center justify-center gap-2 transition-colors cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -244,7 +244,7 @@ export default function Hero() {
                 .getElementById('contact')
                 ?.scrollIntoView({ behavior: 'smooth' })
             }
-            className="flex-1 sm:flex-none h-12 sm:h-14 px-5 sm:px-8 rounded-full border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-white font-title font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-none h-12 sm:h-14 px-5 sm:px-8 rounded-full border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-white font-title font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
