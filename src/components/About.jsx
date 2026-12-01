@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   FaHtml5,
@@ -40,6 +41,15 @@ import {
   MdLocationOn,
   MdQuestionAnswer,
   MdPayment,
+  MdRocketLaunch,
+  MdGroups,
+  MdLightbulb,
+  MdSchedule,
+  MdAutoAwesome,
+  MdVerified,
+  MdArrowOutward,
+  MdTravelExplore,
+  MdCode,
 } from 'react-icons/md';
 import { TbBrandNextjs, TbBrandVscode, TbCircleLetterN } from 'react-icons/tb';
 import { IoChevronDown } from 'react-icons/io5';
@@ -122,32 +132,49 @@ export default function About() {
   );
 }
 
+/* ── Bento card with mouse-follow spotlight ── */
+function BentoCard({ className = '', children, delay = 0 }) {
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  return (
+    <motion.div
+      onMouseMove={onMove}
+      className={`group relative overflow-hidden rounded-3xl border border-slate-800 bg-[#111111] p-6 lg:p-7 transition-colors duration-300 hover:border-green-500/40 ${className}`}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(34,197,94,0.12), transparent 60%)',
+        }}
+      />
+      <div className="relative z-10 h-full">{children}</div>
+    </motion.div>
+  );
+}
+
+function CardLabel({ children }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-green-400 font-semibold mb-4">
+      <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+      {children}
+    </span>
+  );
+}
+
 function AboutMe() {
   const infoItems = [
-    {
-      label: 'Name',
-      value: 'Muhammad Azizul Hakim',
-      icon: MdPerson,
-      color: 'text-green-400',
-    },
-    {
-      label: 'Email',
-      value: 'hakimcolor777@gmail.com',
-      icon: MdEmail,
-      color: 'text-violet-400',
-    },
-    {
-      label: 'Experience',
-      value: '2+ years experience',
-      icon: MdWork,
-      color: 'text-white',
-    },
-    {
-      label: 'Location',
-      value: 'Jashore, Khulna, Bangladesh',
-      icon: MdLocationOn,
-      color: 'text-green-500',
-    },
+    { label: 'Name', value: 'Muhammad Azizul Hakim', icon: MdPerson, color: '#22c55e' },
+    { label: 'Email', value: 'hakimcolor777@gmail.com', icon: MdEmail, color: '#EA4335', href: 'mailto:hakimcolor777@gmail.com' },
+    { label: 'Experience', value: '2+ years', icon: MdWork, color: '#f59e0b' },
+    { label: 'Location', value: 'Jashore, Khulna, Bangladesh', icon: MdLocationOn, color: '#38bdf8' },
   ];
 
   const languages = [
@@ -157,136 +184,230 @@ function AboutMe() {
     { name: 'Urdu', level: 'Basic', bar: 30 },
   ];
 
+  const process = [
+    { step: '01', title: 'Discover', desc: 'Understand your goals, users and requirements.', icon: MdLightbulb },
+    { step: '02', title: 'Design & Build', desc: 'Clean UI, solid APIs, scalable database design.', icon: MdCode },
+    { step: '03', title: 'Launch & Support', desc: 'Deploy, optimise for speed & SEO, then iterate.', icon: MdRocketLaunch },
+  ];
+
+  const values = [
+    { label: 'Clean Code', icon: MdAutoAwesome },
+    { label: 'On-time Delivery', icon: MdSchedule },
+    { label: 'Clear Communication', icon: MdGroups },
+    { label: 'Continuous Learning', icon: MdMenuBook },
+    { label: 'Bug-free & Tested', icon: MdVerified },
+    { label: 'SEO-ready', icon: MdTravelExplore },
+  ];
+
+  const keywords = ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'REST APIs', 'JWT Auth'];
+
   return (
-    <motion.div className="space-y-6" variants={itemVariants}>
-      <SectionHeading green="About" white="Me" />
-      <motion.div
-        className="border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#121212]"
-        whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
-        transition={{ duration: 0.3 }}
-      >
-        {/* Top green accent line */}
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-green-500/50 rounded-t-2xl" />
-
+    <div className="space-y-10">
+      {/* heading + big statement */}
+      <div className="flex flex-col gap-6">
+        <span className="font-body text-xs uppercase tracking-[0.3em] text-slate-500">
+          (01) — Who I am
+        </span>
+        <SectionHeading green="About" white="Me" />
         <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10"
-          initial={{ opacity: 0, y: 20 }}
+          className="font-title font-bold text-white leading-[1.15] tracking-tight max-w-5xl"
+          style={{ fontSize: 'clamp(1.5rem, 3.4vw, 2.9rem)' }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          I&apos;m{' '}
-          <span className="text-white font-semibold">
-            Muhammad Azizul Hakim
+          I build digital products that are{' '}
+          <span className="text-green-400">fast</span>,{' '}
+          <span className="text-green-400">scalable</span> &amp; designed to{' '}
+          <span className="relative inline-block">
+            <span className="relative z-10">grow your business.</span>
+            <motion.span
+              className="absolute left-0 bottom-1 h-3 md:h-4 bg-green-500/30 rounded-sm"
+              initial={{ width: 0 }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
+            />
           </span>
-          , a Full Stack Developer with hands-on experience building scalable
-          and secure web applications using{' '}
-          <span className="text-green-400">
-            JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js,
-            MongoDB, PostgreSQL, and SQL
-          </span>
-          . I specialise in RESTful API development, JWT &amp; Firebase
-          Authentication, database design, and writing clean, production-ready
-          code.
         </motion.p>
+      </div>
 
-        <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10 mt-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          Whether it&apos;s a full-stack app, a REST API, or a polished
-          marketing site — I deliver fast, reliable, and maintainable solutions.
-          I&apos;m also a{' '}
-          <span className="text-green-400">WordPress Elementor Developer</span>,
-          building conversion-optimised, SEO-friendly websites with WooCommerce
-          integration.
-        </motion.p>
+      {/* bento grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-flow-row-dense gap-4 lg:gap-5">
+        {/* story */}
+        <BentoCard className="md:col-span-2" delay={0}>
+          <CardLabel>My story</CardLabel>
+          <p className="font-body text-slate-300 leading-relaxed text-base lg:text-lg">
+            I&apos;m <span className="text-white font-semibold">Muhammad Azizul Hakim</span>, a Full Stack
+            Developer who turns ideas into scalable, secure web applications. I specialise in{' '}
+            <span className="text-white">RESTful APIs</span>, <span className="text-white">JWT &amp; Firebase auth</span>,
+            database design and clean, production-ready code.
+          </p>
+          <p className="font-body text-slate-300 leading-relaxed text-base lg:text-lg mt-4">
+            Whether it&apos;s a full-stack app, an API or a polished marketing site, I deliver fast, reliable and
+            maintainable solutions. I&apos;m also a{' '}
+            <span className="text-green-400 font-semibold">WordPress Elementor Developer</span> building
+            conversion-focused, SEO-friendly sites with WooCommerce.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-6">
+            {keywords.map((k) => (
+              <span
+                key={k}
+                className="text-xs font-medium py-1 px-3 rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300 hover:border-green-500/50 hover:text-white transition-colors"
+              >
+                {k}
+              </span>
+            ))}
+          </div>
+        </BentoCard>
 
-        <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10 mt-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
-          I value clean code, continuous learning, and strong collaboration.
-          Search{' '}
-          <span className="text-green-400 font-semibold">
-            &quot;hakimcolor&quot;
-          </span>{' '}
-          on any platform and you&apos;ll find me!
-        </motion.p>
+        {/* photo card */}
+        <BentoCard className="!p-0 min-h-[340px]" delay={0.08}>
+          <div className="absolute inset-0">
+            <Image
+              src="/hakimcolor profile.png"
+              alt="Muhammad Azizul Hakim — Full Stack Developer from Bangladesh"
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover object-top grayscale-[35%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/30 to-transparent" />
+          </div>
+          <div className="absolute top-5 left-5 inline-flex items-center gap-2 py-1 px-3 rounded-full bg-black/60 backdrop-blur border border-green-500/40 text-[11px] font-semibold text-green-300">
+            <span className="relative flex w-2 h-2">
+              <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 animate-ping" />
+              <span className="relative inline-flex w-2 h-2 rounded-full bg-green-400" />
+            </span>
+            Open to work
+          </div>
+          <div className="absolute bottom-0 inset-x-0 p-6">
+            <p className="font-title text-2xl font-extrabold text-white">hakimcolor</p>
+            <p className="font-body text-sm text-slate-300 flex items-center gap-1.5 mt-1">
+              <MdLocationOn className="text-green-400" /> Based in Bangladesh · Works worldwide
+            </p>
+          </div>
+        </BentoCard>
 
-        {/* Info grid */}
-        <motion.div
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 relative z-10"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {infoItems.map((item) => (
-            <motion.div
-              key={item.label}
-              className="flex items-center gap-3 border-l-2 border-slate-700 pl-4"
-              variants={infoItemVariants}
-              whileHover={{
-                x: 5,
-                borderColor: '#22c55e',
-                transition: { duration: 0.2 },
-              }}
-            >
-              <item.icon className={`text-2xl ${item.color}`} />
-              <div className="flex flex-col">
-                <span className="font-body text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">
-                  {item.label}
-                </span>
-                <span className="font-body text-white font-medium">
-                  {item.value}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Languages */}
-        <motion.div
-          className="mt-8 relative z-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-        >
-          <h4 className="font-title text-sm uppercase tracking-widest text-slate-500 font-semibold mb-4">
-            Languages
-          </h4>
-          <div className="flex flex-col gap-3">
-            {languages.map((lang) => (
-              <div key={lang.name} className="flex items-center gap-4">
-                <span className="font-body text-sm font-medium w-24 text-green-400">
-                  {lang.name}
-                </span>
-                <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-green-500"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${lang.bar}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.7, ease: 'easeOut' }}
-                  />
+        {/* how I work */}
+        <BentoCard className="md:col-span-2" delay={0.05}>
+          <CardLabel>How I work</CardLabel>
+          <div className="grid sm:grid-cols-3 gap-5">
+            {process.map(({ step, title, desc, icon: Icon }, i) => (
+              <div key={step} className="relative">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="w-11 h-11 rounded-2xl bg-green-500/10 border border-green-500/30 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-green-400" />
+                  </span>
+                  <span className="font-title text-3xl font-extrabold text-slate-700 group-hover:text-slate-600 transition-colors">
+                    {step}
+                  </span>
+                  {i < process.length - 1 && (
+                    <span className="hidden sm:block flex-1 h-px bg-gradient-to-r from-green-500/40 to-transparent" />
+                  )}
                 </div>
-                <span className="font-body text-xs text-slate-500 w-28 text-right">
-                  {lang.level}
-                </span>
+                <h3 className="font-title text-lg font-bold text-white">{title}</h3>
+                <p className="font-body text-sm text-slate-400 leading-relaxed mt-1">{desc}</p>
               </div>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </BentoCard>
+
+        {/* languages */}
+        <BentoCard delay={0.1}>
+          <CardLabel>Languages</CardLabel>
+          <div className="flex flex-col gap-4">
+            {languages.map((lang, i) => (
+              <div key={lang.name}>
+                <div className="flex justify-between text-sm mb-1.5">
+                  <span className="font-body font-semibold text-white">{lang.name}</span>
+                  <span className="font-body text-xs text-slate-500">{lang.level}</span>
+                </div>
+                <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-green-600 to-green-400"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${lang.bar}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.3 + i * 0.1, ease: 'easeOut' }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </BentoCard>
+
+        {/* quick info */}
+        <BentoCard delay={0.05}>
+          <CardLabel>Quick info</CardLabel>
+          <div className="flex flex-col gap-3">
+            {infoItems.map(({ label, value, icon: Icon, color, href }) => {
+              const inner = (
+                <>
+                  <span
+                    className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ background: `${color}1a`, border: `1px solid ${color}40` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color }} />
+                  </span>
+                  <span className="flex flex-col min-w-0">
+                    <span className="font-body text-[10px] uppercase tracking-wider text-slate-500 font-semibold">{label}</span>
+                    <span className="font-body text-sm text-white font-medium truncate">{value}</span>
+                  </span>
+                </>
+              );
+              return href ? (
+                <a key={label} href={href} className="flex items-center gap-3 p-2 -m-2 rounded-xl hover:bg-slate-800/50 transition-colors">
+                  {inner}
+                </a>
+              ) : (
+                <div key={label} className="flex items-center gap-3">{inner}</div>
+              );
+            })}
+          </div>
+        </BentoCard>
+
+        {/* values */}
+        <BentoCard delay={0.1}>
+          <CardLabel>What I value</CardLabel>
+          <div className="grid grid-cols-2 gap-2.5">
+            {values.map(({ label, icon: Icon }) => (
+              <div
+                key={label}
+                className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-green-500/40 transition-colors"
+              >
+                <Icon className="w-4 h-4 text-green-400 shrink-0" />
+                <span className="font-body text-xs text-slate-200 leading-tight">{label}</span>
+              </div>
+            ))}
+          </div>
+        </BentoCard>
+
+        {/* CTA */}
+        <BentoCard className="md:col-span-2 lg:col-span-1 !bg-gradient-to-br from-green-500/15 via-[#111111] to-[#111111] !border-green-500/30" delay={0.15}>
+          <div className="flex flex-col h-full justify-between gap-6">
+            <div>
+              <CardLabel>Let&apos;s talk</CardLabel>
+              <p className="font-title text-2xl lg:text-[1.7rem] font-extrabold text-white leading-tight">
+                Have a project in mind? Let&apos;s build it{' '}
+                <span className="text-green-400">together.</span>
+              </p>
+              <p className="font-body text-sm text-slate-400 mt-3">
+                Search <span className="text-green-400 font-semibold">&quot;hakimcolor&quot;</span> on any platform and you&apos;ll find me.
+              </p>
+            </div>
+            <motion.button
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="self-start inline-flex items-center gap-2 py-3 px-6 rounded-full bg-green-500 hover:bg-green-400 text-black font-bold text-sm shadow-lg shadow-green-500/25 transition-colors"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+            >
+              Start a project <MdArrowOutward className="w-4 h-4" />
+            </motion.button>
+          </div>
+        </BentoCard>
+      </div>
+    </div>
   );
 }
 
