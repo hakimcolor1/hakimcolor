@@ -13,8 +13,7 @@ export default function TechMarquee() {
     <div className="mask-x relative overflow-hidden border-y border-white/[0.06] bg-white/[0.02] py-6">
       <ul className="marquee flex w-max gap-4" aria-label="Technologies I use">
         {row.map((name, i) => {
-          const [Icon] = TECH[name];
-          const color = '#22C55E';
+          const [Icon, color] = TECH[name];
           return (
             <li
               key={i}

@@ -5,15 +5,15 @@ import { MdEmail, MdLocationOn } from 'react-icons/md';
 import { SECTION, SectionHeader, BTN_PRIMARY, LiveDot } from './ui';
 
 const DETAILS = [
-  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#22C55E'],
-  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#22C55E'],
+  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#EA4335'],
+  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#25D366'],
   ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#22C55E'],
 ];
 
 const ELSEWHERE = [
   ['GitHub', 'https://github.com/hakimcolor1', FaGithub, '#FFFFFF'],
-  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', FaLinkedin, '#22C55E'],
-  ['Facebook', 'https://www.facebook.com/hakimcolorofficial', FaFacebook, '#22C55E'],
+  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', FaLinkedin, '#0A66C2'],
+  ['Facebook', 'https://www.facebook.com/hakimcolorofficial', FaFacebook, '#1877F2'],
 ];
 
 const INPUT =
