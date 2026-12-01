@@ -22,6 +22,7 @@ import {
   SiTypescript,
   SiNextdotjs,
   SiPostgresql,
+  SiWordpress,
 } from 'react-icons/si';
 
 /* ── data ──────────────────────────────────────────── */
@@ -32,6 +33,7 @@ const STACK = [
   { label: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
   { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
   { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { label: 'WordPress', icon: SiWordpress, color: '#21759B' },
 ];
 const SOCIALS = [
   {
@@ -156,30 +158,25 @@ export default function Hero() {
           mobile: full-bleed (parent is 98% wide & centred)
           desktop: fills the content column beside the fixed sidebar */}
       <motion.div
-        className="relative overflow-hidden group w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0"
-        style={{ height: 'clamp(180px, 26vw, 340px)' }}
+        className="relative overflow-hidden group w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0 bg-[#060e1a]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-        >
+        {/* Banner — natural aspect ratio, full image visible, no crop */}
+        <div className="relative w-full" style={{ aspectRatio: '1050 / 350' }}>
           <Image
             src="/hakimcolor banner.jpeg"
             alt="Hakim banner"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.02]"
+            className="object-fill"
           />
-        </motion.div>
+        </div>
 
-        {/* very light fade only at the very bottom edge */}
-        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0b1120] to-transparent pointer-events-none" />
+        {/* bottom fade into page bg */}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1120] to-transparent pointer-events-none" />
         <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
 
         {/* Open to Work */}
