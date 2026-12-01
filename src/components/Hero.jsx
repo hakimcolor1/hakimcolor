@@ -23,17 +23,20 @@ import {
   SiNextdotjs,
   SiPostgresql,
   SiWordpress,
+  SiWoocommerce,
 } from 'react-icons/si';
+import HeroBanner from './HeroBanner';
 
 /* ── data ──────────────────────────────────────────── */
 const STACK = [
-  { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
-  { label: 'React', icon: FaReact, color: '#61DAFB' },
-  { label: 'Node.js', icon: FaNodeJs, color: '#68A063' },
+  { label: 'React.js', icon: FaReact, color: '#61DAFB' },
   { label: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
-  { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
   { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-  { label: 'WordPress', icon: SiWordpress, color: '#21759B' },
+  { label: 'Node.js', icon: FaNodeJs, color: '#68A063' },
+  { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
+  { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
+  { label: 'WordPress', icon: SiWordpress, color: '#3a9bd9' },
+  { label: 'WooCommerce', icon: SiWoocommerce, color: '#a46cd8' },
 ];
 const SOCIALS = [
   {
@@ -154,41 +157,14 @@ const fadeUp = (delay) => ({
 export default function Hero() {
   return (
     <section id="home" className="w-full pb-12 md:pb-20">
-      {/* ── BANNER ──
-          mobile: full-bleed (parent is 98% wide & centred)
-          desktop: fills the content column beside the fixed sidebar */}
+      {/* ── BANNER — coded, full bleed ── */}
       <motion.div
-        className="relative overflow-hidden group w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0 bg-[#060e1a]"
+        className="w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        {/* Banner — natural aspect ratio, full image visible, no crop */}
-        <div className="relative w-full" style={{ aspectRatio: '1050 / 350' }}>
-          <Image
-            src="/hakimcolor banner.jpeg"
-            alt="Hakim banner"
-            fill
-            priority
-            sizes="100vw"
-            className="object-fill"
-          />
-        </div>
-
-        {/* bottom fade into page bg */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1120] to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
-
-        {/* Open to Work */}
-        <motion.div
-          className="absolute top-3 right-3 md:top-4 md:right-6 flex items-center gap-1.5 py-1 px-3 md:py-1.5 md:px-4 rounded-full bg-[#0b1120]/80 backdrop-blur-md border border-green-500/50 text-[10px] md:text-xs font-bold text-green-400 shadow-lg shadow-green-500/20"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-        >
-          <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-400 animate-pulse" />
-          Open to Work
-        </motion.div>
+        <HeroBanner />
       </motion.div>
 
       {/* ── PROFILE + INFO ── */}
