@@ -102,7 +102,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-20 w-[95%] mx-auto" id="contact">
+    <section className="py-20 w-[95%] mx-auto overflow-x-clip" id="contact">
       <div className="h-px w-full bg-slate-800 mb-12"></div>
 
       <motion.div

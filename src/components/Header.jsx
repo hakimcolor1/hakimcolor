@@ -237,7 +237,9 @@ export default function Header() {
               <motion.div key={item.name} variants={itemVariants}>
                 <button
                   onClick={() => handleNavClick(item.href)}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 group relative overflow-hidden cursor-pointer ${
+                  title={item.name}
+                  aria-label={item.name}
+                  className={`px-2.5 lg:px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 group relative overflow-hidden cursor-pointer ${
                     activeSection === item.href
                       ? 'text-green-400 bg-green-500/10'
                       : 'text-white hover:text-green-400 hover:bg-green-500/10'
@@ -255,7 +257,7 @@ export default function Header() {
                       }`}
                     />
                   </motion.span>
-                  {item.name}
+                  <span className="hidden lg:inline">{item.name}</span>
                   {activeSection === item.href && (
                     <motion.div
                       className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-500"

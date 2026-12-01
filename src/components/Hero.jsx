@@ -153,42 +153,41 @@ export default function Hero() {
     <section id="home" className="relative w-full pb-10 md:pb-20">
       {/* ═══ DESKTOP ═══ */}
       <div className="hidden md:block">
-        {/* ── BANNER — full bleed, escapes any parent padding/width ── */}
+        {/* ── BANNER — edge to edge from the sidebar to the right edge of the viewport ── */}
         <motion.div
-          className="relative overflow-hidden"
-          style={{
-            height: 'clamp(220px, 30vw, 380px)',
-            width: '100vw',
-            position: 'relative',
-            left: '50%',
-            right: '50%',
-            marginLeft: '-50vw',
-            marginRight: '-50vw',
-          }}
+          className="relative overflow-hidden group w-full"
+          style={{ height: 'clamp(240px, 30vw, 420px)' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          {/* actual banner image */}
-          <Image
-            src="/hakimcolor banner.jpeg"
-            alt="Hakim Banner"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
+          {/* actual banner image — slow cinematic zoom-in on load */}
+          <motion.div
+            className="absolute inset-0"
+            initial={{ scale: 1.12 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Image
+              src="/hakimcolor banner.jpeg"
+              alt="Hakim Banner"
+              fill
+              priority
+              className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.03]"
+              sizes="100vw"
+            />
+          </motion.div>
 
           {/* layered overlays for depth */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/25 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/60 via-transparent to-transparent pointer-events-none" />
 
           {/* shimmer line at bottom */}
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
 
           {/* ── floating badge top-right ── */}
           <motion.div
-            className="absolute top-5 right-6 flex items-center gap-2 py-2 px-4 rounded-full bg-black/40 backdrop-blur-md border border-green-500/40 text-xs font-bold text-green-400"
+            className="absolute top-5 right-6 lg:right-10 flex items-center gap-2 py-2 px-4 rounded-full bg-[#0b1120]/80 backdrop-blur-md border border-green-500/50 text-xs font-bold text-green-400 shadow-lg shadow-green-500/20"
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
@@ -199,7 +198,7 @@ export default function Hero() {
 
           {/* ── floating location top-left ── */}
           <motion.div
-            className="absolute top-5 left-6 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-black/40 backdrop-blur-md border border-slate-600/40 text-xs text-slate-300"
+            className="absolute top-5 left-6 lg:left-10 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-black/40 backdrop-blur-md border border-slate-600/40 text-xs text-slate-300"
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
@@ -214,7 +213,7 @@ export default function Hero() {
           {/* Profile picture */}
           <motion.div
             className="absolute z-20"
-            style={{ top: 'clamp(-90px, -12vw, -110px)', left: 0 }}
+            style={{ top: 'clamp(-110px, -7vw, -80px)', left: 0 }}
             initial={{ opacity: 0, scale: 0.6, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{
@@ -386,32 +385,38 @@ export default function Hero() {
       </div>
 
       {/* ═══ MOBILE ═══ */}
-      <div className="md:hidden flex flex-col items-center text-center gap-4 pt-4 pb-4">
-        {/* banner — full bleed on mobile too */}
+      <div className="md:hidden flex flex-col items-center text-center gap-4 pb-4">
+        {/* banner — full bleed on mobile too (parent is 98% wide & centred) */}
         <motion.div
-          className="relative overflow-hidden"
+          className="relative"
           style={{
-            height: '180px',
+            height: 'clamp(160px, 42vw, 300px)',
             width: '100vw',
-            position: 'relative',
-            left: '50%',
-            right: '50%',
-            marginLeft: '-50vw',
-            marginRight: '-50vw',
+            marginLeft: 'calc(50% - 50vw)',
+            marginRight: 'calc(50% - 50vw)',
           }}
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.55 }}
         >
-          <Image
-            src="/hakimcolor banner.jpeg"
-            alt="Banner"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/20 to-transparent" />
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.div
+              className="absolute inset-0"
+              initial={{ scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src="/hakimcolor banner.jpeg"
+                alt="Banner"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="100vw"
+              />
+            </motion.div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/20 to-transparent" />
+          </div>
           {/* shimmer bottom */}
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
 
