@@ -11,18 +11,21 @@ const contactInfo = [
     label: 'Email',
     value: 'hakimcolor777@gmail.com',
     href: 'mailto:hakimcolor777@gmail.com',
+    color: '#EA4335',
   },
   {
     icon: FaWhatsapp,
     label: 'WhatsApp',
     value: '+880 1818 777 856',
     href: 'https://wa.me/8801818777856',
+    color: '#25D366',
   },
   {
     icon: MdLocationOn,
     label: 'Location',
     value: 'Dhaka, Bangladesh',
     href: null,
+    color: '#38BDF8',
   },
 ];
 
@@ -31,25 +34,25 @@ const socialLinks = [
     icon: FaGithub,
     label: 'GitHub',
     href: 'https://github.com/hakimcolor',
-    color: 'hover:text-white hover:bg-slate-700',
+    color: '#ffffff',
   },
   {
     icon: FaFacebook,
     label: 'Facebook',
     href: 'https://www.facebook.com/hakimcolorofficial',
-    color: 'hover:text-blue-400 hover:bg-blue-500/20',
+    color: '#1877F2',
   },
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
-    color: 'hover:text-sky-400 hover:bg-sky-500/20',
+    color: '#0A66C2',
   },
   {
     icon: FaWhatsapp,
     label: 'WhatsApp',
     href: 'https://wa.me/8801818777856',
-    color: 'hover:text-green-400 hover:bg-green-500/20',
+    color: '#25D366',
   },
 ];
 
@@ -111,6 +114,9 @@ export default function Contact() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
+        <span className="block font-body text-xs uppercase tracking-[0.3em] text-slate-500 mb-3">
+          (08) — Get in touch
+        </span>
         <motion.h2
           className="text-3xl md:text-5xl font-extrabold tracking-tight text-white flex items-center gap-3 mb-8"
           initial={{ opacity: 0, x: -20 }}
@@ -140,18 +146,29 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
+            <p className="font-title text-2xl md:text-3xl font-extrabold text-white leading-tight">
+              Let&apos;s build something{' '}
+              <span className="text-green-400">great together.</span>
+            </p>
             <p className="text-slate-300 text-lg leading-relaxed">
               Have a project in mind or want to collaborate? Feel free to reach
               out! I&apos;m always open to discussing new opportunities and
               ideas.
             </p>
+            <span className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-300">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-400" />
+              </span>
+              Usually replies within 24 hours
+            </span>
 
             {/* Contact Cards */}
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={info.label}
-                  className="bg-green-500/10 border border-green-500/25 rounded-xl p-4 flex items-center gap-4"
+                  className="glow-card bg-[#111111] border border-slate-800 hover:border-slate-600 transition-colors rounded-xl p-4 flex items-center gap-4"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -159,7 +176,12 @@ export default function Contact() {
                   whileHover={{ scale: 1.02, x: 5 }}
                 >
                   <motion.div
-                    className="w-12 h-12 rounded-xl bg-green-500/20 border border-green-500/20 flex items-center justify-center text-green-400"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                    style={{
+                      color: info.color,
+                      background: `${info.color}1a`,
+                      border: `1px solid ${info.color}40`,
+                    }}
                     whileHover={{ rotate: 10, scale: 1.1 }}
                     transition={{ type: 'spring', stiffness: 400 }}
                   >
@@ -202,7 +224,14 @@ export default function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-12 h-12 rounded-xl bg-surface-dark border border-slate-800 flex items-center justify-center text-slate-400 transition-all ${social.color}`}
+                    aria-label={social.label}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center transition-shadow hover:shadow-[0_0_20px_var(--sc)]"
+                    style={{
+                      color: social.color,
+                      background: `${social.color}14`,
+                      border: `1px solid ${social.color}40`,
+                      '--sc': `${social.color}55`,
+                    }}
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -223,7 +252,7 @@ export default function Contact() {
 
           {/* Contact Form */}
           <motion.div
-            className="bg-[#121212] border border-slate-800 rounded-2xl p-6 lg:p-8"
+            className="glow-card bg-[#111111] border border-slate-800 rounded-2xl p-6 lg:p-8"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

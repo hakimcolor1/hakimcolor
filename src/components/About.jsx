@@ -66,8 +66,14 @@ const infoItemVariants = {
   },
 };
 
-function SectionHeading({ green, white }) {
+function SectionHeading({ green, white, eyebrow }) {
   return (
+    <div className="flex flex-col gap-3">
+    {eyebrow && (
+      <span className="font-body text-xs uppercase tracking-[0.3em] text-slate-500">
+        {eyebrow}
+      </span>
+    )}
     <motion.h2
       className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3"
       initial={{ opacity: 0, x: -20 }}
@@ -87,6 +93,7 @@ function SectionHeading({ green, white }) {
         {white && <span className="text-white"> {white}</span>}
       </span>
     </motion.h2>
+    </div>
   );
 }
 
@@ -159,9 +166,9 @@ function AboutMe() {
 
   return (
     <motion.div className="space-y-6" variants={itemVariants}>
-      <SectionHeading green="About" white="Me" />
+      <SectionHeading green="About" white="Me" eyebrow="(01) — Who I am" />
       <motion.div
-        className="border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#121212]"
+        className="glow-card border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#121212]"
         whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
         transition={{ duration: 0.3 }}
       >
@@ -372,12 +379,12 @@ function Skills() {
 
   return (
     <motion.div className="space-y-8" id="skills" variants={itemVariants}>
-      <SectionHeading green="Skills" white="" />
+      <SectionHeading green="Skills" white="" eyebrow="(02) — What I use" />
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         {skillCategories.map((category, catIndex) => (
           <motion.div
             key={category.title}
-            className="border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden relative bg-[#0a0a0a]"
+            className="glow-card border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden relative bg-[#111111]"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -394,10 +401,13 @@ function Skills() {
                 className="w-1 h-6 rounded-full"
                 style={{ backgroundColor: category.accent }}
               />
-              <h4 className="font-title text-base font-bold">
+              <h3 className="font-title text-base font-bold">
                 <span style={{ color: category.accent }}>{category.title}</span>
                 <span className="text-white">{category.rest}</span>
-              </h4>
+              </h3>
+              <span className="ml-auto font-mono text-[11px] text-slate-600">
+                {String(category.skills.length).padStart(2, '0')}
+              </span>
             </div>
             <div className="flex flex-wrap gap-2.5">
               {category.skills.map((skill) => (
@@ -405,7 +415,13 @@ function Skills() {
                   key={skill.name}
                   className="flex flex-col items-center gap-1.5 p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-700 group"
                   style={{ minWidth: '52px' }}
-                  whileHover={{ scale: 1.15, y: -4, borderColor: skill.color }}
+                  whileHover={{
+                    scale: 1.15,
+                    y: -4,
+                    borderColor: skill.color,
+                    backgroundColor: `${skill.color}14`,
+                    boxShadow: `0 8px 28px -6px ${skill.color}66`,
+                  }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: 'spring', stiffness: 350, damping: 18 }}
                   title={skill.name}
@@ -453,12 +469,12 @@ function Experience() {
 
   return (
     <motion.div className="space-y-6" id="experience" variants={itemVariants}>
-      <SectionHeading green="Experience" white="" />
+      <SectionHeading green="Experience" white="" eyebrow="(03) — Where I've worked" />
       <div className="space-y-6">
         {experiences.map((exp, index) => (
           <motion.div
             key={index}
-            className="relative pl-8 before:absolute before:left-3 before:top-0 before:h-full before:w-px before:bg-slate-800"
+            className="relative pl-8 before:absolute before:left-3 before:top-0 before:h-full before:w-px before:bg-gradient-to-b before:from-green-500/70 before:via-green-500/20 before:to-transparent"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -482,11 +498,11 @@ function Experience() {
               />
             </motion.div>
             <motion.div
-              className="border border-slate-800 p-5 rounded-xl"
-              whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.3)' }}
+              className="glow-card border border-slate-800 bg-[#111111] p-5 rounded-xl"
+              whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.35)' }}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-1">
-                <h4 className="font-title text-lg font-bold">
+                <h3 className="font-title text-lg font-bold">
                   <span className="text-green-500">
                     {exp.title.split(' ')[0]}
                   </span>
@@ -494,8 +510,14 @@ function Experience() {
                     {' '}
                     {exp.title.split(' ').slice(1).join(' ')}
                   </span>
-                </h4>
-                <span className="font-body text-xs font-mono py-1 px-2 rounded bg-slate-800 text-green-400 w-fit">
+                </h3>
+                <span className="inline-flex items-center gap-1.5 font-body text-xs font-mono py-1 px-2 rounded bg-slate-800 text-green-400 w-fit">
+                  {exp.period.includes('Present') && (
+                    <span className="relative flex w-1.5 h-1.5">
+                      <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                      <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-green-400" />
+                    </span>
+                  )}
                   {exp.period}
                 </span>
               </div>
@@ -543,23 +565,23 @@ function Education() {
 
   return (
     <motion.div className="space-y-6" id="education" variants={itemVariants}>
-      <SectionHeading green="Education" white="" />
+      <SectionHeading green="Education" white="" eyebrow="(04) — What I've studied" />
       <div className="space-y-4">
         {educations.map((edu, index) => (
           <motion.div
             key={index}
-            className="border border-slate-800 p-5 rounded-xl flex gap-4"
+            className="glow-card border border-slate-800 bg-[#111111] p-5 rounded-xl flex gap-4 group"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.2, duration: 0.5 }}
             whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.3)' }}
           >
-            <div className="w-12 h-12 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
-              <edu.icon className="text-green-400 text-2xl" />
+            <div className="w-12 h-12 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0 group-hover:bg-green-500 group-hover:rotate-6 transition-all duration-300">
+              <edu.icon className="text-green-400 text-2xl group-hover:text-black transition-colors" />
             </div>
             <div>
-              <h4 className="font-title text-lg font-bold">
+              <h3 className="font-title text-lg font-bold">
                 <span className="text-green-500">
                   {edu.title.split(' ')[0]}
                 </span>
@@ -567,7 +589,7 @@ function Education() {
                   {' '}
                   {edu.title.split(' ').slice(1).join(' ')}
                 </span>
-              </h4>
+              </h3>
               <p className="font-body text-green-400 font-medium text-sm mb-1">
                 {edu.institution}
               </p>
@@ -619,12 +641,12 @@ function FAQ() {
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <SectionHeading green="Frequently" white="Asked Questions" />
+      <SectionHeading green="Frequently" white="Asked Questions" eyebrow="(05) — Got questions?" />
       <div className="space-y-4">
         {faqs.map((faq, index) => (
           <motion.div
             key={index}
-            className="border border-slate-800 rounded-2xl overflow-hidden"
+            className={`glow-card border rounded-2xl overflow-hidden transition-colors duration-300 ${openIndex === index ? 'border-green-500/40 bg-green-500/[0.04]' : 'border-slate-800 bg-[#111111]'}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -636,8 +658,8 @@ function FAQ() {
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
-                  <MdQuestionAnswer className="text-green-400 text-lg" />
+                <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-300 ${openIndex === index ? 'bg-green-500 border-green-500' : 'bg-green-500/10 border-green-500/20'}`}>
+                  <MdQuestionAnswer className={`text-lg transition-colors ${openIndex === index ? 'text-black' : 'text-green-400'}`} />
                 </div>
                 <span className="font-title text-base font-semibold text-white">
                   {faq.question}

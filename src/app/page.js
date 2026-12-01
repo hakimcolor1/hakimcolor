@@ -10,6 +10,7 @@ import Contact from '@/components/Contact';
 import Sidebar from '@/components/Sidebar';
 import LoadingScreen from '@/components/LoadingScreen';
 import Footer from '@/components/Footer';
+import GlowTracker from '@/components/GlowTracker';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -29,6 +30,7 @@ export default function Home() {
           className="w-[98%] mx-auto md:w-full"
           style={{ position: 'relative', zIndex: 1 }}
         >
+          <GlowTracker />
           <Header />
           <Sidebar />
           <div className="md:pl-24 pb-16 md:pb-0">

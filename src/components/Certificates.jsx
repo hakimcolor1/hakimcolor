@@ -61,12 +61,9 @@ export default function Certificates() {
         transition={{ duration: 0.5 }}
       >
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-px bg-green-500" />
-            <span className="font-body text-green-400 text-xs uppercase tracking-widest font-semibold">
-              Achievements
-            </span>
-          </div>
+          <span className="block font-body text-xs uppercase tracking-[0.3em] text-slate-500 mb-3">
+            (07) — Achievements
+          </span>
           <h2 className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3">
             <motion.span
               className="w-1.5 h-8 bg-green-500 rounded-full"
@@ -103,7 +100,7 @@ export default function Certificates() {
 
       {/* Decorative stat bar */}
       <motion.div
-        className="flex flex-wrap gap-6 p-6 rounded-2xl bg-[#121212] border border-slate-800"
+        className="glow-card flex flex-wrap gap-6 p-6 rounded-2xl bg-[#111111] border border-slate-800"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -150,7 +147,7 @@ export default function Certificates() {
             variants={cardVariants}
             whileHover={{ y: -6, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="relative flex flex-col gap-4 p-6 rounded-2xl bg-[#121212] border border-green-500/25 cursor-pointer group overflow-hidden"
+            className="glow-card relative flex flex-col gap-4 p-6 rounded-2xl bg-[#111111] border border-slate-800 hover:border-green-500/50 transition-colors duration-300 cursor-pointer group overflow-hidden"
           >
             {/* Subtle glow on hover */}
             <motion.div
@@ -163,8 +160,8 @@ export default function Certificates() {
 
             {/* Top row */}
             <div className="flex items-start justify-between gap-3 relative z-10">
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center shrink-0">
-                <FaAward className="text-green-400 text-lg" />
+              <div className="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center shrink-0 group-hover:bg-green-500 group-hover:-rotate-12 transition-all duration-300">
+                <FaAward className="text-green-400 text-lg group-hover:text-black transition-colors" />
               </div>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-green-500/10 text-green-400 border-green-500/30 font-body">
                 {cert.category}
@@ -173,9 +170,9 @@ export default function Certificates() {
 
             {/* Certificate info */}
             <div className="relative z-10 flex flex-col gap-1.5">
-              <h4 className="font-title text-base font-bold text-white leading-snug group-hover:text-green-300 transition-colors">
+              <h3 className="font-title text-base font-bold text-white leading-snug group-hover:text-green-300 transition-colors">
                 {cert.title}
-              </h4>
+              </h3>
               <p className="font-body text-xs text-slate-400 flex items-center gap-1.5">
                 <BsPatchCheckFill className="text-green-500 shrink-0" />
                 {cert.issuer}

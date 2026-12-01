@@ -461,7 +461,7 @@ export default function Projects() {
       >
         <div className="flex flex-col gap-4">
           <span className="font-body text-xs uppercase tracking-[0.3em] text-slate-500">
-            (02) — Selected work
+            (06) — Selected work
           </span>
           <h2 className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3">
             <motion.span
