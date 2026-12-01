@@ -143,20 +143,20 @@ export default function Contact() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-sm text-fg-2">Name</span>
-                  <input name="name" value={form.name} onChange={onChange} required className={INPUT} autoComplete="name" />
+                  <input name="name" placeholder="Your name" value={form.name} onChange={onChange} required className={INPUT} autoComplete="name" />
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm text-fg-2">Email</span>
-                  <input type="email" name="email" value={form.email} onChange={onChange} required className={INPUT} autoComplete="email" />
+                  <input type="email" name="email" placeholder="you@example.com" value={form.email} onChange={onChange} required className={INPUT} autoComplete="email" />
                 </label>
               </div>
               <label className="block">
                 <span className="mb-2 block text-sm text-fg-2">Subject</span>
-                <input name="subject" value={form.subject} onChange={onChange} required className={INPUT} />
+                <input name="subject" placeholder="What is it about?" value={form.subject} onChange={onChange} required className={INPUT} />
               </label>
               <label className="block">
                 <span className="mb-2 block text-sm text-fg-2">Message</span>
-                <textarea name="message" value={form.message} onChange={onChange} required rows={6} className={`${INPUT} resize-none`} />
+                <textarea name="message" placeholder="Tell me about your project, goals and timeline…" value={form.message} onChange={onChange} required rows={6} className={`${INPUT} resize-none`} />
               </label>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
