@@ -16,6 +16,10 @@ import {
   MdSend,
   MdCode,
   MdLocationOn,
+  MdWeb,
+  MdStorage,
+  MdShoppingCart,
+  MdSpeed,
 } from 'react-icons/md';
 import {
   SiMongodb,
@@ -65,6 +69,48 @@ const SOCIALS = [
     mail: true,
   },
 ];
+
+const SERVICES = [
+  { icon: MdWeb, title: 'Full Stack Web Apps', desc: 'React / Next.js frontends with Node & Express APIs', color: 'text-green-400', bg: 'bg-green-500/10' },
+  { icon: MdStorage, title: 'APIs & Databases', desc: 'Secure REST APIs, JWT auth, MongoDB & PostgreSQL', color: 'text-sky-400', bg: 'bg-sky-500/10' },
+  { icon: MdShoppingCart, title: 'WordPress & WooCommerce', desc: 'Elementor sites & online stores, ready to sell', color: 'text-purple-400', bg: 'bg-purple-500/10' },
+  { icon: MdSpeed, title: 'Speed & SEO', desc: 'Responsive, fast-loading, search-friendly pages', color: 'text-amber-400', bg: 'bg-amber-500/10' },
+];
+
+function WhatIDo() {
+  return (
+    <motion.div
+      className="relative rounded-2xl border border-slate-700/60 bg-slate-900/50 backdrop-blur p-4 md:p-5"
+      initial={{ opacity: 0, x: 24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.8, duration: 0.5 }}
+    >
+      <div className="absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-green-400/70 to-transparent" />
+      <p className="text-[11px] uppercase tracking-[0.2em] text-green-400 font-semibold mb-3">
+        What I do
+      </p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+        {SERVICES.map(({ icon: Icon, title, desc, color, bg }, i) => (
+          <motion.div
+            key={title}
+            className="group flex items-start gap-3 p-2.5 rounded-xl border border-transparent hover:border-slate-700/70 hover:bg-slate-800/50 transition-colors"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9 + i * 0.08 }}
+          >
+            <span className={`shrink-0 p-2 rounded-lg ${bg}`}>
+              <Icon className={`w-5 h-5 ${color} group-hover:scale-110 transition-transform`} />
+            </span>
+            <span className="flex flex-col">
+              <span className="text-sm font-semibold text-white">{title}</span>
+              <span className="text-xs text-slate-400 leading-snug">{desc}</span>
+            </span>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
 
 /* ── role typewriter ───────────────────────────────── */
 function RoleTyper() {
@@ -212,8 +258,9 @@ export default function Hero() {
           </motion.div>
         </div>
 
+        <div className="mt-4 grid lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-10 items-start">
         {/* name + info — left aligned */}
-        <div className="mt-4 flex flex-col gap-4 max-w-4xl">
+        <div className="flex flex-col gap-4 min-w-0">
           <motion.div className="flex flex-col gap-1.5" {...fadeUp(0.5)}>
             <h1
               className="font-extrabold tracking-tight leading-[1.1]"
@@ -292,6 +339,8 @@ export default function Hero() {
               ))}
             </div>
           </motion.div>
+        </div>
+        <WhatIDo />
         </div>
       </div>
     </section>
