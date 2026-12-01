@@ -33,12 +33,6 @@ const STACK = [
   { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
   { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
 ];
-const STATS = [
-  { value: '2+', label: 'Years Exp.', emoji: '🚀' },
-  { value: '30+', label: 'Projects', emoji: '💼' },
-  { value: '10+', label: 'Clients', emoji: '🤝' },
-  { value: '99%', label: 'Satisfaction', emoji: '⭐' },
-];
 const SOCIALS = [
   {
     icon: FaGithub,
@@ -163,14 +157,14 @@ export default function Hero() {
           desktop: fills the content column beside the fixed sidebar */}
       <motion.div
         className="relative overflow-hidden group w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0"
-        style={{ height: 'clamp(140px, 22vw, 290px)' }}
+        style={{ height: 'clamp(180px, 26vw, 340px)' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -180,12 +174,12 @@ export default function Hero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_45%] transition-transform duration-[1500ms] ease-out group-hover:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.02]"
           />
         </motion.div>
 
-        {/* light fade only at the very bottom so the image stays crisp */}
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/25 to-transparent pointer-events-none" />
+        {/* very light fade only at the very bottom edge */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0b1120] to-transparent pointer-events-none" />
         <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
 
         {/* Open to Work */}
@@ -209,7 +203,12 @@ export default function Hero() {
             style={{ marginTop: 'clamp(-88px, -7vw, -52px)' }}
             initial={{ opacity: 0, scale: 0.6, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.35, type: 'spring', stiffness: 110, damping: 14 }}
+            transition={{
+              delay: 0.35,
+              type: 'spring',
+              stiffness: 110,
+              damping: 14,
+            }}
           >
             <div className="absolute inset-0 rounded-full bg-green-400/25 blur-2xl scale-125 pointer-events-none" />
             <div
@@ -264,7 +263,10 @@ export default function Hero() {
           <div className="h-px bg-gradient-to-r from-green-500/40 via-slate-700/40 to-transparent" />
 
           {/* tech stack */}
-          <motion.div className="flex flex-wrap gap-1.5 md:gap-2" {...fadeUp(0.62)}>
+          <motion.div
+            className="flex flex-wrap gap-1.5 md:gap-2"
+            {...fadeUp(0.62)}
+          >
             {STACK.map(({ label, icon: Icon, color }) => (
               <motion.span
                 key={label}
@@ -286,7 +288,9 @@ export default function Hero() {
             <span className="text-green-400 font-semibold">2+ years</span>{' '}
             building scalable apps with MERN, PostgreSQL, TypeScript &amp;
             Next.js. Also a{' '}
-            <span className="text-green-400 font-semibold">WordPress Elementor</span>{' '}
+            <span className="text-green-400 font-semibold">
+              WordPress Elementor
+            </span>{' '}
             Developer for fast, SEO-ready sites.
           </motion.p>
 
@@ -316,27 +320,6 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
-
-        {/* stats */}
-        <motion.div
-          className="mt-8 grid grid-cols-4 divide-x divide-slate-800/80 rounded-xl md:rounded-2xl overflow-hidden border border-slate-800/60 bg-[#0f172a]"
-          {...fadeUp(0.9)}
-        >
-          {STATS.map(({ value, label, emoji }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center justify-center gap-0.5 md:gap-1 py-3 md:py-5 px-1 group hover:bg-green-500/5 transition-colors cursor-default"
-            >
-              <span className="text-sm md:text-xl">{emoji}</span>
-              <span className="text-lg md:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
-                {value}
-              </span>
-              <span className="text-[9px] md:text-xs text-slate-500 font-medium text-center leading-tight">
-                {label}
-              </span>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
