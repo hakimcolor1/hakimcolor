@@ -10,7 +10,7 @@ export function SectionHeader({ index, title, intro, action }) {
       <div className="max-w-3xl">
         {index && (
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 font-mono text-xs text-fg-2 backdrop-blur">
-            <span className="rounded-full bg-gradient-to-r from-[#22C55E] to-[#22C55E] px-2 py-0.5 font-medium tabular-nums text-bg-deep">
+            <span className="font-medium tabular-nums text-accent">
               {index}
             </span>
             {title}
@@ -51,7 +51,7 @@ export function QuietLink({ href, children, external = true }) {
 }
 
 export const BTN_PRIMARY =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#22C55E] px-6 text-sm font-semibold text-bg-deep shadow-[0_10px_40px_-10px_rgba(34,197,94,0.8)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_50px_-10px_rgba(34,197,94,0.9)] active:translate-y-0';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-black transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0';
 
 export const BTN_SECONDARY =
   'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-6 text-sm font-medium text-fg backdrop-blur transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]';

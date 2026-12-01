@@ -21,8 +21,8 @@ export default function TechMarquee() {
               className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-[#171717]/80 py-2 pl-2 pr-5"
             >
               <span
-                className="flex h-9 w-9 items-center justify-center rounded-full"
-                style={{ backgroundColor: `${color}22`, color, boxShadow: `0 0 24px -6px ${color}` }}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06]"
+                style={{ color }}
               >
                 <Icon className="h-[18px] w-[18px]" />
               </span>

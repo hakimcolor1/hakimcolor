@@ -34,7 +34,7 @@ export default function Hero() {
         <div>
           <motion.p
             {...rise(0)}
-            className="inline-flex items-center gap-2.5 rounded-full border border-accent/25 bg-accent/10 py-1.5 pl-3 pr-4 text-sm text-accent"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-3 pr-4 text-sm text-fg-2"
           >
             <LiveDot />
             Open to freelance and full-time work
@@ -99,7 +99,7 @@ export default function Hero() {
           transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
           className="relative mx-auto w-full max-w-[400px] md:max-w-none"
         >
-          <div className="glow-ring rounded-[28px]">
+          <div className="rounded-[28px] border border-white/10">
             <div className="rounded-[27px] bg-[#131313] p-2.5">
               <div className="relative aspect-square overflow-hidden rounded-[20px]">
                 <Image

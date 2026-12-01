@@ -61,8 +61,8 @@ export function TechIcon({ name, size = 'md' }) {
   const icon = size === 'sm' ? 'h-3 w-3' : 'h-4 w-4';
   return (
     <span
-      className={`flex shrink-0 items-center justify-center ${box}`}
-      style={{ backgroundColor: `${color}1f`, color }}
+      className={`flex shrink-0 items-center justify-center bg-white/[0.06] ${box}`}
+      style={{ color }}
       aria-hidden
     >
       <Icon className={icon} />

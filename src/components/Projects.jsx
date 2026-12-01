@@ -4,7 +4,7 @@ import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
 const FRAME_CARD =
-  'spot group/card rounded-[22px] border border-white/[0.08] bg-[#171717]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
+  'spot group/card rounded-[22px] border border-white/[0.08] bg-[#171717]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]';
 
 const projects = [
   {
@@ -157,10 +157,7 @@ function Meta({ project, index }) {
   return (
     <p className="flex items-center gap-2 font-mono text-xs">
       <span className="tabular-nums text-fg-3">{String(index + 1).padStart(2, '0')}</span>
-      <span
-        className="rounded-md px-2 py-0.5"
-        style={{ color: COLOR[project.title], backgroundColor: `${COLOR[project.title]}1a` }}
-      >
+      <span className="text-fg-2">
         {CATEGORY[project.title] || 'Web app'}
       </span>
     </p>
@@ -224,7 +221,7 @@ export default function Projects() {
 
       {/* Featured */}
       <article
-        style={{ '--c': `${COLOR[featured.title]}99`, backgroundImage: `linear-gradient(135deg, ${COLOR[featured.title]}12, transparent 50%)` }}
+        style={{ '--c': `${COLOR[featured.title]}99` }}
         className={`${FRAME_CARD} grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10`}>
         <div className="lg:col-span-7">
           <BrowserFrame project={featured} priority sizes="(max-width: 1024px) 100vw, 640px" />
@@ -247,7 +244,7 @@ export default function Projects() {
         {rest.map((p, i) => (
           <article
             key={p.title}
-            style={{ '--c': `${COLOR[p.title]}99`, backgroundImage: `linear-gradient(180deg, ${COLOR[p.title]}12, transparent 45%)` }}
+            style={{ '--c': `${COLOR[p.title]}99` }}
             className={`${FRAME_CARD} flex flex-col`}
           >
             <BrowserFrame project={p} sizes="(max-width: 768px) 100vw, 520px" />

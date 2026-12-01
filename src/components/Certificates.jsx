@@ -34,12 +34,11 @@ export default function Certificates() {
               href={DRIVE_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ backgroundImage: `linear-gradient(135deg, ${ISSUER_COLOR[c.issuer]}1c, transparent 60%)` }}
               className={`${CARD} ${CARD_HOVER} group flex h-full flex-col justify-between gap-10 p-6`}
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white">
                     <HiOutlineAcademicCap className="h-6 w-6" aria-hidden />
                   </span>
                   <span className="font-mono text-xs tabular-nums text-fg-3">

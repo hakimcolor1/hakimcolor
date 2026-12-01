@@ -59,7 +59,7 @@ export default function Header() {
                 key={name}
                 href={href}
                 className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                  active === href ? 'bg-accent/10 text-accent' : 'text-fg-2 hover:text-fg'
+                  active === href ? 'bg-white/[0.06] text-white' : 'text-fg-2 hover:text-fg'
                 }`}
               >
                 {name}
@@ -92,7 +92,7 @@ export default function Header() {
               href={href}
               onClick={() => setOpen(false)}
               className={`block rounded-md px-3 py-3 text-base transition-colors ${
-                active === href ? 'bg-accent/10 text-accent' : 'text-fg-2 hover:text-fg'
+                active === href ? 'bg-white/[0.06] text-white' : 'text-fg-2 hover:text-fg'
               }`}
             >
               {name}

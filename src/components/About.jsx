@@ -57,7 +57,7 @@ function AboutMe() {
         intro={
           <>
             Code that loads fast, reads clearly and{' '}
-            <span className="text-accent">keeps working after launch</span>
+            keeps working after launch
           </>
         }
       />
@@ -79,7 +79,7 @@ function AboutMe() {
               </p>
               <p>
                 I&apos;m always learning, and I work best with people who communicate clearly.
-                Search <span className="text-accent">&ldquo;hakimcolor&rdquo;</span> on any
+                Search &ldquo;hakimcolor&rdquo; on any
                 platform and you&apos;ll find me.
               </p>
             </div>
@@ -88,7 +88,7 @@ function AboutMe() {
           <ul className="grid gap-4 sm:grid-cols-3">
             {focus.map(({ icon: Icon, title, text }) => (
               <li key={title} className={`${CARD} ${CARD_HOVER} p-5`}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white">
                   <Icon className="h-6 w-6" aria-hidden />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-white">{title}</h3>
@@ -100,8 +100,7 @@ function AboutMe() {
 
         {/* Facts + languages */}
         <aside className={`${CARD} relative overflow-hidden p-6 md:p-7`}>
-          <span className="absolute inset-x-0 top-0 h-0.5 bg-accent" aria-hidden />
-          <h3 className="text-sm font-medium text-accent">Quick facts</h3>
+                    <h3 className="text-sm font-medium text-fg-2">Quick facts</h3>
           <dl className="mt-3 divide-y divide-white/[0.08]">
             {facts.map(([label, value, href]) => (
               <div key={label} className="flex flex-col gap-1 py-3.5">
@@ -119,7 +118,7 @@ function AboutMe() {
             ))}
           </dl>
 
-          <h3 className="mt-6 text-sm font-medium text-accent">Languages</h3>
+          <h3 className="mt-6 text-sm font-medium text-fg-2">Languages</h3>
           <dl className="mt-4 space-y-4">
             {languages.map(([name, level, pct]) => (
               <div key={name} className="text-sm">
@@ -128,7 +127,7 @@ function AboutMe() {
                   <dd className="text-fg-3">{level}</dd>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden>
-                  <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+                  <div className="h-full rounded-full bg-white/70" style={{ width: `${pct}%` }} />
                 </div>
               </div>
             ))}
@@ -183,13 +182,12 @@ function Skills() {
         {SKILLS.map(({ title, skills, wide, color }) => (
           <div
             key={title}
-            className={`${CARD} ${CARD_HOVER} relative overflow-hidden p-5 sm:p-6 hover:shadow-[0_24px_60px_-24px_var(--c)] ${wide ? 'lg:col-span-2' : ''}`}
-            style={{ '--c': `${color}aa`, backgroundImage: `radial-gradient(120% 80% at 0% 0%, ${color}22, transparent 60%)` }}
+            className={`${CARD} ${CARD_HOVER} relative overflow-hidden p-5 sm:p-6 ${wide ? 'lg:col-span-2' : ''}`}
+            style={{ '--c': `${color}aa` }}
           >
-            <span className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: color }} aria-hidden />
             <div className="mb-5 flex items-baseline justify-between">
               <h3 className="flex items-center gap-2 text-base font-medium text-fg">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                
                 {title}
               </h3>
               <span className="font-mono text-xs tabular-nums text-fg-3">
@@ -212,14 +210,14 @@ function Skills() {
 function TimelineRow({ period, live, title, place, color = '#22C55E', children }) {
   return (
     <div
-      className={`${CARD} ${CARD_HOVER} relative grid gap-3 overflow-hidden p-6 hover:shadow-[0_24px_60px_-28px_var(--c)] md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8`}
-      style={{ '--c': color, backgroundImage: `linear-gradient(90deg, ${color}17, transparent 50%)` }}
+      className={`${CARD} ${CARD_HOVER} relative grid gap-3 overflow-hidden p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8`}
+      style={{ '--c': color }}
     >
-      <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: color }} aria-hidden />
+      <span className="absolute inset-y-6 left-0 w-0.5 rounded-full bg-accent/70" aria-hidden />
       <p className="self-start md:pt-1">
         <span
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs tabular-nums"
-          style={{ color, backgroundColor: `${color}1f` }}
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 font-mono text-xs tabular-nums text-fg-2"
+          
         >
           {live && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
           {period}
@@ -227,7 +225,7 @@ function TimelineRow({ period, live, title, place, color = '#22C55E', children }
       </p>
       <div>
         <h3 className="text-xl tracking-[-0.01em] text-fg">{title}</h3>
-        <p className="mt-1 text-sm" style={{ color }}>
+        <p className="mt-1 text-sm text-fg-3">
           {place}
         </p>
         {children}
@@ -355,8 +353,7 @@ function FAQ() {
                 >
                   <span className="flex items-center gap-4">
                     <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs tabular-nums"
-                      style={{ color: ['#22C55E', '#22C55E', '#22C55E', '#22C55E'][i], backgroundColor: `${['#22C55E', '#22C55E', '#22C55E', '#22C55E'][i]}1f` }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 font-mono text-xs tabular-nums text-fg-3"
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>

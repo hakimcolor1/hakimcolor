@@ -70,12 +70,11 @@ export default function Contact() {
               <div
                 key={label}
                 className="flex items-center justify-between gap-4 rounded-xl border border-line bg-card p-3 pr-4 text-sm"
-                style={{ backgroundImage: `linear-gradient(90deg, ${color}17, transparent 55%)` }}
               >
                 <dt className="flex items-center gap-3 text-fg-3">
                   <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                    style={{ color, backgroundColor: `${color}22` }}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]"
+                    style={{ color }}
                     aria-hidden
                   >
                     <Icon className="h-[18px] w-[18px]" />
@@ -120,13 +119,7 @@ export default function Contact() {
 
         <div
           className="relative overflow-hidden rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8"
-          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 40%, rgba(34,197,94,0.08))' }}
         >
-          <span
-            className="absolute inset-x-0 top-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, #22C55E, #22C55E)' }}
-            aria-hidden
-          />
           {status === 'sent' ? (
             <div className="flex min-h-[360px] flex-col justify-center">
               <p className="text-2xl font-medium text-fg">Message sent</p>

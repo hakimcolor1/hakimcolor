@@ -11,22 +11,12 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative mt-8 bg-bg-deep"
-      style={{ backgroundImage: 'radial-gradient(60% 80% at 15% 0%, rgba(34,197,94,0.10), transparent 70%)' }}
+      className="relative mt-8 border-t border-white/[0.06] bg-bg-deep"
     >
-      <span
-        className="absolute inset-x-0 top-0 h-0.5"
-        style={{ background: 'linear-gradient(90deg, #22C55E, #22C55E, #22C55E)' }}
-        aria-hidden
-      />
       <div className="mx-auto w-[96%] px-2 md:w-[90%] md:px-0">
         <div className="py-16 md:py-24">
           <div className="spot relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0B0B0B]/80 px-6 py-12 text-center md:px-12 md:py-20">
-            <div
-              className="pointer-events-none absolute left-1/2 top-0 h-64 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[90px]"
-              aria-hidden
-            />
-            <p className="relative inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-1.5 text-sm text-accent">
+            <p className="relative inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-fg-2">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
               Available for new projects
             </p>
@@ -42,7 +32,7 @@ export default function Footer() {
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
               <a
                 href="mailto:hakimcolor777@gmail.com"
-                className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-black shadow-[0_10px_40px_-10px_rgba(34,197,94,0.8)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5"
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-black transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5"
               >
                 Email me <span aria-hidden>→</span>
               </a>
@@ -75,7 +65,6 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-fg-2 transition-colors hover:text-fg"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden />
                   {label}
                 </a>
               </li>
