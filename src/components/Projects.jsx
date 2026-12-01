@@ -119,7 +119,7 @@ export default function Projects() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <h3 className="font-title text-4xl md:text-6xl font-extrabold tracking-tight flex items-center gap-3">
+        <h2 className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3">
           <motion.span
             className="w-1.5 h-8 bg-green-500 rounded-full"
             initial={{ height: 0 }}
@@ -131,7 +131,7 @@ export default function Projects() {
             <span className="text-green-500">My</span>{' '}
             <span className="text-white">Projects</span>
           </span>
-        </h3>
+        </h2>
         <motion.div
           whileHover={{ x: 5 }}
           transition={{ type: 'spring', stiffness: 400 }}
@@ -157,7 +157,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              whileHover={{ borderColor: 'rgba(200,255,46,0.4)' }}
+              whileHover={{ borderColor: 'rgba(34,197,94,0.4)' }}
             >
               {/* Image side */}
               <motion.div

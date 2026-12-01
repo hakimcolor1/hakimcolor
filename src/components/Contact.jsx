@@ -111,8 +111,8 @@ export default function Contact() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.h3
-          className="text-4xl md:text-6xl font-extrabold tracking-tight text-white flex items-center gap-3 mb-8"
+        <motion.h2
+          className="text-3xl md:text-5xl font-extrabold tracking-tight text-white flex items-center gap-3 mb-8"
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -129,7 +129,7 @@ export default function Contact() {
             <span className="text-green-500">Contact</span>{' '}
             <span className="text-white">With Me</span>
           </span>
-        </motion.h3>
+        </motion.h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Contact Info */}
@@ -228,7 +228,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            whileHover={{ borderColor: 'rgba(200,255,46, 0.2)' }}
+            whileHover={{ borderColor: 'rgba(34,197,94, 0.2)' }}
           >
             {isSubmitted ? (
               <motion.div

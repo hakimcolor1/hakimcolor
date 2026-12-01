@@ -152,7 +152,7 @@ export default function HeroBanner() {
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(200,255,46,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,46,0.25) 1px, transparent 1px)',
+            'linear-gradient(rgba(34,197,94,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.25) 1px, transparent 1px)',
           backgroundSize: '44px 44px',
           maskImage: 'radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)',
           WebkitMaskImage: 'radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)',
@@ -178,7 +178,7 @@ export default function HeroBanner() {
             Available for freelance &amp; full-time
           </motion.span>
 
-          <motion.h2
+          <motion.p
             className="font-black leading-[0.95] tracking-tight"
             style={{ fontSize: 'clamp(2.2rem, 5vw, 4.4rem)' }}
             initial={{ opacity: 0, y: 16 }}
@@ -189,7 +189,7 @@ export default function HeroBanner() {
               hakimcolor
             </span>
             <span className="text-white">.</span>
-          </motion.h2>
+          </motion.p>
 
           <motion.p
             className="text-slate-300 leading-relaxed max-w-xl"

@@ -67,7 +67,7 @@ export default function Certificates() {
               Achievements
             </span>
           </div>
-          <h3 className="font-title text-4xl md:text-6xl font-extrabold tracking-tight flex items-center gap-3">
+          <h2 className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3">
             <motion.span
               className="w-1.5 h-8 bg-green-500 rounded-full"
               initial={{ height: 0 }}
@@ -79,7 +79,7 @@ export default function Certificates() {
               <span className="text-green-500">My</span>{' '}
               <span className="text-white">Certificates</span>
             </span>
-          </h3>
+          </h2>
           <p className="font-body text-slate-400 mt-3 max-w-lg leading-relaxed">
             A collection of certifications I&apos;ve earned through dedicated
             learning and hands-on practice across web development and design.
@@ -157,7 +157,7 @@ export default function Certificates() {
               className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 0%, rgba(200,255,46,0.10) 0%, transparent 70%)',
+                  'radial-gradient(circle at 50% 0%, rgba(34,197,94,0.10) 0%, transparent 70%)',
               }}
             />
 

@@ -24,11 +24,8 @@ export default function Home() {
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       </AnimatePresence>
 
-      {!isLoading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
+      {/* content is always rendered so search engines see it; loader overlays it */}
+      <motion.div
           className="w-[98%] mx-auto md:w-full"
           style={{ position: 'relative', zIndex: 1 }}
         >
@@ -45,7 +42,6 @@ export default function Home() {
             <Footer />
           </div>
         </motion.div>
-      )}
     </>
   );
 }

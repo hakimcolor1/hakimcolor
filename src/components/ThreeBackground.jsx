@@ -74,8 +74,8 @@ const TECHS = [
   { label: 'Elementor', color: '#E2155A', icon: FaElementor, orbit: 5 },
   { label: 'WooCommerce', color: '#96588A', icon: SiWoocommerce, orbit: 5 },
   { label: 'Stripe', color: '#635BFF', icon: SiStripe, orbit: 5 },
-  { label: 'SQL / ORM', color: '#c8ff2e', icon: VscDatabase, orbit: 5 },
-  { label: 'SSL / Pay', color: '#c8ff2e', icon: MdPayment, orbit: 5 },
+  { label: 'SQL / ORM', color: '#22c55e', icon: VscDatabase, orbit: 5 },
+  { label: 'SSL / Pay', color: '#22c55e', icon: MdPayment, orbit: 5 },
 ];
 
 // ── Render a react-icon to a canvas texture ───────────────────────
@@ -163,14 +163,14 @@ function makeCpuTexture() {
   ctx.fillStyle = '#060d1a';
   ctx.fillRect(0, 0, S, S);
   const grd = ctx.createRadialGradient(S / 2, S / 2, 30, S / 2, S / 2, S / 2);
-  grd.addColorStop(0, 'rgba(200,255,46,0.5)');
+  grd.addColorStop(0, 'rgba(34,197,94,0.5)');
   grd.addColorStop(0.5, 'rgba(6,182,212,0.2)');
   grd.addColorStop(1, 'transparent');
   ctx.fillStyle = grd;
   ctx.fillRect(0, 0, S, S);
   ctx.fillStyle = '#0f1e38';
   ctx.fillRect(28, 28, S - 56, S - 56);
-  ctx.strokeStyle = '#c8ff2e';
+  ctx.strokeStyle = '#22c55e';
   ctx.lineWidth = 3;
   ctx.strokeRect(28, 28, S - 56, S - 56);
   ctx.strokeStyle = 'rgba(6,182,212,0.12)';
@@ -189,7 +189,7 @@ function makeCpuTexture() {
   ctx.beginPath();
   ctx.arc(S / 2, S / 2, 38, 0, Math.PI * 2);
   const core = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, 38);
-  core.addColorStop(0, 'rgba(200,255,46,1)');
+  core.addColorStop(0, 'rgba(34,197,94,1)');
   core.addColorStop(0.6, 'rgba(6,182,212,0.7)');
   core.addColorStop(1, 'transparent');
   ctx.fillStyle = core;
@@ -202,7 +202,7 @@ function makeCpuTexture() {
   ctx.fillStyle = '#06b6d4';
   ctx.font = '9px monospace';
   ctx.fillText('FULL-STACK', S / 2, S / 2 + 10);
-  ctx.fillStyle = '#c8ff2e';
+  ctx.fillStyle = '#22c55e';
   for (let i = 0; i < 7; i++) {
     const p = 40 + i * 27;
     ctx.fillRect(6, p, 16, 5);
@@ -251,7 +251,7 @@ export default function ThreeBackground() {
 
     // ── Lights ───────────────────────────────────────────────────
     scene.add(new THREE.AmbientLight('#1a1a2e', 2.5));
-    const pGreen = new THREE.PointLight('#c8ff2e', 4, 70);
+    const pGreen = new THREE.PointLight('#22c55e', 4, 70);
     pGreen.position.set(0, 2, 0);
     scene.add(pGreen);
     const pCyan = new THREE.PointLight('#06b6d4', 2.5, 90);
@@ -291,7 +291,7 @@ export default function ThreeBackground() {
     const cpuMat = new THREE.MeshStandardMaterial({
       map: cpuTex,
       emissiveMap: cpuTex,
-      emissive: new THREE.Color('#c8ff2e'),
+      emissive: new THREE.Color('#22c55e'),
       emissiveIntensity: 0.5,
       metalness: 0.85,
       roughness: 0.15,
@@ -300,7 +300,7 @@ export default function ThreeBackground() {
     scene.add(cpu);
     const haloGeo = new THREE.RingGeometry(cpuSize * 0.55, cpuSize * 0.8, 64);
     const haloMat = new THREE.MeshBasicMaterial({
-      color: '#c8ff2e',
+      color: '#22c55e',
       transparent: true,
       opacity: 0.2,
       side: THREE.DoubleSide,
@@ -311,7 +311,7 @@ export default function ThreeBackground() {
 
     // ── Orbit rings ──────────────────────────────────────────────
     const RADII = isMobile ? [5.5, 9, 13, 17, 21] : [7, 12, 17, 22, 27];
-    const OCOLOR = ['#c8ff2e', '#06b6d4', '#7c3aed', '#f43f5e', '#f59e0b'];
+    const OCOLOR = ['#22c55e', '#06b6d4', '#7c3aed', '#f43f5e', '#f59e0b'];
     const OTILTS = [0, 0.1, -0.07, 0.13, -0.05];
     const OSPEED = isMobile
       ? [0.42, 0.28, 0.19, 0.13, 0.085]
@@ -369,7 +369,7 @@ export default function ThreeBackground() {
     // ── Tooltip ───────────────────────────────────────────────────
     const tooltip = document.createElement('div');
     tooltip.style.cssText =
-      'position:fixed;padding:5px 12px;background:rgba(5,8,15,0.95);border:1px solid #c8ff2e;border-radius:8px;color:#fff;font:bold 12px monospace;pointer-events:none;opacity:0;transition:opacity 0.18s;z-index:9999;white-space:nowrap;box-shadow:0 0 12px rgba(200,255,46,0.45)';
+      'position:fixed;padding:5px 12px;background:rgba(5,8,15,0.95);border:1px solid #22c55e;border-radius:8px;color:#fff;font:bold 12px monospace;pointer-events:none;opacity:0;transition:opacity 0.18s;z-index:9999;white-space:nowrap;box-shadow:0 0 12px rgba(34,197,94,0.45)';
     document.body.appendChild(tooltip);
     tooltipRef.current = tooltip;
 

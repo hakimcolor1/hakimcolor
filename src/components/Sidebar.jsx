@@ -19,43 +19,43 @@ const SOCIAL_LINKS = [
     href: 'https://github.com/hakimcolor1',
     icon: FaGithub,
     label: 'GitHub',
-    color: 'text-slate-400 hover:text-white',
+    color: '#ffffff',
   },
   {
     href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
     icon: FaLinkedin,
     label: 'LinkedIn',
-    color: 'text-blue-400',
+    color: '#0A66C2',
   },
   {
     href: 'https://x.com/hakimcolor',
     icon: FaXTwitter,
     label: 'X',
-    color: 'text-slate-400 hover:text-white',
+    color: '#ffffff',
   },
   {
     href: 'https://www.instagram.com/hakim.color/',
     icon: FaInstagram,
     label: 'Instagram',
-    color: 'text-pink-500',
+    color: '#E4405F',
   },
   {
     href: 'https://www.facebook.com/hakimcolorofficial',
     icon: FaFacebook,
     label: 'Facebook',
-    color: 'text-blue-500',
+    color: '#1877F2',
   },
   {
     href: 'https://wa.me/8801818777856',
     icon: FaWhatsapp,
     label: 'WhatsApp',
-    color: 'text-green-500',
+    color: '#25D366',
   },
   {
     href: 'mailto:hakimcolor777@gmail.com',
     icon: MdEmail,
     label: 'Email',
-    color: 'text-red-400',
+    color: '#EA4335',
     mail: true,
   },
 ];
@@ -104,7 +104,7 @@ export default function Sidebar() {
               cy="24"
               r="20"
               fill="none"
-              stroke="#c8ff2e"
+              stroke="#22c55e"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={125.7}
@@ -127,9 +127,23 @@ export default function Sidebar() {
             href={href}
             target={mail ? undefined : '_blank'}
             aria-label={label}
-            className={`p-2.5 rounded-full bg-surface-dark hover:bg-slate-700 transition-all hover:scale-110 ${color}`}
+            className="group relative p-3 rounded-full border transition-all duration-300 hover:scale-110"
+            style={{
+              color,
+              borderColor: `${color}40`,
+              background: `${color}14`,
+              boxShadow: `0 0 0 0 ${color}00`,
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = `${color}2e`;
+              e.currentTarget.style.boxShadow = `0 0 18px ${color}55`;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = `${color}14`;
+              e.currentTarget.style.boxShadow = `0 0 0 0 ${color}00`;
+            }}
           >
-            <Icon className="w-4 h-4" />
+            <Icon className="w-5 h-5" />
           </Link>
         ))}
 
@@ -171,9 +185,10 @@ export default function Sidebar() {
                 href={href}
                 target={mail ? undefined : '_blank'}
                 aria-label={label}
-                className={`p-1.5 rounded-lg bg-surface-dark active:scale-95 ${color}`}
+                className="p-1.5 rounded-lg border active:scale-95"
+                style={{ color, borderColor: `${color}40`, background: `${color}14` }}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-[18px] h-[18px]" />
               </Link>
             ))}
           </div>

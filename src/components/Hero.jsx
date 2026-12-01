@@ -47,25 +47,25 @@ const SOCIALS = [
     icon: FaGithub,
     href: 'https://github.com/hakimcolor1',
     label: 'GitHub',
-    color: 'hover:text-white',
+    color: '#ffffff',
   },
   {
     icon: FaLinkedin,
     href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
     label: 'LinkedIn',
-    color: 'hover:text-blue-400',
+    color: '#0A66C2',
   },
   {
     icon: FaWhatsapp,
     href: 'https://wa.me/8801818777856',
     label: 'WhatsApp',
-    color: 'hover:text-green-400',
+    color: '#25D366',
   },
   {
     icon: MdEmail,
     href: 'mailto:hakimcolor777@gmail.com',
     label: 'Email',
-    color: 'hover:text-red-400',
+    color: '#EA4335',
     mail: true,
   },
 ];
@@ -168,7 +168,7 @@ function CTAButtons({ small = false }) {
           a.click();
         }}
         className={`${base} bg-green-500 hover:bg-green-400 text-black shadow-lg shadow-green-500/30`}
-        whileHover={{ scale: 1.05, boxShadow: '0 0 24px rgba(200,255,46,0.5)' }}
+        whileHover={{ scale: 1.05, boxShadow: '0 0 24px rgba(34,197,94,0.5)' }}
         whileTap={{ scale: 0.95 }}
       >
         <MdDownload className="text-base" /> Resume
@@ -331,7 +331,8 @@ export default function Hero() {
                     href={href}
                     target={mail ? undefined : '_blank'}
                     aria-label={label}
-                    className={`text-slate-400 ${color} transition-colors`}
+                    className="transition-opacity opacity-90 hover:opacity-100"
+                    style={{ color }}
                   >
                     <Icon className="w-5 h-5" />
                   </Link>
