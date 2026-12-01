@@ -191,6 +191,23 @@ export default function HeroBanner() {
             <span className="text-white">.</span>
           </motion.p>
 
+          {/* Full Stack Developer — big, bold, unmissable */}
+          <motion.p
+            className="font-extrabold leading-tight tracking-tight"
+            style={{ fontSize: 'clamp(1.1rem, 2.6vw, 2.2rem)' }}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+          >
+            <span className="text-white">Full </span>
+            <span className="text-green-400">Stack </span>
+            <span className="text-white">Developer</span>
+            <span className="inline-block ml-2 align-middle py-0.5 px-2.5 rounded-md bg-green-500/15 border border-green-500/30 text-green-300 font-bold"
+              style={{ fontSize: 'clamp(0.6rem, 1vw, 0.85rem)' }}>
+              MERN · Next.js · SQL
+            </span>
+          </motion.p>
+
           <motion.p
             className="text-slate-300 leading-relaxed max-w-xl"
             style={{ fontSize: 'clamp(0.9rem, 1.4vw, 1.15rem)' }}
