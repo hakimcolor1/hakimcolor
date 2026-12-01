@@ -147,7 +147,7 @@ export default function Contact() {
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm text-fg-2">Email</span>
-                  <input type="email" name="email" placeholder="you@example.com" value={form.email} onChange={onChange} required className={INPUT} autoComplete="email" />
+                  <input type="email" name="email" placeholder="Enter your email" value={form.email} onChange={onChange} required className={INPUT} autoComplete="email" />
                 </label>
               </div>
               <label className="block">
