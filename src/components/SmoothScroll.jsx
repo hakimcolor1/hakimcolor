@@ -13,16 +13,14 @@ export default function SmoothScroll({ children }) {
     if (isTouchDevice) return;
 
     const lenisInstance = new Lenis({
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       gestureDirection: 'vertical',
       smooth: true,
       smoothTouch: false,
       touchMultiplier: 2.5,
       infinite: false,
-      lerp: 0.08,
-      wheelMultiplier: 1.2,
+      lerp: 0.14,
+      wheelMultiplier: 1,
       autoResize: true,
     });
 
@@ -41,13 +39,13 @@ export default function SmoothScroll({ children }) {
   }, []);
 
   const scrollTo = (target, options = {}) => {
-    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.5, ...options });
+    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 0.8, ...options });
   };
   const scrollToTop = () => {
-    if (lenis) lenis.scrollTo(0, { duration: 2 });
+    if (lenis) lenis.scrollTo(0, { duration: 0.9 });
   };
   const scrollToBottom = () => {
-    if (lenis) lenis.scrollTo('bottom', { duration: 2 });
+    if (lenis) lenis.scrollTo('bottom', { duration: 0.9 });
   };
 
   return (

@@ -1,58 +1,69 @@
 @import 'tailwindcss';
 @source '../components/**/*.{js,jsx}';
 
+/*
+  Direction — a developer's desk at night.
+  Ink ramp (blue-black, very low saturation), one green accent for
+  "live" things: the status dot, the primary action, a selection.
+  Colour lives in the portrait and the project screenshots.
+*/
 @theme {
-  /* ── Brand: green accent on near-black ── */
-  /* neutral greys instead of blue-tinted slate */
-  --color-slate-50: #fafafa;
-  --color-slate-100: #f5f5f5;
-  --color-slate-200: #e5e5e5;
-  --color-slate-300: #d4d4d4;
-  --color-slate-400: #a3a3a3;
-  --color-slate-500: #737373;
-  --color-slate-600: #525252;
-  --color-slate-700: #333333;
-  --color-slate-800: #1f1f1f;
-  --color-slate-900: #141414;
-  --color-slate-950: #0a0a0a;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-primary: #22c55e;
-  --color-secondary: #16a34a;
-  --color-background-dark: #0a0a0a;
-  --color-surface-dark: #141414;
-  --color-accent-pink: #f43f5e;
-  --color-accent-purple: #8b5cf6;
+  /* surfaces — ink */
+  --color-bg-deep: #07080d;
+  --color-bg: #0b0d14;
+  --color-card: #11141c;
+  --color-raised: #1a1e28;
+  --color-line: rgb(238 240 245 / 0.08);
+  --color-line-strong: rgb(238 240 245 / 0.14);
+
+  /* text roles */
+  --color-fg: #eef0f5;
+  --color-fg-2: #a3a9b8;
+  --color-fg-3: #7a8296;
+
+  /* accent — live green */
+  --color-accent: #3dd68c;
+  --color-accent-hover: #5ee3a1;
+
+  /* legacy names */
+  --color-primary: #3dd68c;
+  --color-background-dark: #07080d;
+  --color-surface-dark: #11141c;
+
+  /* one easing curve, short durations */
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--color-bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #22c55e40;
-  border-radius: 3px;
+  background: #1f2430;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #22c55e80;
+  background: #2a3040;
 }
 
-.text-gradient {
-  background: linear-gradient(to right, #22c55e, #16a34a);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.border-gradient {
-  background: linear-gradient(to bottom right, #22c55e, #16a34a);
+html {
+  background-color: var(--color-bg);
 }
 
 body {
-  min-height: max(884px, 100dvh);
-  font-family: var(--font-space), sans-serif;
-  background-color: #0a0a0a;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-feature-settings: 'ss01', 'cv11';
 }
 
 h1,
@@ -61,51 +72,31 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-syne), sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-wrap: balance;
 }
 
-/* Smooth section transitions */
 section {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 72px;
 }
 
-/* subtle film-grain overlay — agency feel */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+::selection {
+  background: var(--color-accent);
+  color: #07080d;
 }
 
-@keyframes border-spin {
-  to {
-    transform: rotate(360deg);
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-/* spotlight card — mouse-follow green glow (position fed by GlowTracker) */
-.glow-card {
-  position: relative;
-  isolation: isolate;
-}
-.glow-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(34, 197, 94, 0.13),
-    transparent 60%
-  );
-}
-.glow-card:hover::before {
-  opacity: 1;
 }

@@ -41,3 +41,6 @@ next-env.d.ts
 
 .vercel
 config.bat
+
+# local design reference
+unslop/

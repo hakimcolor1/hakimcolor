@@ -1,401 +1,154 @@
 'use client';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaFacebook, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
-import { MdEmail, MdLocationOn, MdSend } from 'react-icons/md';
-import { IoCheckmarkCircle } from 'react-icons/io5';
+import { SECTION, SectionHeader, BTN_PRIMARY, LiveDot } from './ui';
 
-const contactInfo = [
-  {
-    icon: MdEmail,
-    label: 'Email',
-    value: 'hakimcolor777@gmail.com',
-    href: 'mailto:hakimcolor777@gmail.com',
-    color: '#EA4335',
-  },
-  {
-    icon: FaWhatsapp,
-    label: 'WhatsApp',
-    value: '+880 1818 777 856',
-    href: 'https://wa.me/8801818777856',
-    color: '#25D366',
-  },
-  {
-    icon: MdLocationOn,
-    label: 'Location',
-    value: 'Dhaka, Bangladesh',
-    href: null,
-    color: '#38BDF8',
-  },
+const DETAILS = [
+  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com'],
+  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856'],
+  ['Location', 'Dhaka, Bangladesh'],
 ];
 
-const socialLinks = [
-  {
-    icon: FaGithub,
-    label: 'GitHub',
-    href: 'https://github.com/hakimcolor',
-    color: '#ffffff',
-  },
-  {
-    icon: FaFacebook,
-    label: 'Facebook',
-    href: 'https://www.facebook.com/hakimcolorofficial',
-    color: '#1877F2',
-  },
-  {
-    icon: FaLinkedin,
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
-    color: '#0A66C2',
-  },
-  {
-    icon: FaWhatsapp,
-    label: 'WhatsApp',
-    href: 'https://wa.me/8801818777856',
-    color: '#25D366',
-  },
+const ELSEWHERE = [
+  ['GitHub', 'https://github.com/hakimcolor'],
+  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7'],
+  ['Facebook', 'https://www.facebook.com/hakimcolorofficial'],
 ];
+
+const INPUT =
+  'w-full rounded-lg border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-fg-3 transition-colors focus:border-accent focus:outline-none';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
+    setStatus('sending');
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: 'b925b71a-80a1-4167-bc00-ea4132b8d735',
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
+          ...form,
           from_name: 'Portfolio Contact Form',
         }),
       });
-
-      const result = await response.json();
-
+      const result = await res.json();
       if (result.success) {
-        setIsSubmitted(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setTimeout(() => setIsSubmitted(false), 5000);
+        setStatus('sent');
+        setForm({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus('error');
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      setStatus('error');
     }
-
-    setIsSubmitting(false);
   };
 
   return (
-    <section className="py-20 w-[95%] mx-auto overflow-x-clip" id="contact">
-      <div className="h-px w-full bg-slate-800 mb-12"></div>
+    <section id="contact" className={SECTION}>
+      <SectionHeader
+        index="08"
+        title="Contact"
+        intro="Have a project in mind? Send a message, or email me directly"
+      />
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <span className="block font-body text-xs uppercase tracking-[0.3em] text-slate-500 mb-3">
-          (08) — Get in touch
-        </span>
-        <motion.h2
-          className="text-3xl md:text-5xl font-extrabold tracking-tight text-white flex items-center gap-3 mb-8"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <motion.span
-            className="w-1.5 h-8 bg-green-500 rounded-full"
-            initial={{ height: 0 }}
-            whileInView={{ height: 32 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          />
-          <span>
-            <span className="text-green-500">Contact</span>{' '}
-            <span className="text-white">With Me</span>
-          </span>
-        </motion.h2>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Contact Info */}
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <p className="font-title text-2xl md:text-3xl font-extrabold text-white leading-tight">
-              Let&apos;s build something{' '}
-              <span className="text-green-400">great together.</span>
-            </p>
-            <p className="text-slate-300 text-lg leading-relaxed">
-              Have a project in mind or want to collaborate? Feel free to reach
-              out! I&apos;m always open to discussing new opportunities and
-              ideas.
-            </p>
-            <span className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-300">
-              <span className="relative flex w-2 h-2">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-400" />
-              </span>
-              Usually replies within 24 hours
-            </span>
-
-            {/* Contact Cards */}
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={info.label}
-                  className="glow-card bg-[#111111] border border-slate-800 hover:border-slate-600 transition-colors rounded-xl p-4 flex items-center gap-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 + 0.3 }}
-                  whileHover={{ scale: 1.02, x: 5 }}
-                >
-                  <motion.div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                    style={{
-                      color: info.color,
-                      background: `${info.color}1a`,
-                      border: `1px solid ${info.color}40`,
-                    }}
-                    whileHover={{ rotate: 10, scale: 1.1 }}
-                    transition={{ type: 'spring', stiffness: 400 }}
-                  >
-                    <info.icon className="text-2xl" />
-                  </motion.div>
-                  <div>
-                    <p className="text-slate-500 text-sm">{info.label}</p>
-                    {info.href ? (
-                      <a
-                        href={info.href}
-                        target={
-                          info.href.startsWith('http') ? '_blank' : undefined
-                        }
-                        rel={
-                          info.href.startsWith('http')
-                            ? 'noopener noreferrer'
-                            : undefined
-                        }
-                        className="text-white font-medium hover:text-green-400 transition-colors"
-                      >
-                        {info.value}
-                      </a>
-                    ) : (
-                      <p className="text-white font-medium">{info.value}</p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Social Links */}
-            <div className="pt-4">
-              <p className="text-slate-400 text-sm mb-4">
-                Connect with me on social media:
-              </p>
-              <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="w-12 h-12 rounded-xl flex items-center justify-center transition-shadow hover:shadow-[0_0_20px_var(--sc)]"
-                    style={{
-                      color: social.color,
-                      background: `${social.color}14`,
-                      border: `1px solid ${social.color}40`,
-                      '--sc': `${social.color}55`,
-                    }}
-                    initial={{ opacity: 0, scale: 0 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      delay: index * 0.1 + 0.5,
-                      type: 'spring',
-                      stiffness: 200,
-                    }}
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <social.icon className="text-xl" />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            className="glow-card bg-[#111111] border border-slate-800 rounded-2xl p-6 lg:p-8"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            whileHover={{ borderColor: 'rgba(34,197,94, 0.2)' }}
-          >
-            {isSubmitted ? (
-              <motion.div
-                className="h-full flex flex-col items-center justify-center text-center py-12"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200 }}
-              >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                >
-                  <IoCheckmarkCircle className="text-6xl text-green-400 mb-4" />
-                </motion.div>
-                <h4 className="text-2xl font-bold text-white mb-2">
-                  Message Sent!
-                </h4>
-                <p className="text-slate-400">
-                  Thank you for reaching out. I&apos;ll get back to you soon!
-                </p>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <label className="font-body text-slate-400 text-sm mb-2 block">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3.5 bg-surface-dark border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-green-500 transition-colors text-base"
-                      placeholder="Enter your name"
-                    />
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    <label className="font-body text-slate-400 text-sm mb-2 block">
-                      Your Email
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3.5 bg-surface-dark border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-green-500 transition-colors text-base"
-                      placeholder="Enter your email"
-                    />
-                  </motion.div>
-                </div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6 }}
-                >
-                  <label className="font-body text-slate-400 text-sm mb-2 block">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3.5 bg-surface-dark border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-green-500 transition-colors text-base"
-                    placeholder="Enter project inquiry"
-                  />
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.7 }}
-                >
-                  <label className="font-body text-slate-400 text-sm mb-2 block">
-                    Message
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="w-full px-4 py-3.5 bg-surface-dark border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-green-500 transition-colors resize-none text-base"
-                    placeholder="Enter your message here..."
-                  />
-                </motion.div>
-
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-green-500 hover:bg-green-600 text-black font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.8 }}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  {isSubmitting ? (
-                    <motion.div
-                      className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full"
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        ease: 'linear',
-                      }}
-                    />
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
+        <div>
+          <p className="mb-6 flex items-center gap-2 text-sm text-fg-2">
+            <LiveDot />
+            Open to freelance and full-time work
+          </p>
+          <dl className="divide-y divide-line border-y border-line">
+            {DETAILS.map(([label, value, href]) => (
+              <div key={label} className="flex justify-between gap-6 py-4 text-sm">
+                <dt className="text-fg-3">{label}</dt>
+                <dd className="text-right text-fg">
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {value}
+                    </a>
                   ) : (
-                    <>
-                      <MdSend className="text-xl" />
-                      Send Message
-                    </>
+                    value
                   )}
-                </motion.button>
-              </form>
-            )}
-          </motion.div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <h3 className="mb-3 mt-10 text-sm text-fg-2">Elsewhere</h3>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {ELSEWHERE.map(([label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </motion.div>
+
+        <div className="rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8">
+          {status === 'sent' ? (
+            <div className="flex min-h-[360px] flex-col justify-center">
+              <p className="text-2xl font-medium text-fg">Message sent</p>
+              <p className="mt-2 text-fg-2">Thanks for writing. I&apos;ll reply by email.</p>
+              <button
+                onClick={() => setStatus('idle')}
+                className="mt-8 self-start text-sm text-fg-2 underline decoration-line underline-offset-4 hover:text-fg"
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm text-fg-2">Name</span>
+                  <input name="name" value={form.name} onChange={onChange} required className={INPUT} autoComplete="name" />
+                </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm text-fg-2">Email</span>
+                  <input type="email" name="email" value={form.email} onChange={onChange} required className={INPUT} autoComplete="email" />
+                </label>
+              </div>
+              <label className="block">
+                <span className="mb-2 block text-sm text-fg-2">Subject</span>
+                <input name="subject" value={form.subject} onChange={onChange} required className={INPUT} />
+              </label>
+              <label className="block">
+                <span className="mb-2 block text-sm text-fg-2">Message</span>
+                <textarea name="message" value={form.message} onChange={onChange} required rows={6} className={`${INPUT} resize-none`} />
+              </label>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <button type="submit" disabled={status === 'sending'} className={`${BTN_PRIMARY} disabled:opacity-60`}>
+                  {status === 'sending' ? 'Sending…' : 'Send message'}
+                </button>
+                {status === 'error' && (
+                  <p className="text-sm text-[#e5484d]">
+                    That didn&apos;t go through. Try again, or email me directly
+                  </p>
+                )}
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

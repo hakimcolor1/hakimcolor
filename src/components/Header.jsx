@@ -1,369 +1,105 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { gsap } from 'gsap';
+import { useEffect, useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
-import { AiOutlineHome } from 'react-icons/ai';
-import {
-  BsPerson,
-  BsLightning,
-  BsBriefcase,
-  BsFolder,
-  BsEnvelope,
-  BsPatchCheck,
-} from 'react-icons/bs';
 
-const navItems = [
-  { name: 'Home', href: '#', icon: AiOutlineHome },
-  { name: 'About', href: '#about', icon: BsPerson },
-  { name: 'Skills', href: '#skills', icon: BsLightning },
-  { name: 'Experience', href: '#experience', icon: BsBriefcase },
-  { name: 'Projects', href: '#projects', icon: BsFolder },
-  { name: 'Certificates', href: '#certificates', icon: BsPatchCheck },
-  { name: 'Contact', href: '#contact', icon: BsEnvelope },
+const NAV = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Certificates', href: '#certificates' },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'spring',
-      stiffness: 300,
-      damping: 24,
-    },
-  },
-};
-
-const logoVariants = {
-  hidden: { scale: 0, rotate: -180 },
-  visible: {
-    scale: 1,
-    rotate: 0,
-    transition: {
-      type: 'spring',
-      stiffness: 260,
-      damping: 20,
-      delay: 0.1,
-    },
-  },
-};
-
-const mobileMenuVariants = {
-  hidden: {
-    opacity: 0,
-    height: 0,
-    transition: {
-      duration: 0.3,
-      when: 'afterChildren',
-    },
-  },
-  visible: {
-    opacity: 1,
-    height: 'auto',
-    transition: {
-      duration: 0.3,
-      when: 'beforeChildren',
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const mobileItemVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      type: 'spring',
-      stiffness: 300,
-      damping: 24,
-    },
-  },
-};
+function Logo() {
+  return (
+    <a href="#home" className="flex items-center gap-3" aria-label="hakimcolor — back to top">
+      <svg viewBox="0 0 100 100" className="h-8 w-8 rounded-md bg-card p-1" aria-hidden>
+        <rect x="5" y="10" width="12" height="80" fill="#E31B23" />
+        <rect x="17" y="40" width="12" height="20" fill="#FFFFFF" />
+        <rect x="29" y="10" width="12" height="80" fill="#0891B2" />
+        <rect x="50" y="10" width="12" height="80" fill="#ededed" />
+        <polygon points="62,50 95,10 80,10 62,35" fill="#ededed" />
+        <polygon points="62,50 95,90 80,90 62,65" fill="#ededed" />
+      </svg>
+      <span className="text-base font-medium text-fg">hakimcolor</span>
+    </a>
+  );
+}
 
 export default function Header() {
-  const headerRef = useRef(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('#');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const header = headerRef.current;
-    gsap.fromTo(
-      header,
-      { y: -100, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
-    );
-
-    // Scroll spy
-    const handleScroll = () => {
-      const sections = navItems
-        .map((item) => item.href.replace('#', ''))
-        .filter(Boolean);
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(`#${section}`);
-          return;
-        }
+    const onScroll = () => {
+      const y = window.scrollY + 120;
+      let current = '';
+      for (const { href } of NAV) {
+        const el = document.getElementById(href.slice(1));
+        if (el && el.offsetTop <= y) current = href;
       }
-      setActiveSection('#');
+      const contact = document.getElementById('contact');
+      if (contact && contact.offsetTop <= y) current = '#contact';
+      setActive(current);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (href) => {
-    setIsMenuOpen(false);
-    setActiveSection(href);
-
-    if (href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(href.replace('#', ''));
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 w-full border-b border-slate-800/50"
-    >
-      {/* Full-width dark background */}
-      <div className="absolute inset-0 bg-[#0a0a0a] backdrop-blur-md" />
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-bg/90 backdrop-blur">
+      <div className="flex h-16 items-center md:pl-24">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-12">
+          <Logo />
 
-      {/* Full-width green glow line at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-green-500/50 to-transparent" />
-
-      {/* Content constrained to match body layout — sidebar is 96px wide on md+ */}
-      <div className="relative flex items-center justify-between py-3 w-full md:pl-24">
-        <div className="flex items-center justify-between w-[95%] mx-auto">
-          <motion.div
-            className="flex items-center gap-2"
-            variants={logoVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.div
-              className="relative flex items-center justify-center size-10 rounded-lg bg-[#0f0f0f] shadow-xl shadow-[#22c55e]/40 cursor-pointer overflow-hidden p-1"
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleNavClick('#')}
-              style={{
-                boxShadow:
-                  '0 0 20px rgba(34,197,94, 0.4), 0 0 40px rgba(34,197,94, 0.2), inset 0 0 20px rgba(34,197,94, 0.1)',
-              }}
-            >
-              {/* Animated border */}
-              <motion.div
-                className="absolute inset-0 rounded-lg"
-                style={{
-                  background:
-                    'linear-gradient(90deg, #AAFFC7, #a855f7, #ec4899, #AAFFC7)',
-                  backgroundSize: '300% 100%',
-                  padding: '2px',
-                }}
-                animate={{
-                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+            {NAV.map(({ name, href }) => (
+              <a
+                key={name}
+                href={href}
+                className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                  active === href ? 'bg-raised text-fg' : 'text-fg-2 hover:text-fg'
+                }`}
               >
-                <div className="w-full h-full rounded-lg bg-[#0f0f0f]" />
-              </motion.div>
-
-              {/* Logo SVG */}
-              <svg
-                viewBox="0 0 100 100"
-                className="w-full h-full relative z-10"
-              >
-                {/* H letter - Red part */}
-                <rect x="5" y="10" width="12" height="80" fill="#E31B23" />
-                {/* H letter - White connector */}
-                <rect x="17" y="40" width="12" height="20" fill="#FFFFFF" />
-                {/* H letter - Cyan part */}
-                <rect x="29" y="10" width="12" height="80" fill="#0891B2" />
-                {/* K letter - Dark with shadow effect */}
-                <rect x="50" y="10" width="12" height="80" fill="#1f1f1f" />
-                <polygon points="62,50 95,10 80,10 62,35" fill="#1f1f1f" />
-                <polygon points="62,50 95,90 80,90 62,65" fill="#1f1f1f" />
-              </svg>
-
-              {/* Glow effect */}
-              <motion.div
-                className="absolute inset-0 rounded-lg bg-[#22c55e]/20"
-                animate={{
-                  opacity: [0.2, 0.5, 0.2],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              />
-            </motion.div>
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <motion.nav
-            className="hidden md:flex items-center gap-1"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {navItems.map((item) => (
-              <motion.div key={item.name} variants={itemVariants}>
-                <button
-                  onClick={() => handleNavClick(item.href)}
-                  title={item.name}
-                  aria-label={item.name}
-                  className={`px-2.5 lg:px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 group relative overflow-hidden cursor-pointer ${
-                    activeSection === item.href
-                      ? 'text-green-400 bg-green-500/10'
-                      : 'text-white hover:text-green-400 hover:bg-green-500/10'
-                  }`}
-                >
-                  <motion.span
-                    whileHover={{ scale: 1.2, rotate: 10 }}
-                    transition={{ type: 'spring', stiffness: 400 }}
-                  >
-                    <item.icon
-                      className={`text-lg transition-colors ${
-                        activeSection === item.href
-                          ? 'text-green-400'
-                          : 'text-green-500 group-hover:text-green-400'
-                      }`}
-                    />
-                  </motion.span>
-                  <span className="hidden lg:inline">{item.name}</span>
-                  {activeSection === item.href && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-500"
-                      layoutId="activeTab"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 300,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                </button>
-              </motion.div>
+                {name}
+              </a>
             ))}
-          </motion.nav>
+            <a
+              href="#contact"
+              className="ml-3 inline-flex h-9 items-center rounded-lg bg-fg px-4 text-sm font-medium text-black transition-colors hover:bg-white"
+            >
+              Contact
+            </a>
+          </nav>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            className="md:hidden flex items-center justify-center size-10 rounded-lg hover:bg-surface-dark transition-colors text-white"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-fg transition-colors hover:bg-raised md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            <AnimatePresence mode="wait">
-              {isMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <HiX className="text-2xl text-green-500" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <HiMenu className="text-2xl" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
+            {open ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            className="md:hidden relative bg-background-dark/95 backdrop-blur-lg border-t border-slate-800/50"
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-          >
-            <div className="w-[95%] mx-auto md:ml-24 py-4 space-y-2">
-              {navItems.map((item, index) => (
-                <motion.div key={item.name} variants={mobileItemVariants}>
-                  <button
-                    onClick={() => handleNavClick(item.href)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer ${
-                      activeSection === item.href
-                        ? 'bg-green-500/20 text-white border border-green-500/40'
-                        : 'text-white hover:bg-green-500/10 hover:text-green-400'
-                    }`}
-                  >
-                    <motion.div
-                      whileHover={{ scale: 1.2, rotate: 10 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <item.icon className="text-xl text-green-500" />
-                    </motion.div>
-                    <span className="font-medium">{item.name}</span>
-                    {activeSection === item.href && (
-                      <motion.div
-                        className="ml-auto w-2 h-2 rounded-full bg-green-500"
-                        layoutId="activeMobileTab"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 300,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                  </button>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Mobile menu footer */}
-            <motion.div
-              className="w-[95%] mx-auto md:ml-24 py-4 border-t border-slate-800/50"
-              variants={mobileItemVariants}
+      {open && (
+        <nav className="border-t border-line bg-bg px-6 py-3 md:hidden" aria-label="Mobile">
+          {[...NAV, { name: 'Contact', href: '#contact' }].map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              onClick={() => setOpen(false)}
+              className={`block rounded-md px-3 py-3 text-base transition-colors ${
+                active === href ? 'bg-raised text-fg' : 'text-fg-2 hover:text-fg'
+              }`}
             >
-              <p className="text-center text-slate-500 text-sm">
-                © 2024 Muhamaad Azizul Hakim
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {name}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

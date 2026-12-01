@@ -1,19 +1,17 @@
-import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 
-// Title font - modern, premium geometric sans
-const jakarta = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ['latin'],
-  variable: '--font-syne',
-  weight: ['600', '700', '800'],
+  variable: '--font-geist',
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
-// Body font - clean and highly readable
-const inter = Inter({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-space',
-  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-geist-mono',
+  weight: ['400', '500'],
   display: 'swap',
 });
 
@@ -88,7 +86,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0a0a0a',
+  themeColor: '#0b0d14',
   width: 'device-width',
   initialScale: 1,
 };
@@ -140,7 +138,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <body
-        className={`${jakarta.variable} ${inter.variable} font-body text-white min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-green-500 selection:text-black`}
+        className={`${geist.variable} ${geistMono.variable} bg-bg text-fg min-h-screen flex flex-col overflow-x-hidden antialiased`}
       >
         <script
           type="application/ld+json"

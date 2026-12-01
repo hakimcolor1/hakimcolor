@@ -1,7 +1,5 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaGithub,
   FaLinkedin,
@@ -14,201 +12,93 @@ import {
 import { MdEmail } from 'react-icons/md';
 import { useLenis } from './useLenis';
 
+/* Official brand colours, kept on request. Quiet tiles, no glow. */
 const SOCIAL_LINKS = [
-  {
-    href: 'https://github.com/hakimcolor1',
-    icon: FaGithub,
-    label: 'GitHub',
-    color: '#ffffff',
-  },
-  {
-    href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
-    icon: FaLinkedin,
-    label: 'LinkedIn',
-    color: '#0A66C2',
-  },
-  {
-    href: 'https://x.com/hakimcolor',
-    icon: FaXTwitter,
-    label: 'X',
-    color: '#ffffff',
-  },
-  {
-    href: 'https://www.instagram.com/hakim.color/',
-    icon: FaInstagram,
-    label: 'Instagram',
-    color: '#E4405F',
-  },
-  {
-    href: 'https://www.facebook.com/hakimcolorofficial',
-    icon: FaFacebook,
-    label: 'Facebook',
-    color: '#1877F2',
-  },
-  {
-    href: 'https://wa.me/8801818777856',
-    icon: FaWhatsapp,
-    label: 'WhatsApp',
-    color: '#25D366',
-  },
-  {
-    href: 'mailto:hakimcolor777@gmail.com',
-    icon: MdEmail,
-    label: 'Email',
-    color: '#EA4335',
-    mail: true,
-  },
+  { href: 'https://github.com/hakimcolor1', icon: FaGithub, label: 'GitHub', color: '#ededed' },
+  { href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', icon: FaLinkedin, label: 'LinkedIn', color: '#0A66C2' },
+  { href: 'https://x.com/hakimcolor', icon: FaXTwitter, label: 'X', color: '#ededed' },
+  { href: 'https://www.instagram.com/hakim.color/', icon: FaInstagram, label: 'Instagram', color: '#E4405F' },
+  { href: 'https://www.facebook.com/hakimcolorofficial', icon: FaFacebook, label: 'Facebook', color: '#1877F2' },
+  { href: 'https://wa.me/8801818777856', icon: FaWhatsapp, label: 'WhatsApp', color: '#25D366' },
+  { href: 'mailto:hakimcolor777@gmail.com', icon: MdEmail, label: 'Email', color: '#EA4335', mail: true },
 ];
 
 export default function Sidebar() {
-  const [scrollPercent, setScrollPercent] = useState(0);
-  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [percent, setPercent] = useState(0);
   const lenis = useLenis();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const percent =
-        docHeight > 0 ? Math.round((scrollTop / docHeight) * 100) : 0;
-      setScrollPercent(percent);
-      setShowScrollTop(percent > 20);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setPercent(max > 0 ? Math.round((window.scrollY / max) * 100) : 0);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    if (lenis) lenis.scrollTo(0, { duration: 1.5 });
+  const toTop = () => {
+    if (lenis) lenis.scrollTo(0, { duration: 0.9 });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col items-center justify-center w-24 gap-3 fixed left-0 top-0 h-full z-40 bg-background-dark/50 backdrop-blur-sm border-r border-white/10 pt-16">
-        {/* Scroll Progress */}
-        <div className="relative w-12 h-12 mb-2">
-          <svg className="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
-            <circle
-              cx="24"
-              cy="24"
-              r="20"
-              fill="none"
-              stroke="#1f1f1f"
-              strokeWidth="3"
-            />
-            <circle
-              cx="24"
-              cy="24"
-              r="20"
-              fill="none"
-              stroke="#22c55e"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray={125.7}
-              strokeDashoffset={125.7 - (125.7 * scrollPercent) / 100}
-              style={{ transition: 'stroke-dashoffset 0.15s ease-out' }}
-            />
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-[10px] font-bold text-green-500">
-              {scrollPercent}%
-            </span>
-          </div>
-        </div>
-
-        <div className="h-px w-8 bg-slate-700" />
-
+      {/* Desktop rail */}
+      <aside className="fixed left-0 top-0 z-40 hidden h-full w-24 flex-col items-center justify-center gap-2 border-r border-line bg-bg-deep pt-16 md:flex">
         {SOCIAL_LINKS.map(({ href, icon: Icon, label, color, mail }) => (
-          <Link
+          <a
             key={label}
             href={href}
             target={mail ? undefined : '_blank'}
+            rel={mail ? undefined : 'noopener noreferrer'}
             aria-label={label}
-            className="group relative p-3 rounded-full border transition-all duration-300 hover:scale-110"
-            style={{
-              color,
-              borderColor: `${color}40`,
-              background: `${color}14`,
-              boxShadow: `0 0 0 0 ${color}00`,
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = `${color}2e`;
-              e.currentTarget.style.boxShadow = `0 0 18px ${color}55`;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = `${color}14`;
-              e.currentTarget.style.boxShadow = `0 0 0 0 ${color}00`;
-            }}
+            title={label}
+            className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-raised"
+            style={{ color }}
           >
-            <Icon className="w-5 h-5" />
-          </Link>
+            <Icon className="h-5 w-5" />
+          </a>
         ))}
 
-        <div className="h-12 w-px bg-gradient-to-b from-slate-700 to-transparent mt-1" />
+        <div className="my-4 h-px w-8 bg-line" />
 
-        <AnimatePresence>
-          {showScrollTop && (
-            <motion.button
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={scrollToTop}
-              className="p-2.5 rounded-full bg-green-500 hover:bg-green-600 text-black shadow-lg shadow-green-500/25"
-            >
-              <FaArrowUp className="w-4 h-4" />
-            </motion.button>
-          )}
-        </AnimatePresence>
+        <button
+          onClick={toTop}
+          aria-label="Back to top"
+          className="flex h-11 w-11 flex-col items-center justify-center rounded-lg text-fg-3 transition-colors hover:bg-raised hover:text-fg"
+        >
+          <FaArrowUp className="h-3.5 w-3.5" />
+          <span className="mt-1 font-mono text-[10px] tabular-nums">{percent}%</span>
+        </button>
       </aside>
 
-      {/* Mobile Bottom Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a] border-t border-slate-800/50">
-        <div className="h-0.5 bg-slate-800 w-full">
-          <div
-            className="h-full bg-green-500 transition-all duration-150"
-            style={{ width: `${scrollPercent}%` }}
-          />
+      {/* Mobile bottom bar */}
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg-deep md:hidden">
+        <div className="h-0.5 w-full bg-raised">
+          <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
         </div>
         <div className="flex items-center justify-between px-3 py-2">
-          <span className="text-xs font-bold text-green-500 w-8">
-            {scrollPercent}%
-          </span>
-
-          <div className="flex items-center gap-1.5">
-            {SOCIAL_LINKS.map(({ href, icon: Icon, label, color, mail }) => (
-              <Link
-                key={label}
-                href={href}
-                target={mail ? undefined : '_blank'}
-                aria-label={label}
-                className="p-1.5 rounded-lg border active:scale-95"
-                style={{ color, borderColor: `${color}40`, background: `${color}14` }}
-              >
-                <Icon className="w-[18px] h-[18px]" />
-              </Link>
-            ))}
-          </div>
-
-          <AnimatePresence>
-            {showScrollTop ? (
-              <motion.button
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={scrollToTop}
-                className="p-1.5 rounded-lg bg-green-500 text-black"
-              >
-                <FaArrowUp className="w-4 h-4" />
-              </motion.button>
-            ) : (
-              <div className="w-7" />
-            )}
-          </AnimatePresence>
+          {SOCIAL_LINKS.map(({ href, icon: Icon, label, color, mail }) => (
+            <a
+              key={label}
+              href={href}
+              target={mail ? undefined : '_blank'}
+              rel={mail ? undefined : 'noopener noreferrer'}
+              aria-label={label}
+              className="flex h-10 w-10 items-center justify-center rounded-lg active:bg-raised"
+              style={{ color }}
+            >
+              <Icon className="h-[18px] w-[18px]" />
+            </a>
+          ))}
+          <button
+            onClick={toTop}
+            aria-label="Back to top"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-fg-3 active:bg-raised"
+          >
+            <FaArrowUp className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </>

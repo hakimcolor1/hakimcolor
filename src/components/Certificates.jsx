@@ -1,231 +1,53 @@
-'use client';
-import { motion } from 'framer-motion';
-import { BsPatchCheckFill } from 'react-icons/bs';
-import { FaGoogleDrive, FaExternalLinkAlt, FaAward } from 'react-icons/fa';
-import { MdVerified } from 'react-icons/md';
+import { SECTION, SectionHeader, QuietLink, CARD } from './ui';
 
 const DRIVE_LINK =
   'https://drive.google.com/drive/u/0/folders/19dU9Cn9CHqMgTUnqh-6ijrICSktL0LQ7';
 
 const certificates = [
-  {
-    title: 'AI Workflows & Agents GP',
-    issuer: 'Grameenphone',
-    category: 'AI / Agents',
-  },
-  {
-    title: 'GenAI and Prompt Engineering GP',
-    issuer: 'Grameenphone',
-    category: 'Generative AI',
-  },
-  {
-    title: 'Skill Development (PH)',
-    issuer: 'Programming Hero',
-    category: 'Full Stack Dev',
-  },
-  {
-    title: 'WordPress Elementor',
-    issuer: 'Codeman BD',
-    category: 'CMS / Design',
-  },
+  { title: 'AI Workflows & Agents', issuer: 'Grameenphone', category: 'AI and agents' },
+  { title: 'GenAI and Prompt Engineering', issuer: 'Grameenphone', category: 'Generative AI' },
+  { title: 'Skill Development', issuer: 'Programming Hero', category: 'Full stack development' },
+  { title: 'WordPress Elementor', issuer: 'Codeman BD', category: 'CMS and design' },
 ];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 100, damping: 14 },
-  },
-};
 
 export default function Certificates() {
   return (
-    <section
-      className="flex flex-col gap-12 py-16 w-[95%] mx-auto"
-      id="certificates"
-    >
-      <div className="h-px w-full bg-slate-800 mb-4" />
+    <section id="certificates" className={SECTION}>
+      <SectionHeader
+        index="07"
+        title="Certificates"
+        intro="Courses I've completed alongside client work"
+        action={<QuietLink href={DRIVE_LINK}>All originals on Google Drive</QuietLink>}
+      />
 
-      {/* Section header */}
-      <motion.div
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <div>
-          <span className="block font-body text-xs uppercase tracking-[0.3em] text-slate-500 mb-3">
-            (07) — Achievements
-          </span>
-          <h2 className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3">
-            <motion.span
-              className="w-1.5 h-8 bg-green-500 rounded-full"
-              initial={{ height: 0 }}
-              whileInView={{ height: 32 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            />
-            <span>
-              <span className="text-green-500">My</span>{' '}
-              <span className="text-white">Certificates</span>
-            </span>
-          </h2>
-          <p className="font-body text-slate-400 mt-3 max-w-lg leading-relaxed">
-            A collection of certifications I&apos;ve earned through dedicated
-            learning and hands-on practice across web development and design.
-          </p>
-        </div>
-
-        {/* View all button */}
-        <motion.a
-          href={DRIVE_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="self-start md:self-auto flex items-center gap-2 px-5 py-3 rounded-full bg-green-500/10 border border-green-500/40 text-green-400 font-title font-semibold text-sm hover:bg-green-500 hover:text-black transition-all shrink-0"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <FaGoogleDrive className="text-base" />
-          View All Certificates
-          <FaExternalLinkAlt className="text-xs" />
-        </motion.a>
-      </motion.div>
-
-      {/* Decorative stat bar */}
-      <motion.div
-        className="glow-card flex flex-wrap gap-6 p-6 rounded-2xl bg-[#111111] border border-slate-800"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-      >
-        {[
-          { label: 'Certificates Earned', value: '4', icon: FaAward },
-          { label: 'Verified & Authentic', value: '100%', icon: MdVerified },
-          { label: 'Courses Completed', value: '20+', icon: BsPatchCheckFill },
-        ].map((stat, i) => (
-          <div key={i} className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
-              <stat.icon className="text-green-400 text-lg" />
-            </div>
-            <div>
-              <div className="font-title text-xl font-bold text-white">
-                {stat.value}
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {certificates.map((c, i) => (
+          <li key={c.title}>
+            <a
+              href={DRIVE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${CARD} group flex h-full flex-col justify-between gap-10 p-6 transition-colors hover:border-line-strong hover:bg-raised/40`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-xs tabular-nums text-fg-3">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-sm text-fg-3 transition-colors group-hover:text-fg" aria-hidden>
+                  ↗
+                </span>
               </div>
-              <div className="font-body text-xs text-slate-500">
-                {stat.label}
+              <div>
+                <h3 className="text-xl tracking-[-0.01em] text-fg">{c.title}</h3>
+                <p className="mt-2 text-sm text-fg-2">
+                  {c.issuer}
+                  <span className="text-fg-3"> · {c.category}</span>
+                </p>
               </div>
-            </div>
-            {i < 2 && (
-              <div className="hidden sm:block w-px h-8 bg-slate-700 ml-3" />
-            )}
-          </div>
+            </a>
+          </li>
         ))}
-      </motion.div>
-
-      {/* Certificate cards grid */}
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        {certificates.map((cert, index) => (
-          <motion.a
-            key={index}
-            href={DRIVE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            variants={cardVariants}
-            whileHover={{ y: -6, scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="glow-card relative flex flex-col gap-4 p-6 rounded-2xl bg-[#111111] border border-slate-800 hover:border-green-500/50 transition-colors duration-300 cursor-pointer group overflow-hidden"
-          >
-            {/* Subtle glow on hover */}
-            <motion.div
-              className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 0%, rgba(34,197,94,0.10) 0%, transparent 70%)',
-              }}
-            />
-
-            {/* Top row */}
-            <div className="flex items-start justify-between gap-3 relative z-10">
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center shrink-0 group-hover:bg-green-500 group-hover:-rotate-12 transition-all duration-300">
-                <FaAward className="text-green-400 text-lg group-hover:text-black transition-colors" />
-              </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-green-500/10 text-green-400 border-green-500/30 font-body">
-                {cert.category}
-              </span>
-            </div>
-
-            {/* Certificate info */}
-            <div className="relative z-10 flex flex-col gap-1.5">
-              <h3 className="font-title text-base font-bold text-white leading-snug group-hover:text-green-300 transition-colors">
-                {cert.title}
-              </h3>
-              <p className="font-body text-xs text-slate-400 flex items-center gap-1.5">
-                <BsPatchCheckFill className="text-green-500 shrink-0" />
-                {cert.issuer}
-              </p>
-            </div>
-
-            {/* Footer link hint */}
-            <div className="relative z-10 flex items-center gap-1.5 mt-auto pt-2 border-t border-slate-700/50">
-              <FaGoogleDrive className="text-slate-500 text-xs" />
-              <span className="font-body text-xs text-slate-500 group-hover:text-green-400 transition-colors">
-                View on Google Drive
-              </span>
-              <FaExternalLinkAlt className="text-slate-600 text-[10px] ml-auto group-hover:text-green-400 transition-colors" />
-            </div>
-          </motion.a>
-        ))}
-      </motion.div>
-
-      {/* Big CTA banner */}
-      <motion.div
-        className="relative overflow-hidden rounded-2xl border border-green-500/20 bg-linear-to-r from-green-500/10 via-slate-900 to-green-500/5 p-8 flex flex-col sm:flex-row items-center justify-between gap-6"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        {/* Background decoration */}
-        <div className="absolute right-0 top-0 w-64 h-64 bg-green-500/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute left-1/4 bottom-0 w-32 h-32 bg-green-500/5 rounded-full translate-y-1/2 pointer-events-none" />
-
-        <div className="relative z-10">
-          <h4 className="font-title text-xl font-bold text-white mb-1">
-            Want to see all my certificates?
-          </h4>
-          <p className="font-body text-slate-400 text-sm max-w-md">
-            All my verified certificates are stored on Google Drive. Click below
-            to browse the full collection.
-          </p>
-        </div>
-
-        <motion.a
-          href={DRIVE_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative z-10 flex items-center gap-2 px-7 py-3.5 rounded-full bg-green-500 hover:bg-green-400 text-black font-title font-bold text-sm shadow-lg shadow-green-500/25 shrink-0 transition-colors"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <FaGoogleDrive className="text-base" />
-          Open Google Drive
-          <FaExternalLinkAlt className="text-xs" />
-        </motion.a>
-      </motion.div>
+      </ul>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   FaHtml5,
   FaCss3Alt,
@@ -31,666 +30,350 @@ import {
   SiMysql,
   SiStripe,
 } from 'react-icons/si';
-import {
-  MdSchool,
-  MdMenuBook,
-  MdPerson,
-  MdEmail,
-  MdWork,
-  MdLocationOn,
-  MdQuestionAnswer,
-  MdPayment,
-} from 'react-icons/md';
-import { TbBrandNextjs, TbBrandVscode, TbCircleLetterN } from 'react-icons/tb';
-import { IoChevronDown } from 'react-icons/io5';
+import { MdPayment } from 'react-icons/md';
+import { TbBrandNextjs, TbBrandVscode } from 'react-icons/tb';
 import { VscDatabase } from 'react-icons/vsc';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-};
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 100, damping: 12 },
-  },
-};
-const infoItemVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { type: 'spring', stiffness: 100, damping: 12 },
-  },
-};
-
-function SectionHeading({ green, white, eyebrow }) {
-  return (
-    <div className="flex flex-col gap-3">
-    {eyebrow && (
-      <span className="font-body text-xs uppercase tracking-[0.3em] text-slate-500">
-        {eyebrow}
-      </span>
-    )}
-    <motion.h2
-      className="font-title text-3xl md:text-5xl font-extrabold tracking-tight flex items-center gap-3"
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <motion.span
-        className="w-1.5 h-8 bg-green-500 rounded-full"
-        initial={{ height: 0 }}
-        whileInView={{ height: 32 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      />
-      <span>
-        <span className="text-green-500">{green}</span>
-        {white && <span className="text-white"> {white}</span>}
-      </span>
-    </motion.h2>
-    </div>
-  );
-}
+import { HiPlus } from 'react-icons/hi';
+import { SECTION, SectionHeader, LiveDot, CARD } from './ui';
 
 export default function About() {
   return (
-    <section
-      className="pb-20 w-[95%] mx-auto flex flex-col gap-16 relative z-10"
-      id="about"
-    >
-      <div className="h-px w-full bg-slate-800 mb-4" />
-      <motion.div
-        className="flex flex-col gap-12"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        <AboutMe />
-        <Skills />
-      </motion.div>
-      <motion.div
-        className="grid grid-cols-1 xl:grid-cols-2 gap-12"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        <Experience />
-        <Education />
-      </motion.div>
+    <>
+      <AboutMe />
+      <Skills />
+      <Experience />
+      <Education />
       <FAQ />
+    </>
+  );
+}
+
+/* ── About ─────────────────────────────────────────── */
+function AboutMe() {
+  const facts = [
+    ['Name', 'Muhammad Azizul Hakim'],
+    ['Based in', 'Jashore, Khulna, Bangladesh'],
+    ['Experience', '2+ years'],
+    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com'],
+  ];
+  const languages = [
+    ['Bangla', 'Native'],
+    ['English', 'Professional'],
+    ['Hindi', 'Conversational'],
+    ['Urdu', 'Basic'],
+  ];
+
+  return (
+    <section id="about" className={SECTION}>
+      <SectionHeader
+        index="01"
+        title="About"
+        intro="Code that loads fast, reads clearly and keeps working after launch"
+      />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
+        <div className="max-w-2xl space-y-6 text-lg leading-8 text-fg-2">
+          <p>
+            <span className="text-fg">I&apos;m Muhammad Azizul Hakim, a full stack developer.</span>{' '}
+            I build web applications with JavaScript, TypeScript, React, Next.js, Node.js, Express,
+            MongoDB, PostgreSQL and SQL. Most of my work is REST APIs, JWT and Firebase
+            authentication, and database design.
+          </p>
+          <p>
+            Whether it&apos;s a full-stack app, an API or a marketing site, I care about the same
+            things: it loads fast, it&apos;s easy to maintain, and it keeps working after launch. I
+            also build WordPress sites with Elementor and WooCommerce for clients who want to sell
+            online.
+          </p>
+          <p>
+            I like clean code, I&apos;m always learning, and I work best with people who
+            communicate clearly. Search &ldquo;hakimcolor&rdquo; on any platform and you&apos;ll
+            find me.
+          </p>
+        </div>
+
+        <div className={`${CARD} self-start p-6`}>
+          <dl className="divide-y divide-line">
+            {facts.map(([label, value, href]) => (
+              <div key={label} className="flex justify-between gap-6 py-3 text-sm first:pt-0">
+                <dt className="shrink-0 text-fg-3">{label}</dt>
+                <dd className="min-w-0 truncate text-right text-fg">
+                  {href ? (
+                    <a href={href} className="transition-colors hover:text-accent">
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <h3 className="mb-1 mt-8 text-sm text-fg-2">Languages</h3>
+          <dl className="divide-y divide-line">
+            {languages.map(([name, level]) => (
+              <div key={name} className="flex justify-between py-3 text-sm last:pb-0">
+                <dt className="text-fg">{name}</dt>
+                <dd className="text-fg-3">{level}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
     </section>
   );
 }
 
-function AboutMe() {
-  const infoItems = [
-    {
-      label: 'Name',
-      value: 'Muhammad Azizul Hakim',
-      icon: MdPerson,
-      color: 'text-green-400',
-    },
-    {
-      label: 'Email',
-      value: 'hakimcolor777@gmail.com',
-      icon: MdEmail,
-      color: 'text-violet-400',
-    },
-    {
-      label: 'Experience',
-      value: '2+ years experience',
-      icon: MdWork,
-      color: 'text-white',
-    },
-    {
-      label: 'Location',
-      value: 'Jashore, Khulna, Bangladesh',
-      icon: MdLocationOn,
-      color: 'text-green-500',
-    },
-  ];
+/* ── Skills ────────────────────────────────────────── */
+const SKILLS = [
+  {
+    title: 'Frontend',
+    skills: [
+      ['HTML5', FaHtml5],
+      ['CSS3', FaCss3Alt],
+      ['JavaScript', FaJs],
+      ['TypeScript', SiTypescript],
+      ['React', FaReact],
+      ['Next.js', TbBrandNextjs],
+      ['Tailwind CSS', SiTailwindcss],
+      ['Bootstrap', FaBootstrap],
+      ['DaisyUI', SiDaisyui],
+    ],
+  },
+  {
+    title: 'Backend',
+    skills: [
+      ['Node.js', FaNodeJs],
+      ['Express.js', SiExpress],
+      ['Firebase', SiFirebase],
+      ['Prisma', SiPrisma],
+      ['SQL', VscDatabase],
+    ],
+  },
+  {
+    title: 'Databases',
+    skills: [
+      ['MongoDB', SiMongodb],
+      ['PostgreSQL', SiPostgresql],
+      ['MySQL', SiMysql],
+      ['NoSQL', VscDatabase],
+    ],
+  },
+  {
+    title: 'Tools',
+    skills: [
+      ['VS Code', TbBrandVscode],
+      ['Git', FaGitAlt],
+      ['GitHub', FaGithub],
+      ['npm', FaNpm],
+      ['Docker', FaDocker],
+      ['Postman', SiPostman],
+      ['Beekeeper Studio', VscDatabase],
+      ['CI/CD', FaGitAlt],
+    ],
+  },
+  {
+    title: 'WordPress',
+    skills: [
+      ['WordPress', FaWordpress],
+      ['Elementor', FaElementor],
+      ['WooCommerce', SiWoocommerce],
+    ],
+  },
+  {
+    title: 'Payments and hosting',
+    skills: [
+      ['Stripe', SiStripe],
+      ['SSLCommerz', MdPayment],
+      ['Vercel', SiVercel],
+      ['Netlify', SiNetlify],
+    ],
+  },
+];
 
-  const languages = [
-    { name: 'Bangla', level: 'Native', bar: 100 },
-    { name: 'English', level: 'Professional', bar: 80 },
-    { name: 'Hindi', level: 'Conversational', bar: 55 },
-    { name: 'Urdu', level: 'Basic', bar: 30 },
-  ];
-
+function Skills() {
   return (
-    <motion.div className="space-y-6" variants={itemVariants}>
-      <SectionHeading green="About" white="Me" eyebrow="(01) — Who I am" />
-      <motion.div
-        className="glow-card border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#121212]"
-        whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
-        transition={{ duration: 0.3 }}
-      >
-        {/* Top green accent line */}
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-green-500/50 rounded-t-2xl" />
-
-        <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          I&apos;m{' '}
-          <span className="text-white font-semibold">
-            Muhammad Azizul Hakim
-          </span>
-          , a Full Stack Developer with hands-on experience building scalable
-          and secure web applications using{' '}
-          <span className="text-green-400">
-            JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js,
-            MongoDB, PostgreSQL, and SQL
-          </span>
-          . I specialise in RESTful API development, JWT &amp; Firebase
-          Authentication, database design, and writing clean, production-ready
-          code.
-        </motion.p>
-
-        <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10 mt-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          Whether it&apos;s a full-stack app, a REST API, or a polished
-          marketing site — I deliver fast, reliable, and maintainable solutions.
-          I&apos;m also a{' '}
-          <span className="text-green-400">WordPress Elementor Developer</span>,
-          building conversion-optimised, SEO-friendly websites with WooCommerce
-          integration.
-        </motion.p>
-
-        <motion.p
-          className="font-body text-slate-300 leading-relaxed text-lg relative z-10 mt-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
-          I value clean code, continuous learning, and strong collaboration.
-          Search{' '}
-          <span className="text-green-400 font-semibold">
-            &quot;hakimcolor&quot;
-          </span>{' '}
-          on any platform and you&apos;ll find me!
-        </motion.p>
-
-        {/* Info grid */}
-        <motion.div
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 relative z-10"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {infoItems.map((item) => (
-            <motion.div
-              key={item.label}
-              className="flex items-center gap-3 border-l-2 border-slate-700 pl-4"
-              variants={infoItemVariants}
-              whileHover={{
-                x: 5,
-                borderColor: '#22c55e',
-                transition: { duration: 0.2 },
-              }}
-            >
-              <item.icon className={`text-2xl ${item.color}`} />
-              <div className="flex flex-col">
-                <span className="font-body text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">
-                  {item.label}
-                </span>
-                <span className="font-body text-white font-medium">
-                  {item.value}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Languages */}
-        <motion.div
-          className="mt-8 relative z-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-        >
-          <h4 className="font-title text-sm uppercase tracking-widest text-slate-500 font-semibold mb-4">
-            Languages
-          </h4>
-          <div className="flex flex-col gap-3">
-            {languages.map((lang) => (
-              <div key={lang.name} className="flex items-center gap-4">
-                <span className="font-body text-sm font-medium w-24 text-green-400">
-                  {lang.name}
-                </span>
-                <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-green-500"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${lang.bar}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.7, ease: 'easeOut' }}
-                  />
-                </div>
-                <span className="font-body text-xs text-slate-500 w-28 text-right">
-                  {lang.level}
-                </span>
-              </div>
-            ))}
+    <section id="skills" className={SECTION}>
+      <SectionHeader
+        index="02"
+        title="Skills"
+        intro="The tools I use day to day, grouped by where they sit in a project"
+      />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILLS.map(({ title, skills }) => (
+          <div key={title} className={`${CARD} p-5`}>
+            <div className="mb-4 flex items-baseline justify-between">
+              <h3 className="text-base text-fg">{title}</h3>
+              <span className="font-mono text-xs tabular-nums text-fg-3">
+                {String(skills.length).padStart(2, '0')}
+              </span>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {skills.map(([name, Icon]) => (
+                <li
+                  key={name}
+                  className="inline-flex h-8 items-center gap-2 rounded-lg border border-line bg-raised/60 px-3 text-sm text-fg-2"
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-fg-3" aria-hidden />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        ))}
+      </div>
+    </section>
   );
 }
 
-function Skills() {
-  const skillCategories = [
-    {
-      title: 'Frontend',
-      rest: ' Development',
-      accent: '#61DAFB',
-      skills: [
-        { name: 'HTML5', icon: FaHtml5, color: '#E34F26' },
-        { name: 'CSS3', icon: FaCss3Alt, color: '#1572B6' },
-        { name: 'JavaScript', icon: FaJs, color: '#F7DF1E' },
-        { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-        { name: 'React JS', icon: FaReact, color: '#61DAFB' },
-        { name: 'Next.js', icon: TbBrandNextjs, color: '#ffffff' },
-        { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8' },
-        { name: 'Bootstrap', icon: FaBootstrap, color: '#7952B3' },
-        { name: 'DaisyUI', icon: SiDaisyui, color: '#F472B6' },
-      ],
-    },
-    {
-      title: 'Backend',
-      rest: ' Development',
-      accent: '#339933',
-      skills: [
-        { name: 'Node.js', icon: FaNodeJs, color: '#339933' },
-        { name: 'Express.js', icon: SiExpress, color: '#ffffff' },
-        { name: 'Firebase', icon: SiFirebase, color: '#FFCA28' },
-        { name: 'SQL', icon: VscDatabase, color: '#22c55e' },
-        { name: 'Prisma', icon: SiPrisma, color: '#5a67d8' },
-        { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-      ],
-    },
-    {
-      title: 'Database',
-      rest: '',
-      accent: '#47A248',
-      skills: [
-        { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-        { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-        { name: 'MySQL', icon: SiMysql, color: '#00758F' },
-        { name: 'NoSQL', icon: VscDatabase, color: '#22c55e' },
-      ],
-    },
-    {
-      title: 'Tools',
-      rest: ' & Technologies',
-      accent: '#F05032',
-      skills: [
-        { name: 'VS Code', icon: TbBrandVscode, color: '#007ACC' },
-        { name: 'Git', icon: FaGitAlt, color: '#F05032' },
-        { name: 'GitHub', icon: FaGithub, color: '#ffffff' },
-        { name: 'NPM', icon: FaNpm, color: '#CB3837' },
-        { name: 'Netlify', icon: SiNetlify, color: '#00C7B7' },
-        { name: 'Vercel', icon: SiVercel, color: '#ffffff' },
-        { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
-        { name: 'Docker', icon: FaDocker, color: '#2496ED' },
-        { name: 'Beekeeper', icon: VscDatabase, color: '#22c55e' },
-        { name: 'CI/CD', icon: FaGitAlt, color: '#F05032' },
-      ],
-    },
-    {
-      title: 'WordPress',
-      rest: ' Development',
-      accent: '#21759B',
-      skills: [
-        { name: 'WordPress', icon: FaWordpress, color: '#21759B' },
-        { name: 'Elementor', icon: FaElementor, color: '#E2155A' },
-        { name: 'WooCommerce', icon: SiWoocommerce, color: '#96588A' },
-      ],
-    },
-    {
-      title: 'Payment',
-      rest: ' Integration',
-      accent: '#635BFF',
-      skills: [
-        { name: 'Stripe', icon: SiStripe, color: '#635BFF' },
-        { name: 'SSL Commerz', icon: MdPayment, color: '#22c55e' },
-      ],
-    },
-  ];
-
+/* ── Experience and Education ──────────────────────── */
+function TimelineRow({ period, live, title, place, children }) {
   return (
-    <motion.div className="space-y-8" id="skills" variants={itemVariants}>
-      <SectionHeading green="Skills" white="" eyebrow="(02) — What I use" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-        {skillCategories.map((category, catIndex) => (
-          <motion.div
-            key={category.title}
-            className="glow-card border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden relative bg-[#111111]"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: catIndex * 0.08, duration: 0.5 }}
-            whileHover={{ borderColor: 'rgba(34,197,94,0.4)', y: -2 }}
-          >
-            {/* Top accent line */}
-            <div
-              className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl"
-              style={{ backgroundColor: category.accent }}
-            />
-            <div className="flex items-center gap-3 mb-4">
-              <div
-                className="w-1 h-6 rounded-full"
-                style={{ backgroundColor: category.accent }}
-              />
-              <h3 className="font-title text-base font-bold">
-                <span style={{ color: category.accent }}>{category.title}</span>
-                <span className="text-white">{category.rest}</span>
-              </h3>
-              <span className="ml-auto font-mono text-[11px] text-slate-600">
-                {String(category.skills.length).padStart(2, '0')}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {category.skills.map((skill) => (
-                <motion.div
-                  key={skill.name}
-                  className="flex flex-col items-center gap-1.5 p-2.5 sm:p-3 rounded-xl bg-slate-900 border border-slate-700 group"
-                  style={{ minWidth: '52px' }}
-                  whileHover={{
-                    scale: 1.15,
-                    y: -4,
-                    borderColor: skill.color,
-                    backgroundColor: `${skill.color}14`,
-                    boxShadow: `0 8px 28px -6px ${skill.color}66`,
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 18 }}
-                  title={skill.name}
-                >
-                  <skill.icon
-                    className="text-3xl sm:text-4xl transition-all duration-200 group-hover:drop-shadow-[0_0_8px_var(--ic)]"
-                    style={{ color: skill.color, '--ic': skill.color }}
-                  />
-                  <span className="font-body text-[10px] sm:text-xs text-slate-400 whitespace-nowrap group-hover:text-white transition-colors text-center leading-tight">
-                    {skill.name}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+    <div className="grid gap-3 border-t border-line py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
+      <p className="flex items-center gap-2 font-mono text-sm tabular-nums text-fg-3">
+        {live && <LiveDot />}
+        {period}
+      </p>
+      <div>
+        <h3 className="text-xl tracking-[-0.01em] text-fg">{title}</h3>
+        <p className="mt-1 text-sm text-fg-2">{place}</p>
+        {children}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 function Experience() {
-  const experiences = [
+  const items = [
     {
-      title: 'Freelance Full Stack Developer',
-      company: 'Self-Employed',
-      period: '2023 – Present',
+      title: 'Freelance full stack developer',
+      place: 'Self-employed',
+      period: '2023 – now',
+      live: true,
       bullets: [
-        'Building responsive full-stack applications with integrated user dashboards and secure multi-role authentication systems.',
-        'Delivering client-optimised database architectures using MongoDB, PostgreSQL, and NeonDB.',
-        'Developing WordPress sites with Elementor, WooCommerce, and custom theme customisation.',
+        'Building responsive full-stack applications with user dashboards and multi-role authentication',
+        'Designing databases for clients with MongoDB, PostgreSQL and NeonDB',
+        'Building WordPress sites with Elementor and WooCommerce, including custom theme work',
       ],
     },
     {
-      title: 'Full Stack Web Development Training',
-      company: 'Programming Hero',
+      title: 'Full stack web development training',
+      place: 'Programming Hero',
       period: '2024 – 2025',
       bullets: [
-        'Completed intensive full-stack engineering training with hands-on mastery in system architecture and API design.',
-        'Covered relational & non-relational database management (PostgreSQL, MongoDB) and high-performance deployment pipelines.',
-        'Built and deployed production-grade projects using React.js, Node.js, Express.js, Firebase, and JWT.',
+        'Intensive full-stack training focused on system architecture and API design',
+        'Relational and non-relational databases (PostgreSQL, MongoDB) and deployment pipelines',
+        'Built and deployed projects with React, Node.js, Express, Firebase and JWT',
       ],
     },
   ];
 
   return (
-    <motion.div className="space-y-6" id="experience" variants={itemVariants}>
-      <SectionHeading green="Experience" white="" eyebrow="(03) — Where I've worked" />
-      <div className="space-y-6">
-        {experiences.map((exp, index) => (
-          <motion.div
-            key={index}
-            className="relative pl-8 before:absolute before:left-3 before:top-0 before:h-full before:w-px before:bg-gradient-to-b before:from-green-500/70 before:via-green-500/20 before:to-transparent"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.2, duration: 0.5 }}
-          >
-            <motion.div
-              className="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-surface-dark border-2 border-green-500 flex items-center justify-center"
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                delay: index * 0.2 + 0.3,
-                type: 'spring',
-                stiffness: 200,
-              }}
-            >
-              <motion.div
-                className="w-2 h-2 rounded-full bg-green-500"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </motion.div>
-            <motion.div
-              className="glow-card border border-slate-800 bg-[#111111] p-5 rounded-xl"
-              whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.35)' }}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-1">
-                <h3 className="font-title text-lg font-bold">
-                  <span className="text-green-500">
-                    {exp.title.split(' ')[0]}
-                  </span>
-                  <span className="text-white">
-                    {' '}
-                    {exp.title.split(' ').slice(1).join(' ')}
-                  </span>
-                </h3>
-                <span className="inline-flex items-center gap-1.5 font-body text-xs font-mono py-1 px-2 rounded bg-slate-800 text-green-400 w-fit">
-                  {exp.period.includes('Present') && (
-                    <span className="relative flex w-1.5 h-1.5">
-                      <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 animate-ping" />
-                      <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-green-400" />
-                    </span>
-                  )}
-                  {exp.period}
-                </span>
-              </div>
-              <p className="font-body text-sm font-medium text-slate-300 mb-3">
-                {exp.company}
-              </p>
-              <ul className="space-y-1.5">
-                {exp.bullets.map((b, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2 font-body text-sm text-slate-400 leading-relaxed"
-                  >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </motion.div>
+    <section id="experience" className={SECTION}>
+      <SectionHeader index="03" title="Experience" intro="Where I have been building" />
+      <div className="border-b border-line">
+        {items.map(({ bullets, ...e }) => (
+          <TimelineRow key={e.title} {...e}>
+            <ul className="mt-4 space-y-2 leading-relaxed text-fg-2">
+              {bullets.map((b) => (
+                <li key={b} className="flex gap-3">
+                  <span className="mt-3 h-px w-3 shrink-0 bg-fg-3" aria-hidden />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </TimelineRow>
         ))}
       </div>
-    </motion.div>
+    </section>
   );
 }
 
 function Education() {
-  const educations = [
+  const items = [
     {
       title: 'BBA in Management',
-      institution: 'National University, Bangladesh',
+      place: 'National University, Bangladesh',
       period: '2023 – 2027',
-      description:
-        'Pursuing Bachelor of Business Administration in Management.',
-      icon: MdSchool,
+      live: true,
+      text: 'Currently studying for a Bachelor of Business Administration in Management.',
     },
     {
-      title: 'Full Stack Certification',
-      institution: 'Programming Hero',
+      title: 'Full stack certification',
+      place: 'Programming Hero',
       period: '2025',
-      description:
-        'Intensive bootcamp covering MERN stack development and deployment.',
-      icon: MdMenuBook,
+      text: 'Bootcamp covering MERN stack development and deployment.',
     },
   ];
 
   return (
-    <motion.div className="space-y-6" id="education" variants={itemVariants}>
-      <SectionHeading green="Education" white="" eyebrow="(04) — What I've studied" />
-      <div className="space-y-4">
-        {educations.map((edu, index) => (
-          <motion.div
-            key={index}
-            className="glow-card border border-slate-800 bg-[#111111] p-5 rounded-xl flex gap-4 group"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.2, duration: 0.5 }}
-            whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.3)' }}
-          >
-            <div className="w-12 h-12 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0 group-hover:bg-green-500 group-hover:rotate-6 transition-all duration-300">
-              <edu.icon className="text-green-400 text-2xl group-hover:text-black transition-colors" />
-            </div>
-            <div>
-              <h3 className="font-title text-lg font-bold">
-                <span className="text-green-500">
-                  {edu.title.split(' ')[0]}
-                </span>
-                <span className="text-white">
-                  {' '}
-                  {edu.title.split(' ').slice(1).join(' ')}
-                </span>
-              </h3>
-              <p className="font-body text-green-400 font-medium text-sm mb-1">
-                {edu.institution}
-              </p>
-              <p className="font-body text-slate-500 text-xs mb-2">
-                {edu.period}
-              </p>
-              <p className="font-body text-slate-400 text-sm">
-                {edu.description}
-              </p>
-            </div>
-          </motion.div>
+    <section id="education" className={SECTION}>
+      <SectionHeader index="04" title="Education" intro="Study alongside the work" />
+      <div className="border-b border-line">
+        {items.map(({ text, ...e }) => (
+          <TimelineRow key={e.title} {...e}>
+            <p className="mt-4 leading-relaxed text-fg-2">{text}</p>
+          </TimelineRow>
         ))}
       </div>
-    </motion.div>
+    </section>
   );
 }
 
+/* ── FAQ ───────────────────────────────────────────── */
 function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [open, setOpen] = useState(0);
   const faqs = [
     {
-      question: 'Why should you hire me?',
-      answer:
-        'I bring a strong combination of MERN stack, TypeScript, PostgreSQL, and WordPress expertise. I write clean, maintainable code while ensuring responsive design and excellent UX. I focus on your business goals — helping you grow through effective digital solutions.',
+      q: 'Why should you hire me?',
+      a: 'I work across the whole stack — MERN, TypeScript, PostgreSQL — and I can also build and run WordPress sites. I write code that is easy to maintain, I care about responsive layouts and usability, and I keep your business goals in mind, not just the task in front of me.',
     },
     {
-      question: 'How can I help grow your e-commerce business?',
-      answer:
-        'I build fast, SEO-optimized eCommerce websites using React/Next.js or WordPress with WooCommerce. I focus on conversion optimization, mobile responsiveness, secure payment integration, and a smooth user experience.',
+      q: 'Can you help with an e-commerce site?',
+      a: 'Yes. I build online stores with React or Next.js, or with WordPress and WooCommerce. I pay attention to page speed, SEO, the mobile layout, payment integration and a checkout people actually finish.',
     },
     {
-      question: 'What makes my development approach different?',
-      answer:
-        'I prioritize communication and understanding your business goals first. I write clean, scalable code with proper documentation using modern technologies like TypeScript, Prisma, and PostgreSQL for long-term maintainability.',
+      q: 'How do you approach a new project?',
+      a: 'I start by understanding what you want to achieve, then pick the simplest setup that will hold up. I use TypeScript, Prisma and PostgreSQL when a project needs to last, and I document what I build.',
     },
     {
-      question: 'What is my project delivery process?',
-      answer:
-        'Structured 5-step approach: 1) Requirements gathering, 2) Design mockups and approval, 3) Development with regular updates, 4) Testing and QA, 5) Deployment and handoff. I keep you informed at every step.',
+      q: 'What does your delivery process look like?',
+      a: 'Five steps: requirements, design mockups for your approval, development with regular updates, testing, and finally deployment and handoff. You know where things stand at every step.',
     },
   ];
 
   return (
-    <motion.div
-      className="space-y-6"
-      id="faq"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <SectionHeading green="Frequently" white="Asked Questions" eyebrow="(05) — Got questions?" />
-      <div className="space-y-4">
-        {faqs.map((faq, index) => (
-          <motion.div
-            key={index}
-            className={`glow-card border rounded-2xl overflow-hidden transition-colors duration-300 ${openIndex === index ? 'border-green-500/40 bg-green-500/[0.04]' : 'border-slate-800 bg-[#111111]'}`}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.4 }}
-            whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
-          >
-            <button
-              className="w-full p-5 flex items-center justify-between text-left"
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            >
-              <div className="flex items-center gap-3">
-                <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-300 ${openIndex === index ? 'bg-green-500 border-green-500' : 'bg-green-500/10 border-green-500/20'}`}>
-                  <MdQuestionAnswer className={`text-lg transition-colors ${openIndex === index ? 'text-black' : 'text-green-400'}`} />
-                </div>
-                <span className="font-title text-base font-semibold text-white">
-                  {faq.question}
-                </span>
+    <section id="faq" className={SECTION}>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+        <SectionHeader index="05" title="Questions" intro="What clients usually ask before we start" />
+        <div className="border-b border-line">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={f.q} className="border-t border-line">
+                <button
+                  className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                >
+                  <span
+                    className={`text-lg transition-colors ${isOpen ? 'text-fg' : 'text-fg-2 hover:text-fg'}`}
+                  >
+                    {f.q}
+                  </span>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-fg-2 transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                    aria-hidden
+                  >
+                    <HiPlus className="h-4 w-4" />
+                  </span>
+                </button>
+                {isOpen && <p className="max-w-2xl pb-6 leading-relaxed text-fg-2">{f.a}</p>}
               </div>
-              <motion.div
-                animate={{ rotate: openIndex === index ? 180 : 0 }}
-                transition={{ duration: 0.3 }}
-                className="text-green-500"
-              >
-                <IoChevronDown className="text-xl" />
-              </motion.div>
-            </button>
-            <motion.div
-              initial={false}
-              animate={{
-                height: openIndex === index ? 'auto' : 0,
-                opacity: openIndex === index ? 1 : 0,
-              }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="overflow-hidden"
-            >
-              <div className="px-5 pb-5 ml-12 border-l-2 border-green-500/20 pl-4">
-                <p className="font-body text-slate-300 leading-relaxed text-sm">
-                  {faq.answer}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        ))}
+            );
+          })}
+        </div>
       </div>
-    </motion.div>
+    </section>
   );
 }
