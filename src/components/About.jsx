@@ -93,20 +93,23 @@ function AboutMe() {
 }
 
 /* ── Skills ────────────────────────────────────────── */
+/* wide: spans two columns on large screens, so rows fill without gaps */
 const SKILLS = [
   {
     title: 'Frontend',
+    wide: true,
     skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'DaisyUI'],
   },
   { title: 'Backend', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
   { title: 'Databases', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
   {
     title: 'Tools',
+    wide: true,
     skills: ['VS Code', 'Git', 'GitHub', 'npm', 'Docker', 'Postman', 'Beekeeper Studio', 'CI/CD'],
   },
   { title: 'WordPress', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
-  { title: 'Payments and hosting', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
-];
+  { title: 'Payments and hosting', wide: true, skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
+]
 
 function SkillChip({ name }) {
   return (
@@ -128,10 +131,10 @@ function Skills() {
         intro="The tools I use day to day, grouped by where they sit in a project"
       />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {SKILLS.map(({ title, skills }) => (
+        {SKILLS.map(({ title, skills, wide }) => (
           <div
             key={title}
-            className={`${CARD} p-5 sm:p-6`}
+            className={`${CARD} p-5 sm:p-6 ${wide ? 'lg:col-span-2' : ''}`}
           >
             <div className="mb-5 flex items-baseline justify-between">
               <h3 className="text-base font-medium text-fg">{title}</h3>

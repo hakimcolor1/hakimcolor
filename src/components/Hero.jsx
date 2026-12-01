@@ -2,15 +2,12 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { CONTAINER, BTN_PRIMARY, BTN_SECONDARY, LiveDot } from './ui';
+import { TechIcon } from './tech';
 
 const RESUME =
   'https://drive.google.com/file/d/1b8rBshfwkjyEOih8A2-Obn7zDqXohPij/view?usp=sharing';
 
-const FACTS = [
-  ['2+', 'years building'],
-  ['5', 'live projects'],
-  ['4', 'certificates'],
-];
+const STACK = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'PostgreSQL', 'WordPress'];
 
 /* One entrance for the whole first screen: a short fade and rise */
 const enter = {
@@ -55,17 +52,21 @@ export default function Hero() {
             </a>
           </div>
 
-          <dl className="mt-14 grid max-w-md grid-cols-3 border-t border-line pt-6">
-            {FACTS.map(([n, label]) => (
-              <div key={label}>
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-3xl font-medium tabular-nums tracking-[-0.02em] text-fg">
-                  {n}
-                </dd>
-                <dd className="mt-1 text-sm text-fg-3">{label}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-14 border-t border-line pt-6">
+            <p className="text-sm text-fg-3">Main stack</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Main stack">
+              {STACK.map((name) => (
+                <li
+                  key={name}
+                  title={name}
+                  className="inline-flex h-10 items-center gap-2.5 rounded-[10px] border border-line bg-card pl-1.5 pr-3.5 text-sm text-fg-2"
+                >
+                  <TechIcon name={name} />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <figure className="mx-auto w-full max-w-[440px] md:max-w-none">
