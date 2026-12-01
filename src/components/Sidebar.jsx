@@ -45,7 +45,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="fixed left-0 top-0 z-40 hidden h-full w-24 flex-col items-center justify-center gap-2 border-r border-line bg-bg-deep pt-16 md:flex">
+      <aside className="fixed left-0 top-0 z-40 hidden h-full w-24 flex-col items-center justify-center gap-2 border-r border-white/[0.06] bg-[#07080d]/70 pt-16 backdrop-blur-xl md:flex">
         {SOCIAL_LINKS.map(({ href, icon: Icon, label, color, mail }) => (
           <a
             key={label}
@@ -74,7 +74,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg-deep md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.06] bg-[#07080d]/85 backdrop-blur-xl md:hidden">
         <div className="h-0.5 w-full bg-raised">
           <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
         </div>

@@ -48,7 +48,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-line bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#0b0d14]/70 backdrop-blur-xl">
       <div className="flex h-16 items-center md:pl-24">
         <div className="mx-auto flex w-[96%] items-center justify-between px-2 md:w-[90%] md:px-0">
           <Logo />

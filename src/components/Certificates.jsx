@@ -1,4 +1,4 @@
-import { SECTION, SectionHeader, QuietLink, CARD } from './ui';
+import { SECTION, SectionHeader, QuietLink, CARD, CARD_HOVER } from './ui';
 
 const DRIVE_LINK =
   'https://drive.google.com/drive/u/0/folders/19dU9Cn9CHqMgTUnqh-6ijrICSktL0LQ7';
@@ -34,7 +34,7 @@ export default function Certificates() {
               target="_blank"
               rel="noopener noreferrer"
               style={{ backgroundImage: `linear-gradient(135deg, ${ISSUER_COLOR[c.issuer]}1c, transparent 60%)` }}
-              className={`${CARD} group flex h-full flex-col justify-between gap-10 p-6 transition-colors hover:border-line-strong`}
+              className={`${CARD} ${CARD_HOVER} group flex h-full flex-col justify-between gap-10 p-6`}
             >
               <div className="flex items-start justify-between gap-4">
                 <span

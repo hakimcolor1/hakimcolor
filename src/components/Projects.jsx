@@ -3,7 +3,8 @@ import { FaGithub } from 'react-icons/fa';
 import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
-const FRAME_CARD = 'rounded-[20px] border border-line bg-card p-2 transition-colors hover:border-[color:var(--c)]';
+const FRAME_CARD =
+  'group/card rounded-[22px] border border-white/[0.08] bg-[#11141c]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
 
 const projects = [
   {
@@ -145,7 +146,7 @@ function BrowserFrame({ project, priority, sizes }) {
           fill
           sizes={sizes}
           loading={priority ? 'eager' : 'lazy'}
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.04]"
         />
       </div>
     </a>
@@ -189,7 +190,8 @@ function Links({ project }) {
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-9 items-center gap-2 rounded-lg bg-fg px-4 text-sm font-medium text-bg-deep transition-colors hover:bg-white"
+        className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-bg-deep transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-110"
+        style={{ background: `linear-gradient(90deg, ${COLOR[project.title]}, #ffffff)` }}
       >
         Visit site <span aria-hidden>↗&#xFE0E;</span>
       </a>
@@ -222,7 +224,7 @@ export default function Projects() {
 
       {/* Featured */}
       <article
-        style={{ '--c': `${COLOR[featured.title]}66`, backgroundImage: `linear-gradient(135deg, ${COLOR[featured.title]}12, transparent 50%)` }}
+        style={{ '--c': `${COLOR[featured.title]}99`, backgroundImage: `linear-gradient(135deg, ${COLOR[featured.title]}12, transparent 50%)` }}
         className={`${FRAME_CARD} grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10`}>
         <div className="lg:col-span-7">
           <BrowserFrame project={featured} priority sizes="(max-width: 1024px) 100vw, 640px" />
@@ -245,7 +247,7 @@ export default function Projects() {
         {rest.map((p, i) => (
           <article
             key={p.title}
-            style={{ '--c': `${COLOR[p.title]}66`, backgroundImage: `linear-gradient(180deg, ${COLOR[p.title]}12, transparent 45%)` }}
+            style={{ '--c': `${COLOR[p.title]}99`, backgroundImage: `linear-gradient(180deg, ${COLOR[p.title]}12, transparent 45%)` }}
             className={`${FRAME_CARD} flex flex-col`}
           >
             <BrowserFrame project={p} sizes="(max-width: 768px) 100vw, 520px" />

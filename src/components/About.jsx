@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { TechIcon } from './tech';
 import { HiPlus } from 'react-icons/hi';
-import { SECTION, SectionHeader, CARD } from './ui';
+import { SECTION, SectionHeader, CARD, CARD_HOVER } from './ui';
 
 export default function About() {
   return (
@@ -62,7 +62,7 @@ function AboutMe() {
         </div>
 
         <div
-          className={`${CARD} relative self-start overflow-hidden p-6`}
+          className={`${CARD} ${CARD_HOVER} relative self-start overflow-hidden p-6`}
           style={{ backgroundImage: 'linear-gradient(160deg, rgba(61,214,140,0.10), transparent 45%, rgba(79,140,255,0.08))' }}
         >
           <span
@@ -134,7 +134,7 @@ const SKILLS = [
 function SkillChip({ name }) {
   return (
     <li
-      className="group inline-flex h-10 items-center gap-2.5 rounded-[10px] border border-line bg-bg/60 pl-1.5 pr-3.5 text-sm text-fg-2 transition-colors hover:text-fg"
+      className="group inline-flex h-10 items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] pl-1.5 pr-4 text-sm text-fg-2 transition-[transform,color,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:text-fg"
     >
       <TechIcon name={name} />
       {name}
@@ -154,8 +154,8 @@ function Skills() {
         {SKILLS.map(({ title, skills, wide, color }) => (
           <div
             key={title}
-            className={`${CARD} relative overflow-hidden p-5 sm:p-6 ${wide ? 'lg:col-span-2' : ''}`}
-            style={{ backgroundImage: `linear-gradient(180deg, ${color}14, transparent 55%)` }}
+            className={`${CARD} ${CARD_HOVER} relative overflow-hidden p-5 sm:p-6 hover:shadow-[0_24px_60px_-24px_var(--c)] ${wide ? 'lg:col-span-2' : ''}`}
+            style={{ '--c': `${color}aa`, backgroundImage: `radial-gradient(120% 80% at 0% 0%, ${color}22, transparent 60%)` }}
           >
             <span className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: color }} aria-hidden />
             <div className="mb-5 flex items-baseline justify-between">
@@ -183,7 +183,7 @@ function Skills() {
 function TimelineRow({ period, live, title, place, color = '#3DD68C', children }) {
   return (
     <div
-      className="relative grid gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8"
+      className={`${CARD} ${CARD_HOVER} relative grid gap-3 overflow-hidden p-6 hover:shadow-[0_24px_60px_-28px_var(--c)] md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8`}
       style={{ '--c': color, backgroundImage: `linear-gradient(90deg, ${color}17, transparent 50%)` }}
     >
       <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: color }} aria-hidden />

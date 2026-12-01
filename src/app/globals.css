@@ -61,7 +61,6 @@ html {
 body {
   min-height: 100dvh;
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
   color: var(--color-fg);
   font-feature-settings: 'ss01', 'cv11';
 }
@@ -90,6 +89,124 @@ section {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* ── Effects ───────────────────────────────────────── */
+
+/* Aurora backdrop: slow drifting colour behind everything */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop .gridlines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+.backdrop .blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+  100% { transform: translate3d(-4vw, 8vh, 0) scale(0.95); }
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(92deg, #3dd68c 0%, #22d3ee 45%, #818cf8 75%, #e879f9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+.text-fade {
+  background: linear-gradient(180deg, #ffffff 30%, rgb(238 240 245 / 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Spinning rainbow ring around an element */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle {
+  to { --angle: 360deg; }
+}
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+.glow-ring::before,
+.glow-ring::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), #3dd68c, #22d3ee, #6366f1, #e879f9, #ff9f1c, #3dd68c);
+  animation: spin-angle 7s linear infinite;
+  z-index: -1;
+}
+.glow-ring::after {
+  filter: blur(28px);
+  opacity: 0.45;
+}
+
+/* Gentle float for badges */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float 6s ease-in-out infinite; }
+
+/* Infinite logo strip */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover { animation-play-state: paused; }
+.mask-x {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Sections fade up as they scroll in (browsers that support it) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop .blob, .text-gradient, .glow-ring::before, .glow-ring::after, .float, .marquee, .reveal {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

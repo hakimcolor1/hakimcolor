@@ -1,21 +1,22 @@
-/* Shared, deliberately plain building blocks. */
+/* Shared building blocks */
 
 export const CONTAINER = 'mx-auto w-[96%] max-w-[96%] px-2 md:w-[90%] md:max-w-[90%] md:px-0';
 
-export const SECTION = `${CONTAINER} py-20 md:py-28`;
+export const SECTION = `${CONTAINER} reveal py-20 md:py-28`;
 
 export function SectionHeader({ index, title, intro, action }) {
   return (
-    <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
+    <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-3xl">
         {index && (
-          <p className="mb-4 font-mono text-xs tabular-nums text-fg-3">
-            <span className="text-accent">{index}</span>
-            <span className="mx-2 text-line-strong">/</span>
-            <span>{title}</span>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 font-mono text-xs text-fg-2 backdrop-blur">
+            <span className="rounded-full bg-gradient-to-r from-[#3dd68c] to-[#22d3ee] px-2 py-0.5 font-medium tabular-nums text-bg-deep">
+              {index}
+            </span>
+            {title}
           </p>
         )}
-        <h2 className="text-3xl font-medium tracking-[-0.025em] text-fg md:text-[2.75rem] md:leading-[1.1]">
+        <h2 className="text-fade text-3xl font-semibold tracking-[-0.03em] sm:text-4xl md:text-5xl md:leading-[1.08]">
           {intro ? intro : title}
         </h2>
       </div>
@@ -24,13 +25,12 @@ export function SectionHeader({ index, title, intro, action }) {
   );
 }
 
-/* Signature: a small green dot for things that are live right now */
 export function LiveDot({ className = '' }) {
   return (
-    <span
-      className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent ${className}`}
-      aria-hidden
-    />
+    <span className={`relative inline-flex h-2 w-2 shrink-0 ${className}`} aria-hidden>
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+    </span>
   );
 }
 
@@ -40,18 +40,26 @@ export function QuietLink({ href, children, external = true }) {
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className="inline-flex items-center gap-1.5 text-sm text-fg-2 transition-colors hover:text-fg"
+      className="group inline-flex h-10 items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-4 text-sm text-fg-2 transition-colors hover:border-white/20 hover:text-fg md:self-auto"
     >
       {children}
-      <span aria-hidden>↗&#xFE0E;</span>
+      <span aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+        ↗&#xFE0E;
+      </span>
     </a>
   );
 }
 
 export const BTN_PRIMARY =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-bg-deep shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-colors hover:bg-accent-hover active:scale-[0.98]';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3dd68c] to-[#22d3ee] px-6 text-sm font-semibold text-bg-deep shadow-[0_10px_40px_-10px_rgba(61,214,140,0.8)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_50px_-10px_rgba(34,211,238,0.9)] active:translate-y-0';
 
 export const BTN_SECONDARY =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-raised px-5 text-sm font-medium text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:bg-[#222735] active:scale-[0.98]';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-6 text-sm font-medium text-fg backdrop-blur transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]';
 
-export const CARD = 'rounded-2xl border border-line bg-card';
+/* Glassy card */
+export const CARD =
+  'rounded-2xl border border-white/[0.08] bg-[#11141c]/70 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]';
+
+/* Card that lifts on hover */
+export const CARD_HOVER =
+  'transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]';
