@@ -34,7 +34,7 @@ export default function Certificates() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="text-sm text-fg-3 transition-colors group-hover:text-fg" aria-hidden>
-                  ↗
+                  ↗&#xFE0E;
                 </span>
               </div>
               <div>

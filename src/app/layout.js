@@ -136,9 +136,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${geist.variable} ${geistMono.variable}`}>
       <body
-        className={`${geist.variable} ${geistMono.variable} bg-bg text-fg min-h-screen flex flex-col overflow-x-hidden antialiased`}
+        className={`bg-bg text-fg min-h-screen flex flex-col overflow-x-hidden antialiased`}
       >
         <script
           type="application/ld+json"

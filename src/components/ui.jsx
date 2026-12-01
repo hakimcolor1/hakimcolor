@@ -43,7 +43,7 @@ export function QuietLink({ href, children, external = true }) {
       className="inline-flex items-center gap-1.5 text-sm text-fg-2 transition-colors hover:text-fg"
     >
       {children}
-      <span aria-hidden>↗</span>
+      <span aria-hidden>↗&#xFE0E;</span>
     </a>
   );
 }

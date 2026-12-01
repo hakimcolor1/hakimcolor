@@ -9,7 +9,7 @@ const DETAILS = [
 ];
 
 const ELSEWHERE = [
-  ['GitHub', 'https://github.com/hakimcolor'],
+  ['GitHub', 'https://github.com/hakimcolor1'],
   ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7'],
   ['Facebook', 'https://www.facebook.com/hakimcolorofficial'],
 ];

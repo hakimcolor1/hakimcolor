@@ -24,7 +24,7 @@ export default function Hero() {
     <section id="home" className="border-b border-line">
       <motion.div
         {...enter}
-        className={`${CONTAINER} grid min-h-[calc(100svh-4rem)] items-center gap-12 py-14 md:grid-cols-[minmax(0,1fr)_300px] md:py-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20`}
+        className={`${CONTAINER} grid min-h-[calc(100svh-4rem)] items-center gap-12 py-14 md:grid-cols-[minmax(0,1fr)_320px] md:py-20 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20`}
       >
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card py-1.5 pl-3 pr-4 text-sm text-fg-2">
@@ -51,7 +51,7 @@ export default function Hero() {
               See projects
             </a>
             <a href={RESUME} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
-              Résumé <span aria-hidden className="text-fg-3">↗</span>
+              Résumé <span aria-hidden className="text-fg-3">↗&#xFE0E;</span>
             </a>
           </div>
 
@@ -68,17 +68,16 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="mx-auto w-full max-w-[320px] md:max-w-none">
+        <figure className="mx-auto w-full max-w-[440px] md:max-w-none">
           <div className="rounded-[20px] border border-line bg-card p-2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-raised">
+            <div className="relative aspect-square overflow-hidden rounded-xl bg-raised">
               <Image
                 src="/hakimcolor profile.png"
                 alt="Portrait of Muhammad Azizul Hakim"
                 fill
                 priority
-                sizes="(max-width: 768px) 320px, 380px"
+                sizes="(max-width: 768px) 440px, 440px"
                 className="object-cover"
-                style={{ objectPosition: '4% 30%' }}
               />
             </div>
             <figcaption className="flex items-center justify-between gap-4 px-2 pb-1 pt-3">

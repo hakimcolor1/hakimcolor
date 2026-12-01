@@ -11,8 +11,6 @@ const projects = [
       'A local chef bazaar app where admins manage users, chefs upload food, and users order meals with JWT authentication and real-time updates.',
     image: '/localchefBzer_hakimcolor.png',
     liveUrl: 'https://localchefbazaarbyhakimcolor.netlify.app/',
-    githubUrl:
-      'https://github.com/hakimcolor/UI-LocalChefBazaar-Marketplace-for-Local-Home-Cooked-Meals',
     tags: [
       'React',
       'Node.js',
@@ -32,7 +30,6 @@ const projects = [
       'A full-stack on-demand home services marketplace that connects customers with skilled technicians through service discovery, real-time booking, secure digital payments, and transparent reviews.',
     image: '/fixitnow.png',
     liveUrl: 'https://fix-it-now-frontend-rosy.vercel.app/',
-    githubUrl: 'https://github.com/hakimcolor/Fix-it-now-Frontend',
     tags: [
       'Next.js',
       'React',
@@ -57,8 +54,6 @@ const projects = [
       'A comprehensive money management application for tracking income, expenses, and financial reports with interactive charts and analytics.',
     image: '/finance management app.png',
     liveUrl: 'https://fineasmanagmentapp.netlify.app/',
-    githubUrl:
-      'https://github.com/hakimcolor/FinEaseUIIIIIIIIIIIIIIIIIIIIIIIII---Personal-Finance-Management-App',
     tags: [
       'MongoDB',
       'Express',
@@ -75,7 +70,6 @@ const projects = [
       'A community-based platform where users can donate for public damage and upload posts about damaged public property to keep communities clean.',
     image: '/ComunityCCIRP.png',
     liveUrl: 'https://community-cleanliness.netlify.app/',
-    githubUrl: 'https://github.com/hakimcolor/Community-cleanliness-and-issue',
     tags: [
       'React',
       'Node.js',
@@ -92,7 +86,6 @@ const projects = [
       'A pet care website where you can find many different services and book any service easily for your beloved pets during the winter season.',
     image: '/winter pet care.png',
     liveUrl: 'https://petcareinwinterssevises.netlify.app/',
-    githubUrl: 'https://github.com/hakimcolor',
     tags: [
       'React',
       'Node.js',
@@ -184,17 +177,19 @@ function Links({ project }) {
         rel="noopener noreferrer"
         className="inline-flex h-9 items-center gap-2 rounded-lg bg-fg px-4 text-sm font-medium text-bg-deep transition-colors hover:bg-white"
       >
-        Visit site <span aria-hidden>↗</span>
+        Visit site <span aria-hidden>↗&#xFE0E;</span>
       </a>
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm text-fg-2 transition-colors hover:text-fg"
-      >
-        <FaGithub className="h-4 w-4" aria-hidden />
-        Source
-      </a>
+      {project.githubUrl && (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-sm text-fg-2 transition-colors hover:text-fg"
+        >
+          <FaGithub className="h-4 w-4" aria-hidden />
+          Source
+        </a>
+      )}
     </div>
   );
 }
@@ -208,7 +203,7 @@ export default function Projects() {
         index="06"
         title="Projects"
         intro="Things I've designed, built and shipped. Every one is live, so click through and use it"
-        action={<QuietLink href="https://github.com/hakimcolor">More on GitHub</QuietLink>}
+        action={<QuietLink href="https://github.com/hakimcolor1">More on GitHub</QuietLink>}
       />
 
       {/* Featured */}

@@ -230,7 +230,7 @@ function Skills() {
 function TimelineRow({ period, live, title, place, children }) {
   return (
     <div className="grid gap-3 border-t border-line py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
-      <p className="flex items-center gap-2 font-mono text-sm tabular-nums text-fg-3">
+      <p className="flex items-center gap-2 self-start font-mono text-sm tabular-nums text-fg-3 md:h-7">
         {live && <LiveDot />}
         {period}
       </p>
@@ -344,7 +344,7 @@ function FAQ() {
 
   return (
     <section id="faq" className={SECTION}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-start lg:gap-16">
         <SectionHeader index="05" title="Questions" intro="What clients usually ask before we start" />
         <div className="border-b border-line">
           {faqs.map((f, i) => {
