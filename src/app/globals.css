@@ -200,6 +200,43 @@ section {
   to { opacity: 1; transform: none; }
 }
 
+/* Mouse spotlight on cards: glow inside + lit border */
+.spot {
+  position: relative;
+}
+.spot::before,
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.spot::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(34 197 94 / 0.1), transparent 45%);
+}
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(34 197 94 / 0.9), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spot:hover::before,
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* Scroll hint in the hero */
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .backdrop .blob, .text-gradient, .glow-ring::before, .glow-ring::after, .float, .marquee, .reveal {
     animation: none !important;

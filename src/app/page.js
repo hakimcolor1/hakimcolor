@@ -8,11 +8,13 @@ import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
 import Backdrop from '@/components/Backdrop';
 import TechMarquee from '@/components/TechMarquee';
+import Spotlight from '@/components/Spotlight';
 
 export default function Home() {
   return (
     <div className="relative w-full">
       <Backdrop />
+      <Spotlight />
       <Header />
       <Sidebar />
       <div className="pb-16 md:pb-0 md:pl-24">

@@ -58,7 +58,7 @@ export const BTN_SECONDARY =
 
 /* Glassy card */
 export const CARD =
-  'rounded-2xl border border-white/[0.08] bg-[#171717]/70 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]';
+  'spot rounded-2xl border border-white/[0.08] bg-[#171717]/70 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]';
 
 /* Card that lifts on hover */
 export const CARD_HOVER =

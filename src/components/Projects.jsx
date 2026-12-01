@@ -4,7 +4,7 @@ import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
 const FRAME_CARD =
-  'group/card rounded-[22px] border border-white/[0.08] bg-[#171717]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
+  'spot group/card rounded-[22px] border border-white/[0.08] bg-[#171717]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
 
 const projects = [
   {

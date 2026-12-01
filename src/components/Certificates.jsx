@@ -1,3 +1,4 @@
+import { HiOutlineAcademicCap } from 'react-icons/hi2';
 import { SECTION, SectionHeader, QuietLink, CARD, CARD_HOVER } from './ui';
 
 const DRIVE_LINK =
@@ -37,11 +38,13 @@ export default function Certificates() {
               className={`${CARD} ${CARD_HOVER} group flex h-full flex-col justify-between gap-10 p-6`}
             >
               <div className="flex items-start justify-between gap-4">
-                <span
-                  className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs tabular-nums"
-                  style={{ color: ISSUER_COLOR[c.issuer], backgroundColor: `${ISSUER_COLOR[c.issuer]}22` }}
-                >
-                  {String(i + 1).padStart(2, '0')}
+                <span className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                    <HiOutlineAcademicCap className="h-6 w-6" aria-hidden />
+                  </span>
+                  <span className="font-mono text-xs tabular-nums text-fg-3">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                 </span>
                 <span className="text-sm text-fg-3 transition-colors group-hover:text-fg" aria-hidden>
                   ↗&#xFE0E;

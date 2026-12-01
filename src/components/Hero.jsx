@@ -131,6 +131,17 @@ export default function Hero() {
           ))}
         </motion.figure>
       </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-fg-3 transition-colors hover:text-accent md:flex"
+      >
+        <span className="flex h-9 w-6 justify-center rounded-full border border-white/20 pt-2">
+          <span className="scroll-dot h-1.5 w-1.5 rounded-full bg-accent" />
+        </span>
+        Scroll
+      </a>
     </section>
   );
 }

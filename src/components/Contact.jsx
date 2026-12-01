@@ -17,7 +17,7 @@ const ELSEWHERE = [
 ];
 
 const INPUT =
-  'w-full rounded-lg border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-fg-3 transition-colors focus:border-accent focus:outline-none';
+  'w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-base text-fg placeholder:text-fg-3 transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_4px_rgba(34,197,94,0.15)] focus:outline-none';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -56,7 +56,7 @@ export default function Contact() {
       <SectionHeader
         index="08"
         title="Contact"
-        intro="Have a project in mind? Send a message, or email me directly"
+        intro="Let's talk about your next project"
       />
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
