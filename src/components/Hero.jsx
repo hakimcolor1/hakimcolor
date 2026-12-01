@@ -153,10 +153,18 @@ export default function Hero() {
     <section id="home" className="relative w-full pb-10 md:pb-20">
       {/* ═══ DESKTOP ═══ */}
       <div className="hidden md:block">
-        {/* ── BANNER ── */}
+        {/* ── BANNER — full bleed, escapes any parent padding/width ── */}
         <motion.div
-          className="relative w-full overflow-hidden"
-          style={{ height: 'clamp(220px, 30vw, 380px)' }}
+          className="relative overflow-hidden"
+          style={{
+            height: 'clamp(220px, 30vw, 380px)',
+            width: '100vw',
+            position: 'relative',
+            left: '50%',
+            right: '50%',
+            marginLeft: '-50vw',
+            marginRight: '-50vw',
+          }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
@@ -378,11 +386,19 @@ export default function Hero() {
       </div>
 
       {/* ═══ MOBILE ═══ */}
-      <div className="md:hidden flex flex-col items-center text-center gap-4 px-4 pt-4 pb-4">
-        {/* banner */}
+      <div className="md:hidden flex flex-col items-center text-center gap-4 pt-4 pb-4">
+        {/* banner — full bleed on mobile too */}
         <motion.div
-          className="relative w-full rounded-2xl overflow-hidden"
-          style={{ height: '160px' }}
+          className="relative overflow-hidden"
+          style={{
+            height: '180px',
+            width: '100vw',
+            position: 'relative',
+            left: '50%',
+            right: '50%',
+            marginLeft: '-50vw',
+            marginRight: '-50vw',
+          }}
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55 }}
@@ -425,7 +441,7 @@ export default function Hero() {
         </motion.div>
 
         {/* spacer for overlap */}
-        <div className="h-9" />
+        <div className="h-9 w-full px-4" />
 
         {/* available */}
         <motion.span
