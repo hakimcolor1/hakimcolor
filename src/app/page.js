@@ -29,6 +29,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
+          className="w-[98%] mx-auto md:w-full"
           style={{ position: 'relative', zIndex: 1 }}
         >
           <Header />
