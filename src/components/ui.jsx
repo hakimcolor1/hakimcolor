@@ -1,6 +1,6 @@
 /* Shared, deliberately plain building blocks. */
 
-export const CONTAINER = 'w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-12';
+export const CONTAINER = 'mx-auto w-[96%] max-w-[96%] px-2 md:w-[90%] md:max-w-[90%] md:px-0';
 
 export const SECTION = `${CONTAINER} py-20 md:py-28`;
 

@@ -11,7 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-8 border-t border-line bg-bg-deep">
-      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto w-[96%] px-2 md:w-[90%] md:px-0">
         <div className="py-20 md:py-28">
           <p className="text-fg-2">Have a project in mind?</p>
           <a

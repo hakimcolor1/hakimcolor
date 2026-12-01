@@ -1,38 +1,6 @@
 'use client';
 import { useState } from 'react';
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaReact,
-  FaNodeJs,
-  FaBootstrap,
-  FaWordpress,
-  FaGitAlt,
-  FaGithub,
-  FaNpm,
-  FaElementor,
-  FaDocker,
-} from 'react-icons/fa';
-import {
-  SiTailwindcss,
-  SiExpress,
-  SiMongodb,
-  SiFirebase,
-  SiDaisyui,
-  SiNetlify,
-  SiVercel,
-  SiPostman,
-  SiWoocommerce,
-  SiTypescript,
-  SiPrisma,
-  SiPostgresql,
-  SiMysql,
-  SiStripe,
-} from 'react-icons/si';
-import { MdPayment } from 'react-icons/md';
-import { TbBrandNextjs, TbBrandVscode } from 'react-icons/tb';
-import { VscDatabase } from 'react-icons/vsc';
+import { TechIcon } from './tech';
 import { HiPlus } from 'react-icons/hi';
 import { SECTION, SectionHeader, LiveDot, CARD } from './ui';
 
@@ -128,68 +96,28 @@ function AboutMe() {
 const SKILLS = [
   {
     title: 'Frontend',
-    skills: [
-      ['HTML5', FaHtml5],
-      ['CSS3', FaCss3Alt],
-      ['JavaScript', FaJs],
-      ['TypeScript', SiTypescript],
-      ['React', FaReact],
-      ['Next.js', TbBrandNextjs],
-      ['Tailwind CSS', SiTailwindcss],
-      ['Bootstrap', FaBootstrap],
-      ['DaisyUI', SiDaisyui],
-    ],
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'DaisyUI'],
   },
-  {
-    title: 'Backend',
-    skills: [
-      ['Node.js', FaNodeJs],
-      ['Express.js', SiExpress],
-      ['Firebase', SiFirebase],
-      ['Prisma', SiPrisma],
-      ['SQL', VscDatabase],
-    ],
-  },
-  {
-    title: 'Databases',
-    skills: [
-      ['MongoDB', SiMongodb],
-      ['PostgreSQL', SiPostgresql],
-      ['MySQL', SiMysql],
-      ['NoSQL', VscDatabase],
-    ],
-  },
+  { title: 'Backend', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
+  { title: 'Databases', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
   {
     title: 'Tools',
-    skills: [
-      ['VS Code', TbBrandVscode],
-      ['Git', FaGitAlt],
-      ['GitHub', FaGithub],
-      ['npm', FaNpm],
-      ['Docker', FaDocker],
-      ['Postman', SiPostman],
-      ['Beekeeper Studio', VscDatabase],
-      ['CI/CD', FaGitAlt],
-    ],
+    skills: ['VS Code', 'Git', 'GitHub', 'npm', 'Docker', 'Postman', 'Beekeeper Studio', 'CI/CD'],
   },
-  {
-    title: 'WordPress',
-    skills: [
-      ['WordPress', FaWordpress],
-      ['Elementor', FaElementor],
-      ['WooCommerce', SiWoocommerce],
-    ],
-  },
-  {
-    title: 'Payments and hosting',
-    skills: [
-      ['Stripe', SiStripe],
-      ['SSLCommerz', MdPayment],
-      ['Vercel', SiVercel],
-      ['Netlify', SiNetlify],
-    ],
-  },
+  { title: 'WordPress', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
+  { title: 'Payments and hosting', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
 ];
+
+function SkillChip({ name }) {
+  return (
+    <li
+      className="group inline-flex h-10 items-center gap-2.5 rounded-[10px] border border-line bg-bg/60 pl-1.5 pr-3.5 text-sm text-fg-2 transition-colors hover:text-fg"
+    >
+      <TechIcon name={name} />
+      {name}
+    </li>
+  );
+}
 
 function Skills() {
   return (
@@ -199,24 +127,21 @@ function Skills() {
         title="Skills"
         intro="The tools I use day to day, grouped by where they sit in a project"
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {SKILLS.map(({ title, skills }) => (
-          <div key={title} className={`${CARD} p-5`}>
-            <div className="mb-4 flex items-baseline justify-between">
-              <h3 className="text-base text-fg">{title}</h3>
+          <div
+            key={title}
+            className={`${CARD} p-5 sm:p-6`}
+          >
+            <div className="mb-5 flex items-baseline justify-between">
+              <h3 className="text-base font-medium text-fg">{title}</h3>
               <span className="font-mono text-xs tabular-nums text-fg-3">
                 {String(skills.length).padStart(2, '0')}
               </span>
             </div>
             <ul className="flex flex-wrap gap-2">
-              {skills.map(([name, Icon]) => (
-                <li
-                  key={name}
-                  className="inline-flex h-8 items-center gap-2 rounded-lg border border-line bg-raised/60 px-3 text-sm text-fg-2"
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-fg-3" aria-hidden />
-                  {name}
-                </li>
+              {skills.map((name) => (
+                <SkillChip key={name} name={name} />
               ))}
             </ul>
           </div>

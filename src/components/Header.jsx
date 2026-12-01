@@ -50,7 +50,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line bg-bg/90 backdrop-blur">
       <div className="flex h-16 items-center md:pl-24">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-12">
+        <div className="mx-auto flex w-[96%] items-center justify-between px-2 md:w-[90%] md:px-0">
           <Logo />
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">

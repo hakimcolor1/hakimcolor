@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { FaGithub } from 'react-icons/fa';
+import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
 const FRAME_CARD = 'rounded-[20px] border border-line bg-card p-2';
@@ -159,9 +160,10 @@ function Tags({ tags }) {
       {tags.map((t) => (
         <li
           key={t}
-          className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-fg-3"
+          className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-bg/60 pl-1 pr-2 text-xs text-fg-2"
         >
-          {t}
+          <TechIcon name={t} size="sm" />
+          <span className="pl-0.5">{t}</span>
         </li>
       ))}
     </ul>
