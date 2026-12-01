@@ -1,17 +1,19 @@
 'use client';
 import { useState } from 'react';
+import { FaWhatsapp, FaGithub, FaLinkedin, FaFacebook } from 'react-icons/fa6';
+import { MdEmail, MdLocationOn } from 'react-icons/md';
 import { SECTION, SectionHeader, BTN_PRIMARY, LiveDot } from './ui';
 
 const DETAILS = [
-  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com'],
-  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856'],
-  ['Location', 'Dhaka, Bangladesh'],
+  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#EA4335'],
+  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#25D366'],
+  ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#FF9F1C'],
 ];
 
 const ELSEWHERE = [
-  ['GitHub', 'https://github.com/hakimcolor1'],
-  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7'],
-  ['Facebook', 'https://www.facebook.com/hakimcolorofficial'],
+  ['GitHub', 'https://github.com/hakimcolor1', FaGithub, '#FFFFFF'],
+  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', FaLinkedin, '#0A66C2'],
+  ['Facebook', 'https://www.facebook.com/hakimcolorofficial', FaFacebook, '#1877F2'],
 ];
 
 const INPUT =
@@ -63,10 +65,23 @@ export default function Contact() {
             <LiveDot />
             Open to freelance and full-time work
           </p>
-          <dl className="divide-y divide-line border-y border-line">
-            {DETAILS.map(([label, value, href]) => (
-              <div key={label} className="flex justify-between gap-6 py-4 text-sm">
-                <dt className="text-fg-3">{label}</dt>
+          <dl className="space-y-3">
+            {DETAILS.map(([label, value, href, Icon, color]) => (
+              <div
+                key={label}
+                className="flex items-center justify-between gap-4 rounded-xl border border-line bg-card p-3 pr-4 text-sm"
+                style={{ backgroundImage: `linear-gradient(90deg, ${color}17, transparent 55%)` }}
+              >
+                <dt className="flex items-center gap-3 text-fg-3">
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+                    style={{ color, backgroundColor: `${color}22` }}
+                    aria-hidden
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                  </span>
+                  {label}
+                </dt>
                 <dd className="text-right text-fg">
                   {href ? (
                     <a
@@ -86,15 +101,16 @@ export default function Contact() {
           </dl>
 
           <h3 className="mb-3 mt-10 text-sm text-fg-2">Elsewhere</h3>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            {ELSEWHERE.map(([label, href]) => (
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {ELSEWHERE.map(([label, href, Icon, color]) => (
               <li key={label}>
                 <a
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+                  className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line bg-card px-3.5 text-fg-2 transition-colors hover:text-fg"
                 >
+                  <Icon className="h-4 w-4" style={{ color }} aria-hidden />
                   {label}
                 </a>
               </li>
@@ -102,7 +118,15 @@ export default function Contact() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8">
+        <div
+          className="relative overflow-hidden rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8"
+          style={{ backgroundImage: 'linear-gradient(160deg, rgba(61,214,140,0.10), transparent 40%, rgba(79,140,255,0.08))' }}
+        >
+          <span
+            className="absolute inset-x-0 top-0 h-0.5"
+            style={{ background: 'linear-gradient(90deg, #3DD68C, #4F8CFF, #B45CFF)' }}
+            aria-hidden
+          />
           {status === 'sent' ? (
             <div className="flex min-h-[360px] flex-col justify-center">
               <p className="text-2xl font-medium text-fg">Message sent</p>

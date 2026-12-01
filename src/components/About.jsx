@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { TechIcon } from './tech';
 import { HiPlus } from 'react-icons/hi';
-import { SECTION, SectionHeader, LiveDot, CARD } from './ui';
+import { SECTION, SectionHeader, CARD } from './ui';
 
 export default function About() {
   return (
@@ -19,16 +19,16 @@ export default function About() {
 /* ── About ─────────────────────────────────────────── */
 function AboutMe() {
   const facts = [
-    ['Name', 'Muhammad Azizul Hakim'],
-    ['Based in', 'Jashore, Khulna, Bangladesh'],
-    ['Experience', '2+ years'],
-    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com'],
+    ['Name', 'Muhammad Azizul Hakim', null, '#3DD68C'],
+    ['Based in', 'Jashore, Khulna, Bangladesh', null, '#FF9F1C'],
+    ['Experience', '2+ years', null, '#4F8CFF'],
+    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', '#EA4335'],
   ];
   const languages = [
-    ['Bangla', 'Native'],
-    ['English', 'Professional'],
-    ['Hindi', 'Conversational'],
-    ['Urdu', 'Basic'],
+    ['Bangla', 'Native', 100, '#3DD68C'],
+    ['English', 'Professional', 80, '#4F8CFF'],
+    ['Hindi', 'Conversational', 55, '#FF9F1C'],
+    ['Urdu', 'Basic', 30, '#E2498A'],
   ];
 
   return (
@@ -41,7 +41,9 @@ function AboutMe() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
         <div className="max-w-2xl space-y-6 text-lg leading-8 text-fg-2">
           <p>
-            <span className="text-fg">I&apos;m Muhammad Azizul Hakim, a full stack developer.</span>{' '}
+            <span className="text-fg">I&apos;m Muhammad Azizul Hakim, a </span>
+            <span className="text-accent">full stack developer</span>
+            <span className="text-fg">.</span>{' '}
             I build web applications with JavaScript, TypeScript, React, Next.js, Node.js, Express,
             MongoDB, PostgreSQL and SQL. Most of my work is REST APIs, JWT and Firebase
             authentication, and database design.
@@ -54,16 +56,27 @@ function AboutMe() {
           </p>
           <p>
             I like clean code, I&apos;m always learning, and I work best with people who
-            communicate clearly. Search &ldquo;hakimcolor&rdquo; on any platform and you&apos;ll
+            communicate clearly. Search <span className="text-accent">&ldquo;hakimcolor&rdquo;</span> on any platform and you&apos;ll
             find me.
           </p>
         </div>
 
-        <div className={`${CARD} self-start p-6`}>
+        <div
+          className={`${CARD} relative self-start overflow-hidden p-6`}
+          style={{ backgroundImage: 'linear-gradient(160deg, rgba(61,214,140,0.10), transparent 45%, rgba(79,140,255,0.08))' }}
+        >
+          <span
+            className="absolute inset-x-0 top-0 h-0.5"
+            style={{ background: 'linear-gradient(90deg, #3DD68C, #4F8CFF, #E2498A)' }}
+            aria-hidden
+          />
           <dl className="divide-y divide-line">
-            {facts.map(([label, value, href]) => (
+            {facts.map(([label, value, href, color]) => (
               <div key={label} className="flex justify-between gap-6 py-3 text-sm first:pt-0">
-                <dt className="shrink-0 text-fg-3">{label}</dt>
+                <dt className="flex shrink-0 items-center gap-2 text-fg-3">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                  {label}
+                </dt>
                 <dd className="min-w-0 truncate text-right text-fg">
                   {href ? (
                     <a href={href} className="transition-colors hover:text-accent">
@@ -78,11 +91,16 @@ function AboutMe() {
           </dl>
 
           <h3 className="mb-1 mt-8 text-sm text-fg-2">Languages</h3>
-          <dl className="divide-y divide-line">
-            {languages.map(([name, level]) => (
-              <div key={name} className="flex justify-between py-3 text-sm last:pb-0">
-                <dt className="text-fg">{name}</dt>
-                <dd className="text-fg-3">{level}</dd>
+          <dl className="space-y-4 pt-2">
+            {languages.map(([name, level, pct, color]) => (
+              <div key={name} className="text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-fg">{name}</dt>
+                  <dd style={{ color }}>{level}</dd>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised" aria-hidden>
+                  <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+                </div>
               </div>
             ))}
           </dl>
@@ -162,16 +180,27 @@ function Skills() {
 }
 
 /* ── Experience and Education ──────────────────────── */
-function TimelineRow({ period, live, title, place, children }) {
+function TimelineRow({ period, live, title, place, color = '#3DD68C', children }) {
   return (
-    <div className="grid gap-3 border-t border-line py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
-      <p className="flex items-center gap-2 self-start font-mono text-sm tabular-nums text-fg-3 md:h-7">
-        {live && <LiveDot />}
-        {period}
+    <div
+      className="relative grid gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8"
+      style={{ '--c': color, backgroundImage: `linear-gradient(90deg, ${color}17, transparent 50%)` }}
+    >
+      <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: color }} aria-hidden />
+      <p className="self-start md:pt-1">
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs tabular-nums"
+          style={{ color, backgroundColor: `${color}1f` }}
+        >
+          {live && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
+          {period}
+        </span>
       </p>
       <div>
         <h3 className="text-xl tracking-[-0.01em] text-fg">{title}</h3>
-        <p className="mt-1 text-sm text-fg-2">{place}</p>
+        <p className="mt-1 text-sm" style={{ color }}>
+          {place}
+        </p>
         {children}
       </div>
     </div>
@@ -183,6 +212,7 @@ function Experience() {
     {
       title: 'Freelance full stack developer',
       place: 'Self-employed',
+      color: '#3DD68C',
       period: '2023 – now',
       live: true,
       bullets: [
@@ -194,6 +224,7 @@ function Experience() {
     {
       title: 'Full stack web development training',
       place: 'Programming Hero',
+      color: '#B45CFF',
       period: '2024 – 2025',
       bullets: [
         'Intensive full-stack training focused on system architecture and API design',
@@ -206,13 +237,13 @@ function Experience() {
   return (
     <section id="experience" className={SECTION}>
       <SectionHeader index="03" title="Experience" intro="Where I have been building" />
-      <div className="border-b border-line">
+      <div className="space-y-4">
         {items.map(({ bullets, ...e }) => (
           <TimelineRow key={e.title} {...e}>
             <ul className="mt-4 space-y-2 leading-relaxed text-fg-2">
               {bullets.map((b) => (
                 <li key={b} className="flex gap-3">
-                  <span className="mt-3 h-px w-3 shrink-0 bg-fg-3" aria-hidden />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--c)]" aria-hidden />
                   {b}
                 </li>
               ))}
@@ -229,6 +260,7 @@ function Education() {
     {
       title: 'BBA in Management',
       place: 'National University, Bangladesh',
+      color: '#4F8CFF',
       period: '2023 – 2027',
       live: true,
       text: 'Currently studying for a Bachelor of Business Administration in Management.',
@@ -236,6 +268,7 @@ function Education() {
     {
       title: 'Full stack certification',
       place: 'Programming Hero',
+      color: '#FF9F1C',
       period: '2025',
       text: 'Bootcamp covering MERN stack development and deployment.',
     },
@@ -244,7 +277,7 @@ function Education() {
   return (
     <section id="education" className={SECTION}>
       <SectionHeader index="04" title="Education" intro="Study alongside the work" />
-      <div className="border-b border-line">
+      <div className="space-y-4">
         {items.map(({ text, ...e }) => (
           <TimelineRow key={e.title} {...e}>
             <p className="mt-4 leading-relaxed text-fg-2">{text}</p>
@@ -291,10 +324,18 @@ function FAQ() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                 >
-                  <span
-                    className={`text-lg transition-colors ${isOpen ? 'text-fg' : 'text-fg-2 hover:text-fg'}`}
-                  >
-                    {f.q}
+                  <span className="flex items-center gap-4">
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs tabular-nums"
+                      style={{ color: ['#3DD68C', '#4F8CFF', '#FF9F1C', '#E2498A'][i], backgroundColor: `${['#3DD68C', '#4F8CFF', '#FF9F1C', '#E2498A'][i]}1f` }}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={`text-lg transition-colors ${isOpen ? 'text-fg' : 'text-fg-2 hover:text-fg'}`}
+                    >
+                      {f.q}
+                    </span>
                   </span>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform ${isOpen ? 'rotate-45 border-accent/40 bg-accent/10 text-accent' : 'border-line text-fg-2'}`}
@@ -303,7 +344,7 @@ function FAQ() {
                     <HiPlus className="h-4 w-4" />
                   </span>
                 </button>
-                {isOpen && <p className="max-w-2xl pb-6 leading-relaxed text-fg-2">{f.a}</p>}
+                {isOpen && <p className="max-w-2xl pb-6 pl-12 leading-relaxed text-fg-2">{f.a}</p>}
               </div>
             );
           })}

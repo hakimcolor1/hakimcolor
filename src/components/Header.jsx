@@ -59,7 +59,7 @@ export default function Header() {
                 key={name}
                 href={href}
                 className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                  active === href ? 'bg-raised text-fg' : 'text-fg-2 hover:text-fg'
+                  active === href ? 'bg-accent/10 text-accent' : 'text-fg-2 hover:text-fg'
                 }`}
               >
                 {name}
@@ -67,7 +67,7 @@ export default function Header() {
             ))}
             <a
               href="#contact"
-              className="ml-3 inline-flex h-9 items-center rounded-lg bg-fg px-4 text-sm font-medium text-black transition-colors hover:bg-white"
+              className="ml-3 inline-flex h-9 items-center rounded-lg bg-accent px-4 text-sm font-medium text-black transition-colors hover:bg-accent-hover"
             >
               Contact
             </a>
@@ -92,7 +92,7 @@ export default function Header() {
               href={href}
               onClick={() => setOpen(false)}
               className={`block rounded-md px-3 py-3 text-base transition-colors ${
-                active === href ? 'bg-raised text-fg' : 'text-fg-2 hover:text-fg'
+                active === href ? 'bg-accent/10 text-accent' : 'text-fg-2 hover:text-fg'
               }`}
             >
               {name}
