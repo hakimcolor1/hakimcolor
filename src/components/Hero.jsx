@@ -145,413 +145,162 @@ function CTAButtons({ small = false }) {
 }
 
 /* ═══════════════════════════════════════════════════
-   HERO
+   HERO — one responsive layout (mobile → desktop)
+   banner (short, cover-cropped) → profile pic overlapping
+   bottom-left → name + info left-aligned underneath
 ════════════════════════════════════════════════════ */
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.5 },
+});
+
 export default function Hero() {
   return (
     <section id="home" className="w-full pb-12 md:pb-20">
-      {/* ══════════ DESKTOP ══════════ */}
-      <div className="hidden md:block">
-        {/* ── Unified Hero Card ── */}
+      {/* ── BANNER ──
+          mobile: full-bleed (parent is 98% wide & centred)
+          desktop: fills the content column beside the fixed sidebar */}
+      <motion.div
+        className="relative overflow-hidden group w-screen ml-[calc(50%-50vw)] md:w-full md:ml-0"
+        style={{ height: 'clamp(140px, 22vw, 290px)' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+      >
         <motion.div
-          className="relative overflow-hidden rounded-b-3xl border border-slate-800/60 shadow-2xl shadow-black/40"
-          style={{
-            width: '100vw',
-            marginLeft: 'calc(50% - 50vw)',
-            background: 'linear-gradient(180deg, #0d1829 0%, #0b1120 100%)',
-          }}
-          initial={{ opacity: 0, y: -20 }}
+          className="absolute inset-0"
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Image
+            src="/hakimcolor banner.jpeg"
+            alt="Hakim banner"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_45%] transition-transform duration-[1500ms] ease-out group-hover:scale-[1.03]"
+          />
+        </motion.div>
+
+        {/* light fade only at the very bottom so the image stays crisp */}
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/25 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
+
+        {/* Open to Work */}
+        <motion.div
+          className="absolute top-3 right-3 md:top-4 md:right-6 flex items-center gap-1.5 py-1 px-3 md:py-1.5 md:px-4 rounded-full bg-[#0b1120]/80 backdrop-blur-md border border-green-500/50 text-[10px] md:text-xs font-bold text-green-400 shadow-lg shadow-green-500/20"
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ delay: 0.8 }}
         >
-          {/* ── BANNER IMAGE — full width, natural ratio ── */}
-          <div className="relative w-full" style={{ aspectRatio: '1050/350' }}>
-            <Image
-              src="/hakimcolor banner.jpeg"
-              alt="Hakim Banner"
-              fill
-              priority
-              className="object-fill"
-              sizes="100vw"
-            />
-            {/* gradient fade bottom */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b1120]" />
-            {/* subtle dark vignette sides */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/40 via-transparent to-[#0b1120]/20" />
+          <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-400 animate-pulse" />
+          Open to Work
+        </motion.div>
+      </motion.div>
 
-            {/* Open to Work — top right */}
-            <motion.div
-              className="absolute top-4 right-5 flex items-center gap-2 py-1.5 px-4 rounded-full bg-black/60 backdrop-blur-md border border-green-500/50 text-xs font-bold text-green-400"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8 }}
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              Open to Work
-            </motion.div>
-
-            {/* Location — top left */}
-            <motion.div
-              className="absolute top-4 left-5 flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-black/50 backdrop-blur-md border border-slate-700/50 text-xs text-slate-300"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.9 }}
-            >
-              <MdLocationOn className="text-green-400 text-sm" />
-              Bangladesh · Remote
-            </motion.div>
-
-            {/* ── Profile pic — bottom-left, overlapping ── */}
-            <motion.div
-              className="absolute z-10"
-              style={{ bottom: '-60px', left: '48px' }}
-              initial={{ opacity: 0, scale: 0.5, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{
-                delay: 0.5,
-                type: 'spring',
-                stiffness: 90,
-                damping: 14,
+      {/* ── PROFILE + INFO ── */}
+      <div className="px-3 sm:px-6 lg:px-10 xl:px-16">
+        {/* pic row: pic overlaps banner, location chip on the right */}
+        <div className="flex items-end justify-between gap-3">
+          <motion.div
+            className="relative z-10 shrink-0"
+            style={{ marginTop: 'clamp(-88px, -7vw, -52px)' }}
+            initial={{ opacity: 0, scale: 0.6, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.35, type: 'spring', stiffness: 110, damping: 14 }}
+          >
+            <div className="absolute inset-0 rounded-full bg-green-400/25 blur-2xl scale-125 pointer-events-none" />
+            <div
+              className="relative rounded-full overflow-hidden border-4 border-[#0b1120] ring-2 ring-green-500/50 shadow-2xl shadow-green-500/30"
+              style={{
+                width: 'clamp(96px, 12vw, 160px)',
+                height: 'clamp(96px, 12vw, 160px)',
               }}
             >
-              {/* glow */}
-              <div className="absolute inset-0 rounded-full bg-green-400/30 blur-2xl scale-150 pointer-events-none" />
-              {/* ring + border */}
-              <div
-                className="relative rounded-full ring-4 ring-green-500/40 shadow-2xl shadow-green-500/40"
-                style={{
-                  padding: 4,
-                  background: '#0b1120',
-                  borderRadius: '50%',
-                }}
-              >
-                <div
-                  className="relative overflow-hidden rounded-full"
-                  style={{ width: 148, height: 148 }}
-                >
-                  <Image
-                    src="/hakimcolor profile.png"
-                    alt="Muhamaad Azizul Hakim"
-                    fill
-                    priority
-                    className="object-cover object-top"
-                    sizes="148px"
-                  />
-                </div>
-              </div>
-              {/* online dot */}
-              <span className="absolute bottom-3 right-3 w-5 h-5 rounded-full bg-green-400 border-[3px] border-[#0b1120] animate-pulse shadow-lg shadow-green-400/60" />
-            </motion.div>
-          </div>
-
-          {/* ── INFO SECTION — below banner, inside same card ── */}
-          <motion.div
-            className="px-10 pb-8 flex flex-col gap-5"
-            style={{ paddingTop: '72px' }} /* space for pic overlap */
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65 }}
-          >
-            {/* name + role */}
-            <div style={{ marginLeft: '196px' }}>
-              {' '}
-              {/* clear the profile pic */}
-              <h1 className="text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight leading-tight">
-                <span className="text-white">Muhamaad </span>
-                <span className="text-green-400">Azizul Hakim</span>
-              </h1>
-              <h2 className="text-base lg:text-lg font-semibold mt-1 flex items-center gap-2 text-slate-200">
-                <span className="p-1 rounded-md bg-green-500/15">
-                  <MdCode className="text-green-400 text-base" />
-                </span>
-                <RoleTyper />
-              </h2>
+              <Image
+                src="/hakimcolor profile.png"
+                alt="Muhamaad Azizul Hakim"
+                fill
+                priority
+                sizes="160px"
+                className="object-cover object-top"
+              />
             </div>
-
-            {/* divider */}
-            <div className="h-px bg-gradient-to-r from-green-500/30 via-slate-700/40 to-transparent" />
-
-            {/* stack + bio + buttons — full row */}
-            <div className="flex flex-col gap-4 max-w-4xl">
-              {/* tech stack */}
-              <div className="flex flex-wrap gap-2">
-                {STACK.map(({ label, icon: Icon, color }) => (
-                  <motion.span
-                    key={label}
-                    className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300 hover:border-green-500/50 hover:text-white hover:bg-slate-700/60 transition-all cursor-default"
-                    whileHover={{ scale: 1.06, y: -1 }}
-                  >
-                    <Icon style={{ color }} className="w-3.5 h-3.5" />
-                    {label}
-                  </motion.span>
-                ))}
-              </div>
-
-              {/* bio */}
-              <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
-                Full Stack Developer with{' '}
-                <span className="text-green-400 font-semibold">2+ years</span>{' '}
-                building scalable apps with MERN, PostgreSQL, TypeScript &amp;
-                Next.js. Also a{' '}
-                <span className="text-green-400 font-semibold">
-                  WordPress Elementor
-                </span>{' '}
-                Developer for fast, SEO-ready sites.
-              </p>
-
-              {/* buttons + socials */}
-              <div className="flex items-center gap-6 flex-wrap">
-                <CTAButtons />
-                <div className="flex items-center gap-3 pl-5 border-l border-slate-700/70">
-                  {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
-                    <motion.div
-                      key={label}
-                      whileHover={{ scale: 1.25, y: -3 }}
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <Link
-                        href={href}
-                        target={mail ? undefined : '_blank'}
-                        aria-label={label}
-                        className={`text-slate-400 ${color} transition-colors`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <span className="absolute bottom-[8%] right-[8%] w-3.5 h-3.5 md:w-4 md:h-4 rounded-full bg-green-400 border-[3px] border-[#0b1120] animate-pulse shadow-lg shadow-green-400/60" />
           </motion.div>
 
-          {/* ── STATS BAR — inside card, bottom ── */}
           <motion.div
-            className="grid grid-cols-4 divide-x divide-slate-800/80 border-t border-slate-800/60"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.0 }}
+            className="mb-2 flex items-center gap-1.5 py-1 px-3 rounded-full bg-slate-800/60 border border-slate-700/50 text-[11px] md:text-xs text-slate-300 whitespace-nowrap"
+            {...fadeUp(0.6)}
           >
-            {STATS.map(({ value, label, emoji }, i) => (
-              <motion.div
-                key={label}
-                className="flex flex-col items-center justify-center gap-1 py-5 group hover:bg-green-500/5 transition-colors cursor-default"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.05 + i * 0.08 }}
-              >
-                <span className="text-xl">{emoji}</span>
-                <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
-                  {value}
-                </span>
-                <span className="text-xs text-slate-500 font-medium">
-                  {label}
-                </span>
-              </motion.div>
-            ))}
+            <MdLocationOn className="text-green-400 text-sm" />
+            Bangladesh · Remote
           </motion.div>
-        </motion.div>
+        </div>
 
-        {/* scroll hint */}
-        <motion.div
-          className="flex flex-col items-center gap-2 mt-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-        >
-          <span className="text-slate-600 text-[11px] tracking-[0.2em] uppercase">
-            scroll down
-          </span>
-          <motion.div
-            className="w-5 h-9 rounded-full border-2 border-slate-700 flex justify-center pt-1.5"
-            animate={{ borderColor: ['#334155', '#22c55e', '#334155'] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <motion.div
-              className="w-1 h-1 rounded-full bg-green-400"
-              animate={{ y: [0, 14, 0] }}
-              transition={{
-                duration: 1.4,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            />
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* ══════════ MOBILE ══════════ */}
-      <div className="md:hidden flex flex-col items-center text-center gap-4 pb-4">
-        {/* unified mobile card */}
-        <motion.div
-          className="relative w-full overflow-hidden rounded-b-2xl border border-slate-800/50"
-          style={{
-            width: '100vw',
-            marginLeft: 'calc(50% - 50vw)',
-            background: '#0d1829',
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          {/* banner */}
-          <div className="relative w-full" style={{ aspectRatio: '1050/400' }}>
-            <Image
-              src="/hakimcolor banner.jpeg"
-              alt="Banner"
-              fill
-              priority
-              className="object-fill"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d1829]" />
-
-            {/* Open to Work */}
-            <div className="absolute top-2.5 right-3 flex items-center gap-1.5 py-1 px-3 rounded-full bg-black/60 backdrop-blur-sm border border-green-500/50 text-[10px] font-bold text-green-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              Open to Work
-            </div>
-
-            {/* profile pic — centred overlapping bottom */}
-            <motion.div
-              className="absolute -bottom-10 left-1/2 -translate-x-1/2 z-10"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, type: 'spring', stiffness: 120 }}
-            >
-              <div className="absolute inset-0 rounded-full bg-green-400/20 blur-xl scale-125 pointer-events-none" />
-              <div
-                className="relative rounded-full ring-4 ring-green-500/40 shadow-xl"
-                style={{
-                  padding: 3,
-                  background: '#0d1829',
-                  borderRadius: '50%',
-                }}
-              >
-                <div
-                  className="relative overflow-hidden rounded-full"
-                  style={{ width: 90, height: 90 }}
-                >
-                  <Image
-                    src="/hakimcolor profile.png"
-                    alt="Muhamaad Azizul Hakim"
-                    fill
-                    priority
-                    className="object-cover object-top"
-                    sizes="90px"
-                  />
-                </div>
-              </div>
-              <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-green-400 border-2 border-[#0d1829] animate-pulse" />
-            </motion.div>
-          </div>
-
-          {/* mobile info */}
-          <div
-            className="flex flex-col items-center gap-3 px-4 pb-5"
-            style={{ paddingTop: '52px' }}
-          >
-            {/* available */}
-            <motion.span
-              className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-bold text-green-400"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              Available for Work
-            </motion.span>
-
-            {/* name */}
-            <motion.h1
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.56 }}
+        {/* name + info — left aligned */}
+        <div className="mt-4 flex flex-col gap-4 max-w-4xl">
+          <motion.div className="flex flex-col gap-1.5" {...fadeUp(0.5)}>
+            <h1
+              className="font-extrabold tracking-tight leading-[1.1]"
+              style={{ fontSize: 'clamp(1.65rem, 4vw, 3rem)' }}
             >
               <span className="text-white">Muhamaad </span>
               <span className="text-green-400">Azizul Hakim</span>
-            </motion.h1>
-
-            {/* role */}
-            <motion.h2
-              className="text-sm font-semibold flex items-center justify-center gap-1.5 text-slate-200"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.63 }}
+            </h1>
+            <h2
+              className="font-semibold flex items-center gap-2 text-slate-200 min-h-[1.6em]"
+              style={{ fontSize: 'clamp(0.9rem, 1.5vw, 1.15rem)' }}
             >
-              <MdCode className="text-green-400 text-base shrink-0" />
+              <span className="p-1 rounded-md bg-green-500/15 shrink-0">
+                <MdCode className="text-green-400" />
+              </span>
               <RoleTyper />
-            </motion.h2>
+            </h2>
+          </motion.div>
 
-            {/* location */}
-            <motion.p
-              className="text-xs text-slate-500 flex items-center justify-center gap-1 -mt-1"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.68 }}
-            >
-              <MdLocationOn className="text-green-500 text-sm" /> Bangladesh ·
-              Remote
-            </motion.p>
+          <div className="h-px bg-gradient-to-r from-green-500/40 via-slate-700/40 to-transparent" />
 
-            {/* divider */}
-            <div className="w-full h-px bg-slate-800/60" />
+          {/* tech stack */}
+          <motion.div className="flex flex-wrap gap-1.5 md:gap-2" {...fadeUp(0.62)}>
+            {STACK.map(({ label, icon: Icon, color }) => (
+              <motion.span
+                key={label}
+                className="inline-flex items-center gap-1.5 py-1 px-2.5 md:px-3 rounded-full bg-slate-800/80 border border-slate-700/60 text-[11px] md:text-xs text-slate-300 hover:border-green-500/50 hover:text-white transition-colors cursor-default"
+                whileHover={{ scale: 1.06, y: -1 }}
+              >
+                <Icon style={{ color }} className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                {label}
+              </motion.span>
+            ))}
+          </motion.div>
 
-            {/* stack pills */}
-            <motion.div
-              className="flex flex-wrap justify-center gap-1.5"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.72 }}
-            >
-              {STACK.map(({ label, icon: Icon, color }) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300"
-                >
-                  <Icon style={{ color }} className="w-3 h-3" /> {label}
-                </span>
-              ))}
-            </motion.div>
+          {/* bio */}
+          <motion.p
+            className="text-[13px] md:text-sm text-slate-400 leading-relaxed max-w-2xl"
+            {...fadeUp(0.7)}
+          >
+            Full Stack Developer with{' '}
+            <span className="text-green-400 font-semibold">2+ years</span>{' '}
+            building scalable apps with MERN, PostgreSQL, TypeScript &amp;
+            Next.js. Also a{' '}
+            <span className="text-green-400 font-semibold">WordPress Elementor</span>{' '}
+            Developer for fast, SEO-ready sites.
+          </motion.p>
 
-            {/* bio */}
-            <motion.p
-              className="text-xs text-slate-400 leading-relaxed max-w-sm"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.78 }}
-            >
-              Full Stack Developer with{' '}
-              <span className="text-green-400 font-semibold">2+ years</span>{' '}
-              building scalable apps with MERN, PostgreSQL, TypeScript &amp;
-              Next.js. Also a{' '}
-              <span className="text-green-400 font-semibold">
-                WordPress Elementor
-              </span>{' '}
-              Developer for fast, SEO-ready sites.
-            </motion.p>
-
-            {/* CTA */}
-            <motion.div
-              className="flex justify-center"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.84 }}
-            >
-              <CTAButtons small />
-            </motion.div>
-
-            {/* socials */}
-            <motion.div
-              className="flex items-center gap-4 pt-2 border-t border-slate-800/60 w-full justify-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.9 }}
-            >
+          {/* buttons + socials */}
+          <motion.div
+            className="flex flex-wrap items-center gap-x-6 gap-y-4"
+            {...fadeUp(0.78)}
+          >
+            <CTAButtons />
+            <div className="flex items-center gap-4 sm:pl-6 sm:border-l border-slate-700/70">
               {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
                 <motion.div
                   key={label}
-                  whileHover={{ scale: 1.25, y: -2 }}
+                  whileHover={{ scale: 1.25, y: -3 }}
                   whileTap={{ scale: 0.9 }}
                 >
                   <Link
@@ -564,31 +313,29 @@ export default function Hero() {
                   </Link>
                 </motion.div>
               ))}
-            </motion.div>
-          </div>
-
-          {/* stats */}
-          <motion.div
-            className="grid grid-cols-4 divide-x divide-slate-800/60 border-t border-slate-800/60"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.96 }}
-          >
-            {STATS.map(({ value, label, emoji }) => (
-              <div
-                key={label}
-                className="flex flex-col items-center justify-center gap-0.5 py-4"
-              >
-                <span className="text-base">{emoji}</span>
-                <span className="text-lg font-extrabold text-green-400 leading-none">
-                  {value}
-                </span>
-                <span className="text-[9px] text-slate-500 leading-tight">
-                  {label}
-                </span>
-              </div>
-            ))}
+            </div>
           </motion.div>
+        </div>
+
+        {/* stats */}
+        <motion.div
+          className="mt-8 grid grid-cols-4 divide-x divide-slate-800/80 rounded-xl md:rounded-2xl overflow-hidden border border-slate-800/60 bg-[#0f172a]"
+          {...fadeUp(0.9)}
+        >
+          {STATS.map(({ value, label, emoji }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center justify-center gap-0.5 md:gap-1 py-3 md:py-5 px-1 group hover:bg-green-500/5 transition-colors cursor-default"
+            >
+              <span className="text-sm md:text-xl">{emoji}</span>
+              <span className="text-lg md:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
+                {value}
+              </span>
+              <span className="text-[9px] md:text-xs text-slate-500 font-medium text-center leading-tight">
+                {label}
+              </span>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
