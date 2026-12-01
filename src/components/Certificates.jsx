@@ -67,7 +67,7 @@ export default function Certificates() {
               Achievements
             </span>
           </div>
-          <h3 className="font-title text-3xl md:text-4xl font-bold flex items-center gap-3">
+          <h3 className="font-title text-4xl md:text-6xl font-extrabold tracking-tight flex items-center gap-3">
             <motion.span
               className="w-1.5 h-8 bg-green-500 rounded-full"
               initial={{ height: 0 }}
@@ -91,7 +91,7 @@ export default function Certificates() {
           href={DRIVE_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="self-start md:self-auto flex items-center gap-2 px-5 py-3 rounded-full bg-green-500/10 border border-green-500/40 text-green-400 font-title font-semibold text-sm hover:bg-green-500 hover:text-white transition-all shrink-0"
+          className="self-start md:self-auto flex items-center gap-2 px-5 py-3 rounded-full bg-green-500/10 border border-green-500/40 text-green-400 font-title font-semibold text-sm hover:bg-green-500 hover:text-black transition-all shrink-0"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -103,7 +103,7 @@ export default function Certificates() {
 
       {/* Decorative stat bar */}
       <motion.div
-        className="flex flex-wrap gap-6 p-6 rounded-2xl bg-[#0f1929] border border-slate-800"
+        className="flex flex-wrap gap-6 p-6 rounded-2xl bg-[#121212] border border-slate-800"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -150,14 +150,14 @@ export default function Certificates() {
             variants={cardVariants}
             whileHover={{ y: -6, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="relative flex flex-col gap-4 p-6 rounded-2xl bg-[#0f1929] border border-green-500/25 cursor-pointer group overflow-hidden"
+            className="relative flex flex-col gap-4 p-6 rounded-2xl bg-[#121212] border border-green-500/25 cursor-pointer group overflow-hidden"
           >
             {/* Subtle glow on hover */}
             <motion.div
               className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 0%, rgba(34,197,94,0.10) 0%, transparent 70%)',
+                  'radial-gradient(circle at 50% 0%, rgba(200,255,46,0.10) 0%, transparent 70%)',
               }}
             />
 
@@ -220,7 +220,7 @@ export default function Certificates() {
           href={DRIVE_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative z-10 flex items-center gap-2 px-7 py-3.5 rounded-full bg-green-500 hover:bg-green-400 text-white font-title font-bold text-sm shadow-lg shadow-green-500/25 shrink-0 transition-colors"
+          className="relative z-10 flex items-center gap-2 px-7 py-3.5 rounded-full bg-green-500 hover:bg-green-400 text-black font-title font-bold text-sm shadow-lg shadow-green-500/25 shrink-0 transition-colors"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >

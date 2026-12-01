@@ -149,7 +149,7 @@ export default function Header() {
       className="sticky top-0 z-50 w-full border-b border-slate-800/50"
     >
       {/* Full-width dark background */}
-      <div className="absolute inset-0 bg-[#0b1120] backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#0a0a0a] backdrop-blur-md" />
 
       {/* Full-width green glow line at bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-green-500/50 to-transparent" />
@@ -164,13 +164,13 @@ export default function Header() {
             animate="visible"
           >
             <motion.div
-              className="relative flex items-center justify-center size-10 rounded-lg bg-[#0f172a] shadow-xl shadow-[#67C090]/40 cursor-pointer overflow-hidden p-1"
+              className="relative flex items-center justify-center size-10 rounded-lg bg-[#0f0f0f] shadow-xl shadow-[#c8ff2e]/40 cursor-pointer overflow-hidden p-1"
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleNavClick('#')}
               style={{
                 boxShadow:
-                  '0 0 20px rgba(34, 211, 238, 0.4), 0 0 40px rgba(34, 211, 238, 0.2), inset 0 0 20px rgba(34, 211, 238, 0.1)',
+                  '0 0 20px rgba(200,255,46, 0.4), 0 0 40px rgba(200,255,46, 0.2), inset 0 0 20px rgba(200,255,46, 0.1)',
               }}
             >
               {/* Animated border */}
@@ -178,7 +178,7 @@ export default function Header() {
                 className="absolute inset-0 rounded-lg"
                 style={{
                   background:
-                    'linear-gradient(90deg, #AAFFC7, #a855f7, #ec4899, #AAFFC7)',
+                    'linear-gradient(90deg, #e4ff94, #a855f7, #ec4899, #e4ff94)',
                   backgroundSize: '300% 100%',
                   padding: '2px',
                 }}
@@ -191,7 +191,7 @@ export default function Header() {
                   ease: 'linear',
                 }}
               >
-                <div className="w-full h-full rounded-lg bg-[#0f172a]" />
+                <div className="w-full h-full rounded-lg bg-[#0f0f0f]" />
               </motion.div>
 
               {/* Logo SVG */}
@@ -206,14 +206,14 @@ export default function Header() {
                 {/* H letter - Cyan part */}
                 <rect x="29" y="10" width="12" height="80" fill="#0891B2" />
                 {/* K letter - Dark with shadow effect */}
-                <rect x="50" y="10" width="12" height="80" fill="#1e293b" />
-                <polygon points="62,50 95,10 80,10 62,35" fill="#1e293b" />
-                <polygon points="62,50 95,90 80,90 62,65" fill="#1e293b" />
+                <rect x="50" y="10" width="12" height="80" fill="#1f1f1f" />
+                <polygon points="62,50 95,10 80,10 62,35" fill="#1f1f1f" />
+                <polygon points="62,50 95,90 80,90 62,65" fill="#1f1f1f" />
               </svg>
 
               {/* Glow effect */}
               <motion.div
-                className="absolute inset-0 rounded-lg bg-[#67C090]/20"
+                className="absolute inset-0 rounded-lg bg-[#c8ff2e]/20"
                 animate={{
                   opacity: [0.2, 0.5, 0.2],
                 }}

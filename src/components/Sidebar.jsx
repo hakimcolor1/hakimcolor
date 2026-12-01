@@ -96,7 +96,7 @@ export default function Sidebar() {
               cy="24"
               r="20"
               fill="none"
-              stroke="#1e293b"
+              stroke="#1f1f1f"
               strokeWidth="3"
             />
             <circle
@@ -104,7 +104,7 @@ export default function Sidebar() {
               cy="24"
               r="20"
               fill="none"
-              stroke="#22c55e"
+              stroke="#c8ff2e"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={125.7}
@@ -143,7 +143,7 @@ export default function Sidebar() {
               exit={{ scale: 0, opacity: 0 }}
               whileTap={{ scale: 0.9 }}
               onClick={scrollToTop}
-              className="p-2.5 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg shadow-green-500/25"
+              className="p-2.5 rounded-full bg-green-500 hover:bg-green-600 text-black shadow-lg shadow-green-500/25"
             >
               <FaArrowUp className="w-4 h-4" />
             </motion.button>
@@ -152,7 +152,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile Bottom Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0b1120] border-t border-slate-800/50">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a] border-t border-slate-800/50">
         <div className="h-0.5 bg-slate-800 w-full">
           <div
             className="h-full bg-green-500 transition-all duration-150"
@@ -186,7 +186,7 @@ export default function Sidebar() {
                 exit={{ scale: 0 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={scrollToTop}
-                className="p-1.5 rounded-lg bg-green-500 text-white"
+                className="p-1.5 rounded-lg bg-green-500 text-black"
               >
                 <FaArrowUp className="w-4 h-4" />
               </motion.button>

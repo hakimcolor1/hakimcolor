@@ -65,7 +65,7 @@ function CodeCard() {
       transition={{ delay: 0.3, duration: 0.6 }}
     >
       <div className="absolute -inset-4 bg-green-500/10 blur-3xl rounded-3xl pointer-events-none" />
-      <div className="relative rounded-2xl border border-slate-700/70 bg-[#0d1424]/90 backdrop-blur shadow-2xl shadow-black/50 overflow-hidden">
+      <div className="relative rounded-2xl border border-slate-700/70 bg-[#111111]/90 backdrop-blur shadow-2xl shadow-black/50 overflow-hidden">
         {/* title bar */}
         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-slate-700/60 bg-slate-900/60">
           <span className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -146,13 +146,13 @@ function Marquee() {
 
 export default function HeroBanner() {
   return (
-    <div className="relative w-full overflow-hidden border-b border-green-500/20 bg-[#0a1020]">
+    <div className="relative w-full overflow-hidden border-b border-green-500/20 bg-[#0a0a0a]">
       {/* ── background layers ── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(34,197,94,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.25) 1px, transparent 1px)',
+            'linear-gradient(rgba(200,255,46,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,46,0.25) 1px, transparent 1px)',
           backgroundSize: '44px 44px',
           maskImage: 'radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)',
           WebkitMaskImage: 'radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)',
@@ -180,7 +180,7 @@ export default function HeroBanner() {
 
           <motion.h2
             className="font-black leading-[0.95] tracking-tight"
-            style={{ fontSize: 'clamp(2.6rem, 7vw, 5.5rem)' }}
+            style={{ fontSize: 'clamp(2.2rem, 5vw, 4.4rem)' }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.6 }}

@@ -69,7 +69,7 @@ const infoItemVariants = {
 function SectionHeading({ green, white }) {
   return (
     <motion.h3
-      className="font-title text-3xl font-bold flex items-center gap-3"
+      className="font-title text-4xl md:text-6xl font-extrabold tracking-tight flex items-center gap-3"
       initial={{ opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -161,8 +161,8 @@ function AboutMe() {
     <motion.div className="space-y-6" variants={itemVariants}>
       <SectionHeading green="About" white="Me" />
       <motion.div
-        className="border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#0f1929]"
-        whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
+        className="border border-slate-800 rounded-2xl p-6 lg:p-8 shadow-xl relative overflow-hidden bg-[#121212]"
+        whileHover={{ borderColor: 'rgba(200,255,46,0.3)' }}
         transition={{ duration: 0.3 }}
       >
         {/* Top green accent line */}
@@ -235,7 +235,7 @@ function AboutMe() {
               variants={infoItemVariants}
               whileHover={{
                 x: 5,
-                borderColor: '#22c55e',
+                borderColor: '#c8ff2e',
                 transition: { duration: 0.2 },
               }}
             >
@@ -316,7 +316,7 @@ function Skills() {
         { name: 'Node.js', icon: FaNodeJs, color: '#339933' },
         { name: 'Express.js', icon: SiExpress, color: '#ffffff' },
         { name: 'Firebase', icon: SiFirebase, color: '#FFCA28' },
-        { name: 'SQL', icon: VscDatabase, color: '#22c55e' },
+        { name: 'SQL', icon: VscDatabase, color: '#c8ff2e' },
         { name: 'Prisma', icon: SiPrisma, color: '#5a67d8' },
         { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
       ],
@@ -329,7 +329,7 @@ function Skills() {
         { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
         { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
         { name: 'MySQL', icon: SiMysql, color: '#00758F' },
-        { name: 'NoSQL', icon: VscDatabase, color: '#22c55e' },
+        { name: 'NoSQL', icon: VscDatabase, color: '#c8ff2e' },
       ],
     },
     {
@@ -345,7 +345,7 @@ function Skills() {
         { name: 'Vercel', icon: SiVercel, color: '#ffffff' },
         { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
         { name: 'Docker', icon: FaDocker, color: '#2496ED' },
-        { name: 'Beekeeper', icon: VscDatabase, color: '#22c55e' },
+        { name: 'Beekeeper', icon: VscDatabase, color: '#c8ff2e' },
         { name: 'CI/CD', icon: FaGitAlt, color: '#F05032' },
       ],
     },
@@ -365,7 +365,7 @@ function Skills() {
       accent: '#635BFF',
       skills: [
         { name: 'Stripe', icon: SiStripe, color: '#635BFF' },
-        { name: 'SSL Commerz', icon: MdPayment, color: '#22c55e' },
+        { name: 'SSL Commerz', icon: MdPayment, color: '#c8ff2e' },
       ],
     },
   ];
@@ -377,12 +377,12 @@ function Skills() {
         {skillCategories.map((category, catIndex) => (
           <motion.div
             key={category.title}
-            className="border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden relative bg-[#0a1020]"
+            className="border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden relative bg-[#0a0a0a]"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: catIndex * 0.08, duration: 0.5 }}
-            whileHover={{ borderColor: 'rgba(34,197,94,0.4)', y: -2 }}
+            whileHover={{ borderColor: 'rgba(200,255,46,0.4)', y: -2 }}
           >
             {/* Top accent line */}
             <div
@@ -483,7 +483,7 @@ function Experience() {
             </motion.div>
             <motion.div
               className="border border-slate-800 p-5 rounded-xl"
-              whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.3)' }}
+              whileHover={{ x: 5, borderColor: 'rgba(200,255,46,0.3)' }}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-1">
                 <h4 className="font-title text-lg font-bold">
@@ -553,7 +553,7 @@ function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.2, duration: 0.5 }}
-            whileHover={{ x: 5, borderColor: 'rgba(34,197,94,0.3)' }}
+            whileHover={{ x: 5, borderColor: 'rgba(200,255,46,0.3)' }}
           >
             <div className="w-12 h-12 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
               <edu.icon className="text-green-400 text-2xl" />
@@ -629,7 +629,7 @@ function FAQ() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.4 }}
-            whileHover={{ borderColor: 'rgba(34,197,94,0.3)' }}
+            whileHover={{ borderColor: 'rgba(200,255,46,0.3)' }}
           >
             <button
               className="w-full p-5 flex items-center justify-between text-left"

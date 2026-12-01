@@ -167,8 +167,8 @@ function CTAButtons({ small = false }) {
           a.target = '_blank';
           a.click();
         }}
-        className={`${base} bg-green-500 hover:bg-green-400 text-white shadow-lg shadow-green-500/30`}
-        whileHover={{ scale: 1.05, boxShadow: '0 0 24px rgba(34,197,94,0.5)' }}
+        className={`${base} bg-green-500 hover:bg-green-400 text-black shadow-lg shadow-green-500/30`}
+        whileHover={{ scale: 1.05, boxShadow: '0 0 24px rgba(200,255,46,0.5)' }}
         whileTap={{ scale: 0.95 }}
       >
         <MdDownload className="text-base" /> Resume
@@ -179,7 +179,7 @@ function CTAButtons({ small = false }) {
             .getElementById('contact')
             ?.scrollIntoView({ behavior: 'smooth' })
         }
-        className={`${base} border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white`}
+        className={`${base} border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-black`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -231,7 +231,7 @@ export default function Hero() {
           >
             <div className="absolute inset-0 rounded-full bg-green-400/25 blur-2xl scale-125 pointer-events-none" />
             <div
-              className="relative rounded-full overflow-hidden border-4 border-[#0b1120] ring-2 ring-green-500/50 shadow-2xl shadow-green-500/30"
+              className="relative rounded-full overflow-hidden border-4 border-[#0a0a0a] ring-2 ring-green-500/50 shadow-2xl shadow-green-500/30"
               style={{
                 width: 'clamp(96px, 12vw, 160px)',
                 height: 'clamp(96px, 12vw, 160px)',
@@ -246,7 +246,7 @@ export default function Hero() {
                 className="object-cover object-top"
               />
             </div>
-            <span className="absolute bottom-[8%] right-[8%] w-3.5 h-3.5 md:w-4 md:h-4 rounded-full bg-green-400 border-[3px] border-[#0b1120] animate-pulse shadow-lg shadow-green-400/60" />
+            <span className="absolute bottom-[8%] right-[8%] w-3.5 h-3.5 md:w-4 md:h-4 rounded-full bg-green-400 border-[3px] border-[#0a0a0a] animate-pulse shadow-lg shadow-green-400/60" />
           </motion.div>
 
           <motion.div
@@ -264,7 +264,7 @@ export default function Hero() {
           <motion.div className="flex flex-col gap-1.5" {...fadeUp(0.5)}>
             <h1
               className="font-extrabold tracking-tight leading-[1.1]"
-              style={{ fontSize: 'clamp(1.65rem, 4vw, 3rem)' }}
+              style={{ fontSize: 'clamp(1.5rem, 3.2vw, 2.6rem)' }}
             >
               <span className="text-white">Muhamaad </span>
               <span className="text-green-400">Azizul Hakim</span>

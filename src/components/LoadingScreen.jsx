@@ -54,8 +54,8 @@ export default function LoadingScreen({ onComplete }) {
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `linear-gradient(rgba(34,211,238,0.5) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(34,211,238,0.5) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(200,255,46,0.5) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(200,255,46,0.5) 1px, transparent 1px)`,
             backgroundSize: '50px 50px',
           }}
         />
@@ -69,14 +69,14 @@ export default function LoadingScreen({ onComplete }) {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 200, damping: 15 }}
         >
-          <div className="w-20 h-20 rounded-2xl bg-[#0f172a] flex items-center justify-center shadow-2xl shadow-[#67C090]/30 p-2">
+          <div className="w-20 h-20 rounded-2xl bg-[#0f0f0f] flex items-center justify-center shadow-2xl shadow-[#c8ff2e]/30 p-2">
             <svg viewBox="0 0 100 100" className="w-full h-full">
               <rect x="5" y="10" width="12" height="80" fill="#E31B23" />
               <rect x="17" y="40" width="12" height="20" fill="#FFFFFF" />
               <rect x="29" y="10" width="12" height="80" fill="#0891B2" />
-              <rect x="50" y="10" width="12" height="80" fill="#1e293b" />
-              <polygon points="62,50 95,10 80,10 62,35" fill="#1e293b" />
-              <polygon points="62,50 95,90 80,90 62,65" fill="#1e293b" />
+              <rect x="50" y="10" width="12" height="80" fill="#1f1f1f" />
+              <polygon points="62,50 95,10 80,10 62,35" fill="#1f1f1f" />
+              <polygon points="62,50 95,90 80,90 62,65" fill="#1f1f1f" />
             </svg>
           </div>
         </motion.div>
@@ -139,7 +139,7 @@ export default function LoadingScreen({ onComplete }) {
 
       {/* Bottom gradient bar */}
       <motion.div
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#67C090] via-purple-500 to-pink-500"
+        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#c8ff2e] via-purple-500 to-pink-500"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 1.4, delay: 0.4 }}

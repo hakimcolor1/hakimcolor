@@ -119,7 +119,7 @@ export default function Projects() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <h3 className="font-title text-3xl font-bold flex items-center gap-3">
+        <h3 className="font-title text-4xl md:text-6xl font-extrabold tracking-tight flex items-center gap-3">
           <motion.span
             className="w-1.5 h-8 bg-green-500 rounded-full"
             initial={{ height: 0 }}
@@ -157,7 +157,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              whileHover={{ borderColor: 'rgba(34,197,94,0.4)' }}
+              whileHover={{ borderColor: 'rgba(200,255,46,0.4)' }}
             >
               {/* Image side */}
               <motion.div
@@ -174,12 +174,12 @@ export default function Projects() {
                   className="object-cover transition-transform duration-500 hover:scale-105"
                 />
                 {/* Dark overlay with links on hover */}
-                <div className="absolute inset-0 bg-[#0b1120]/70 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                <div className="absolute inset-0 bg-[#0a0a0a]/70 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white font-title font-bold rounded-full text-sm flex items-center gap-2 transition-colors shadow-lg"
+                    className="px-5 py-2.5 bg-green-500 hover:bg-green-600 text-black font-title font-bold rounded-full text-sm flex items-center gap-2 transition-colors shadow-lg"
                   >
                     <FaExternalLinkAlt className="text-xs" /> Live Demo
                   </a>
@@ -193,13 +193,13 @@ export default function Projects() {
                   </a>
                 </div>
                 {/* Project number */}
-                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center font-title font-bold text-white text-sm shadow-lg">
+                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center font-title font-bold text-black text-sm shadow-lg">
                   {String(index + 1).padStart(2, '0')}
                 </div>
               </motion.div>
 
               {/* Text side */}
-              <div className="flex flex-col justify-center gap-4 w-full lg:w-1/2 p-5 sm:p-8 lg:p-10 bg-[#0f1929]">
+              <div className="flex flex-col justify-center gap-4 w-full lg:w-1/2 p-5 sm:p-8 lg:p-10 bg-[#121212]">
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-px bg-green-500" />
                   <span className="font-body text-green-400 text-xs uppercase tracking-widest font-semibold">
@@ -237,7 +237,7 @@ export default function Projects() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white font-title font-bold rounded-full text-sm flex items-center gap-2 transition-colors shadow-lg shadow-green-500/20"
+                    className="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-black font-title font-bold rounded-full text-sm flex items-center gap-2 transition-colors shadow-lg shadow-green-500/20"
                   >
                     <FaExternalLinkAlt className="text-xs" /> Live Demo
                   </a>

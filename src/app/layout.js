@@ -1,19 +1,18 @@
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Space_Grotesk, Syne } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 
-// Title font - elegant, strong, high-contrast serifs for headings
-const playfair = Playfair_Display({
+// Title font - bold geometric display face (agency style)
+const syne = Syne({
   subsets: ['latin'],
   variable: '--font-syne',
-  weight: ['700', '800', '900'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700', '800'],
 });
-// Body / description font - clean, modern, highly readable
-const inter = Inter({
+// Body font - modern grotesk, clean and readable
+const grotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space',
-  weight: ['300', '400', '500', '600'],
+  weight: ['300', '400', '500', '600', '700'],
 });
 
 export const metadata = {
@@ -29,7 +28,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <body
-        className={`${playfair.variable} ${inter.variable} font-body text-white min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-green-500 selection:text-white`}
+        className={`${syne.variable} ${grotesk.variable} font-body text-white min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-green-500 selection:text-black`}
       >
         <SmoothScroll>{children}</SmoothScroll>
       </body>

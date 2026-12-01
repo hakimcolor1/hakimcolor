@@ -112,7 +112,7 @@ export default function Contact() {
         transition={{ duration: 0.5 }}
       >
         <motion.h3
-          className="text-3xl font-bold text-white flex items-center gap-3 mb-8"
+          className="text-4xl md:text-6xl font-extrabold tracking-tight text-white flex items-center gap-3 mb-8"
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -223,12 +223,12 @@ export default function Contact() {
 
           {/* Contact Form */}
           <motion.div
-            className="bg-[#0f1929] border border-slate-800 rounded-2xl p-6 lg:p-8"
+            className="bg-[#121212] border border-slate-800 rounded-2xl p-6 lg:p-8"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            whileHover={{ borderColor: 'rgba(34, 211, 238, 0.2)' }}
+            whileHover={{ borderColor: 'rgba(200,255,46, 0.2)' }}
           >
             {isSubmitted ? (
               <motion.div
@@ -337,7 +337,7 @@ export default function Contact() {
                 <motion.button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
+                  className="w-full py-4 bg-green-500 hover:bg-green-600 text-black font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
