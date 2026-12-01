@@ -10,7 +10,7 @@ export function SectionHeader({ index, title, intro, action }) {
       <div className="max-w-2xl">
         {index && (
           <p className="mb-4 font-mono text-xs tabular-nums text-fg-3">
-            {index}
+            <span className="text-accent">{index}</span>
             <span className="mx-2 text-line-strong">/</span>
             <span>{title}</span>
           </p>
@@ -49,7 +49,7 @@ export function QuietLink({ href, children, external = true }) {
 }
 
 export const BTN_PRIMARY =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-fg px-5 text-sm font-medium text-bg-deep shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-colors hover:bg-white active:scale-[0.98]';
+  'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-bg-deep shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-colors hover:bg-accent-hover active:scale-[0.98]';
 
 export const BTN_SECONDARY =
   'inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line bg-raised px-5 text-sm font-medium text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:bg-[#222735] active:scale-[0.98]';

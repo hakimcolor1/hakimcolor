@@ -98,17 +98,19 @@ const SKILLS = [
   {
     title: 'Frontend',
     wide: true,
+    color: '#61DAFB',
     skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'DaisyUI'],
   },
-  { title: 'Backend', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
-  { title: 'Databases', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
+  { title: 'Backend', color: '#5FA04E', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
+  { title: 'Databases', color: '#4169E1', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
   {
     title: 'Tools',
     wide: true,
+    color: '#FF6C37',
     skills: ['VS Code', 'Git', 'GitHub', 'npm', 'Docker', 'Postman', 'Beekeeper Studio', 'CI/CD'],
   },
-  { title: 'WordPress', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
-  { title: 'Payments and hosting', wide: true, skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
+  { title: 'WordPress', color: '#4FA3D1', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
+  { title: 'Payments and hosting', wide: true, color: '#635BFF', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
 ]
 
 function SkillChip({ name }) {
@@ -131,13 +133,18 @@ function Skills() {
         intro="The tools I use day to day, grouped by where they sit in a project"
       />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {SKILLS.map(({ title, skills, wide }) => (
+        {SKILLS.map(({ title, skills, wide, color }) => (
           <div
             key={title}
-            className={`${CARD} p-5 sm:p-6 ${wide ? 'lg:col-span-2' : ''}`}
+            className={`${CARD} relative overflow-hidden p-5 sm:p-6 ${wide ? 'lg:col-span-2' : ''}`}
+            style={{ backgroundImage: `linear-gradient(180deg, ${color}14, transparent 55%)` }}
           >
+            <span className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: color }} aria-hidden />
             <div className="mb-5 flex items-baseline justify-between">
-              <h3 className="text-base font-medium text-fg">{title}</h3>
+              <h3 className="flex items-center gap-2 text-base font-medium text-fg">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                {title}
+              </h3>
               <span className="font-mono text-xs tabular-nums text-fg-3">
                 {String(skills.length).padStart(2, '0')}
               </span>
@@ -290,7 +297,7 @@ function FAQ() {
                     {f.q}
                   </span>
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-fg-2 transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform ${isOpen ? 'rotate-45 border-accent/40 bg-accent/10 text-accent' : 'border-line text-fg-2'}`}
                     aria-hidden
                   >
                     <HiPlus className="h-4 w-4" />

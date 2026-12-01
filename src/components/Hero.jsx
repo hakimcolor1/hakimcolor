@@ -34,7 +34,7 @@ export default function Hero() {
             style={{ fontSize: 'clamp(2.5rem, 6.2vw, 4.75rem)' }}
           >
             <span className="sr-only">Muhammad Azizul Hakim, </span>
-            Full stack web apps, built to keep working
+            Full stack web apps, <span className="text-accent">built to keep working</span>
           </h1>
 
           <p className="mt-6 max-w-[34rem] text-lg leading-8 text-fg-2">
@@ -69,7 +69,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="mx-auto w-full max-w-[440px] md:max-w-none">
+        <figure className="relative isolate mx-auto w-full max-w-[440px] md:max-w-none">
+          <div
+            className="pointer-events-none absolute -inset-10 -z-10 rounded-full opacity-60 blur-3xl"
+            style={{ background: 'radial-gradient(closest-side, rgba(61,214,140,0.35), rgba(61,214,140,0))' }}
+            aria-hidden
+          />
           <div className="rounded-[20px] border border-line bg-card p-2">
             <div className="relative aspect-square overflow-hidden rounded-xl bg-raised">
               <Image

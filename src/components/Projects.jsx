@@ -3,7 +3,7 @@ import { FaGithub } from 'react-icons/fa';
 import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
-const FRAME_CARD = 'rounded-[20px] border border-line bg-card p-2';
+const FRAME_CARD = 'rounded-[20px] border border-line bg-card p-2 transition-colors hover:border-[color:var(--c)]';
 
 const projects = [
   {
@@ -99,6 +99,14 @@ const projects = [
 ];
 
 /* What kind of product each one is */
+const COLOR = {
+  'Local Chef Bazaar': '#FF7A45',
+  FixItNow: '#4F8CFF',
+  'Finance Management App': '#3DD68C',
+  'Community Cleanliness': '#2EC4B6',
+  'Winter Pet Care': '#B58CFF',
+};
+
 const CATEGORY = {
   'Local Chef Bazaar': 'Marketplace',
   FixItNow: 'Service marketplace',
@@ -146,10 +154,14 @@ function BrowserFrame({ project, priority, sizes }) {
 
 function Meta({ project, index }) {
   return (
-    <p className="font-mono text-xs text-fg-3">
-      <span className="tabular-nums">{String(index + 1).padStart(2, '0')}</span>
-      <span className="mx-2">/</span>
-      {CATEGORY[project.title] || 'Web app'}
+    <p className="flex items-center gap-2 font-mono text-xs">
+      <span className="tabular-nums text-fg-3">{String(index + 1).padStart(2, '0')}</span>
+      <span
+        className="rounded-md px-2 py-0.5"
+        style={{ color: COLOR[project.title], backgroundColor: `${COLOR[project.title]}1a` }}
+      >
+        {CATEGORY[project.title] || 'Web app'}
+      </span>
     </p>
   );
 }
@@ -209,7 +221,9 @@ export default function Projects() {
       />
 
       {/* Featured */}
-      <article className={`${FRAME_CARD} grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10`}>
+      <article
+        style={{ '--c': `${COLOR[featured.title]}66`, backgroundImage: `linear-gradient(135deg, ${COLOR[featured.title]}12, transparent 50%)` }}
+        className={`${FRAME_CARD} grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10`}>
         <div className="lg:col-span-7">
           <BrowserFrame project={featured} priority sizes="(max-width: 1024px) 100vw, 640px" />
         </div>
@@ -229,7 +243,11 @@ export default function Projects() {
       {/* The rest */}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {rest.map((p, i) => (
-          <article key={p.title} className={`${FRAME_CARD} flex flex-col`}>
+          <article
+            key={p.title}
+            style={{ '--c': `${COLOR[p.title]}66`, backgroundImage: `linear-gradient(180deg, ${COLOR[p.title]}12, transparent 45%)` }}
+            className={`${FRAME_CARD} flex flex-col`}
+          >
             <BrowserFrame project={p} sizes="(max-width: 768px) 100vw, 520px" />
             <div className="flex flex-1 flex-col gap-4 px-4 pb-4 pt-5">
               <Meta project={p} index={i + 1} />
