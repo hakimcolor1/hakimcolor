@@ -4,7 +4,7 @@ import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
 const FRAME_CARD =
-  'group/card rounded-[22px] border border-white/[0.08] bg-[#11141c]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
+  'group/card rounded-[22px] border border-white/[0.08] bg-[#0F1A2E]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
 
 const projects = [
   {
@@ -101,11 +101,11 @@ const projects = [
 
 /* What kind of product each one is */
 const COLOR = {
-  'Local Chef Bazaar': '#FF7A45',
-  FixItNow: '#4F8CFF',
-  'Finance Management App': '#3DD68C',
-  'Community Cleanliness': '#2EC4B6',
-  'Winter Pet Care': '#B58CFF',
+  'Local Chef Bazaar': '#22C55E',
+  FixItNow: '#3B82F6',
+  'Finance Management App': '#22C55E',
+  'Community Cleanliness': '#3B82F6',
+  'Winter Pet Care': '#22C55E',
 };
 
 const CATEGORY = {

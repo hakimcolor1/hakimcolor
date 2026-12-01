@@ -18,7 +18,7 @@ export default function TechMarquee() {
             <li
               key={i}
               aria-hidden={i >= ITEMS.length}
-              className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-[#11141c]/80 py-2 pl-2 pr-5"
+              className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-[#0F1A2E]/80 py-2 pl-2 pr-5"
             >
               <span
                 className="flex h-9 w-9 items-center justify-center rounded-full"

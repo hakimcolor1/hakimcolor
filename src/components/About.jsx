@@ -19,16 +19,16 @@ export default function About() {
 /* ── About ─────────────────────────────────────────── */
 function AboutMe() {
   const facts = [
-    ['Name', 'Muhammad Azizul Hakim', null, '#3DD68C'],
-    ['Based in', 'Jashore, Khulna, Bangladesh', null, '#FF9F1C'],
-    ['Experience', '2+ years', null, '#4F8CFF'],
-    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', '#EA4335'],
+    ['Name', 'Muhammad Azizul Hakim', null, '#22C55E'],
+    ['Based in', 'Jashore, Khulna, Bangladesh', null, '#22C55E'],
+    ['Experience', '2+ years', null, '#3B82F6'],
+    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', '#3B82F6'],
   ];
   const languages = [
-    ['Bangla', 'Native', 100, '#3DD68C'],
-    ['English', 'Professional', 80, '#4F8CFF'],
-    ['Hindi', 'Conversational', 55, '#FF9F1C'],
-    ['Urdu', 'Basic', 30, '#E2498A'],
+    ['Bangla', 'Native', 100, '#22C55E'],
+    ['English', 'Professional', 80, '#3B82F6'],
+    ['Hindi', 'Conversational', 55, '#22C55E'],
+    ['Urdu', 'Basic', 30, '#3B82F6'],
   ];
 
   return (
@@ -63,11 +63,11 @@ function AboutMe() {
 
         <div
           className={`${CARD} ${CARD_HOVER} relative self-start overflow-hidden p-6`}
-          style={{ backgroundImage: 'linear-gradient(160deg, rgba(61,214,140,0.10), transparent 45%, rgba(79,140,255,0.08))' }}
+          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 45%, rgba(59,130,246,0.08))' }}
         >
           <span
             className="absolute inset-x-0 top-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, #3DD68C, #4F8CFF, #E2498A)' }}
+            style={{ background: 'linear-gradient(90deg, #22C55E, #3B82F6)' }}
             aria-hidden
           />
           <dl className="divide-y divide-line">
@@ -116,19 +116,19 @@ const SKILLS = [
   {
     title: 'Frontend',
     wide: true,
-    color: '#61DAFB',
+    color: '#3B82F6',
     skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'DaisyUI'],
   },
-  { title: 'Backend', color: '#5FA04E', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
-  { title: 'Databases', color: '#4169E1', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
+  { title: 'Backend', color: '#22C55E', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
+  { title: 'Databases', color: '#22C55E', skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'NoSQL'] },
   {
     title: 'Tools',
     wide: true,
-    color: '#FF6C37',
+    color: '#3B82F6',
     skills: ['VS Code', 'Git', 'GitHub', 'npm', 'Docker', 'Postman', 'Beekeeper Studio', 'CI/CD'],
   },
-  { title: 'WordPress', color: '#4FA3D1', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
-  { title: 'Payments and hosting', wide: true, color: '#635BFF', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
+  { title: 'WordPress', color: '#3B82F6', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
+  { title: 'Payments and hosting', wide: true, color: '#22C55E', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
 ]
 
 function SkillChip({ name }) {
@@ -180,7 +180,7 @@ function Skills() {
 }
 
 /* ── Experience and Education ──────────────────────── */
-function TimelineRow({ period, live, title, place, color = '#3DD68C', children }) {
+function TimelineRow({ period, live, title, place, color = '#22C55E', children }) {
   return (
     <div
       className={`${CARD} ${CARD_HOVER} relative grid gap-3 overflow-hidden p-6 hover:shadow-[0_24px_60px_-28px_var(--c)] md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8`}
@@ -212,7 +212,7 @@ function Experience() {
     {
       title: 'Freelance full stack developer',
       place: 'Self-employed',
-      color: '#3DD68C',
+      color: '#22C55E',
       period: '2023 – now',
       live: true,
       bullets: [
@@ -224,7 +224,7 @@ function Experience() {
     {
       title: 'Full stack web development training',
       place: 'Programming Hero',
-      color: '#B45CFF',
+      color: '#3B82F6',
       period: '2024 – 2025',
       bullets: [
         'Intensive full-stack training focused on system architecture and API design',
@@ -260,7 +260,7 @@ function Education() {
     {
       title: 'BBA in Management',
       place: 'National University, Bangladesh',
-      color: '#4F8CFF',
+      color: '#3B82F6',
       period: '2023 – 2027',
       live: true,
       text: 'Currently studying for a Bachelor of Business Administration in Management.',
@@ -268,7 +268,7 @@ function Education() {
     {
       title: 'Full stack certification',
       place: 'Programming Hero',
-      color: '#FF9F1C',
+      color: '#22C55E',
       period: '2025',
       text: 'Bootcamp covering MERN stack development and deployment.',
     },
@@ -327,7 +327,7 @@ function FAQ() {
                   <span className="flex items-center gap-4">
                     <span
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs tabular-nums"
-                      style={{ color: ['#3DD68C', '#4F8CFF', '#FF9F1C', '#E2498A'][i], backgroundColor: `${['#3DD68C', '#4F8CFF', '#FF9F1C', '#E2498A'][i]}1f` }}
+                      style={{ color: ['#22C55E', '#3B82F6', '#22C55E', '#3B82F6'][i], backgroundColor: `${['#22C55E', '#3B82F6', '#22C55E', '#3B82F6'][i]}1f` }}
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>

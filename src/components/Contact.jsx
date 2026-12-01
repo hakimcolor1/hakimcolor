@@ -5,9 +5,9 @@ import { MdEmail, MdLocationOn } from 'react-icons/md';
 import { SECTION, SectionHeader, BTN_PRIMARY, LiveDot } from './ui';
 
 const DETAILS = [
-  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#EA4335'],
+  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#3B82F6'],
   ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#25D366'],
-  ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#FF9F1C'],
+  ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#3B82F6'],
 ];
 
 const ELSEWHERE = [
@@ -120,11 +120,11 @@ export default function Contact() {
 
         <div
           className="relative overflow-hidden rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8"
-          style={{ backgroundImage: 'linear-gradient(160deg, rgba(61,214,140,0.10), transparent 40%, rgba(79,140,255,0.08))' }}
+          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 40%, rgba(59,130,246,0.08))' }}
         >
           <span
             className="absolute inset-x-0 top-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, #3DD68C, #4F8CFF, #B45CFF)' }}
+            style={{ background: 'linear-gradient(90deg, #22C55E, #3B82F6)' }}
             aria-hidden
           />
           {status === 'sent' ? (
