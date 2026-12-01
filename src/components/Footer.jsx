@@ -39,7 +39,7 @@ export default function Footer() {
           >
             {[
               {
-                href: 'https://github.com/hakimcolor',
+                href: 'https://github.com/hakimcolor1',
                 icon: FaGithub,
                 label: 'GitHub',
                 color: 'hover:text-white',
