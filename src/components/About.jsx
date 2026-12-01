@@ -364,7 +364,7 @@ function FAQ() {
                     </span>
                   </span>
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform ${isOpen ? 'rotate-45 border-accent/40 bg-accent/10 text-accent' : 'border-line text-fg-2'}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform ${isOpen ? 'rotate-45 border-white/20 text-white' : 'border-line text-fg-2'}`}
                     aria-hidden
                   >
                     <HiPlus className="h-4 w-4" />
