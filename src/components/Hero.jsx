@@ -1,10 +1,8 @@
 'use client';
-import { useRef, useEffect } from 'react';
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
 import {
   FaGithub,
   FaLinkedin,
@@ -12,7 +10,13 @@ import {
   FaReact,
   FaNodeJs,
 } from 'react-icons/fa';
-import { MdEmail, MdDownload, MdSend, MdCode } from 'react-icons/md';
+import {
+  MdEmail,
+  MdDownload,
+  MdSend,
+  MdCode,
+  MdLocationOn,
+} from 'react-icons/md';
 import {
   SiMongodb,
   SiTypescript,
@@ -20,55 +24,52 @@ import {
   SiPostgresql,
 } from 'react-icons/si';
 
-/* ── animation presets ── */
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-  },
-};
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 90, damping: 14 },
-  },
-};
+/* ─── data ─────────────────────────────────────────────── */
+const STACK = [
+  { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
+  { label: 'React', icon: FaReact, color: '#61DAFB' },
+  { label: 'Node.js', icon: FaNodeJs, color: '#68A063' },
+  { label: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
+  { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
+  { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+];
 
-/* ── animated name ── */
-function AnimatedName() {
-  const words = [
-    { text: 'Muhamaad', color: 'text-white' },
-    { text: '\u00A0Azizul', color: 'text-green-400' },
-    { text: '\u00A0Hakim', color: 'text-green-400' },
-  ];
-  let idx = 0;
-  return (
-    <>
-      {words.map((w) => (
-        <span key={w.text} className={w.color}>
-          {w.text.split('').map((ch) => {
-            const i = idx++;
-            return (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + i * 0.04, duration: 0.25 }}
-              >
-                {ch}
-              </motion.span>
-            );
-          })}
-        </span>
-      ))}
-    </>
-  );
-}
+const STATS = [
+  { value: '2+', label: 'Years Exp.' },
+  { value: '30+', label: 'Projects' },
+  { value: '10+', label: 'Clients' },
+  { value: '99%', label: 'Satisfaction' },
+];
 
-/* ── role typewriter ── */
+const SOCIALS = [
+  {
+    icon: FaGithub,
+    href: 'https://github.com/hakimcolor1',
+    label: 'GitHub',
+    color: 'hover:text-white',
+  },
+  {
+    icon: FaLinkedin,
+    href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
+    label: 'LinkedIn',
+    color: 'hover:text-blue-400',
+  },
+  {
+    icon: FaWhatsapp,
+    href: 'https://wa.me/8801818777856',
+    label: 'WhatsApp',
+    color: 'hover:text-green-400',
+  },
+  {
+    icon: MdEmail,
+    href: 'mailto:hakimcolor777@gmail.com',
+    label: 'Email',
+    color: 'hover:text-red-400',
+    mail: true,
+  },
+];
+
+/* ─── role typewriter ───────────────────────────────────── */
 function RoleTyper() {
   const roles = [
     'MERN Stack Developer',
@@ -113,173 +114,329 @@ function RoleTyper() {
   );
 }
 
-/* ── tech stack pills ── */
-const STACK = [
-  { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
-  { label: 'Express', icon: FaNodeJs, color: '#68A063' },
-  { label: 'React', icon: FaReact, color: '#61DAFB' },
-  { label: 'Node.js', icon: FaNodeJs, color: '#339933' },
-  { label: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
-  { label: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
-  { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-];
-
-/* ── stats ── */
-const STATS = [
-  { value: '2+', label: 'Years Exp.' },
-  { value: '30+', label: 'Projects' },
-  { value: '10+', label: 'Clients' },
-  { value: '99%', label: 'Satisfaction' },
-];
-
-/* ── social links ── */
-const SOCIALS = [
-  {
-    icon: FaGithub,
-    href: 'https://github.com/hakimcolor1',
-    color: 'hover:text-white',
-  },
-  {
-    icon: FaLinkedin,
-    href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7',
-    color: 'hover:text-blue-400',
-  },
-  {
-    icon: FaWhatsapp,
-    href: 'https://wa.me/8801818777856',
-    color: 'hover:text-green-400',
-  },
-  {
-    icon: MdEmail,
-    href: 'mailto:hakimcolor777@gmail.com',
-    color: 'hover:text-red-400',
-    mail: true,
-  },
-];
-
-/* ════════════════════════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════════════════════════ */
-export default function Hero() {
-  const particlesRef = useRef(null);
-
-  useEffect(() => {
-    const els = particlesRef.current?.children;
-    if (!els) return;
-    gsap.to(els, {
-      y: 'random(-80, 80)',
-      x: 'random(-80, 80)',
-      rotation: 'random(-180, 180)',
-      duration: 'random(4, 8)',
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      stagger: { amount: 2, from: 'random' },
-    });
-  }, []);
-
+/* ─── CTA buttons (shared) ──────────────────────────────── */
+function CTAButtons({ className = '' }) {
   return (
-    <section
-      id="home"
-      className="relative flex flex-col items-center justify-center pt-6 pb-24 gap-10 lg:gap-14 w-[95%] mx-auto overflow-hidden min-h-svh lg:flex-row lg:pt-14"
-    >
-      {/* ── grid bg ── */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(34,197,94,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.03) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
+    <div className={`flex gap-3 flex-wrap ${className}`}>
+      <motion.button
+        onClick={() => {
+          const a = document.createElement('a');
+          a.href =
+            'https://drive.google.com/file/d/1b8rBshfwkjyEOih8A2-Obn7zDqXohPij/view?usp=sharing';
+          a.target = '_blank';
+          a.click();
         }}
-      />
-
-      {/* ── glow blobs ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute w-[480px] h-[480px] rounded-full opacity-10 blur-3xl bg-green-500 -top-32 -right-32" />
-        <div className="absolute w-[360px] h-[360px] rounded-full opacity-8 blur-3xl bg-purple-600 bottom-0 -left-24" />
-      </div>
-
-      {/* ── floating code symbols ── */}
-      <div
-        ref={particlesRef}
-        className="absolute inset-0 pointer-events-none overflow-hidden"
+        className="h-11 px-6 rounded-full bg-green-500 hover:bg-green-400 text-white font-bold text-sm shadow-lg shadow-green-500/30 flex items-center gap-2 cursor-pointer transition-all"
+        whileHover={{ scale: 1.05, boxShadow: '0 0 22px rgba(34,197,94,0.45)' }}
+        whileTap={{ scale: 0.95 }}
       >
-        {[
-          '</',
-          '/>',
-          '{  }',
-          '( )',
-          '[ ]',
-          '&&',
-          '=>',
-          '++',
-          '**',
-          'async',
-        ].map((s, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-green-500/[0.07] font-mono text-xl font-bold select-none"
-            style={{ left: `${8 + i * 9}%`, top: `${12 + i * 8}%` }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: i * 0.15 }}
-          >
-            {s}
-          </motion.div>
-        ))}
-      </div>
-
-      {/* ════ LEFT: text ════ */}
-      <motion.div
-        className="flex flex-col items-center md:items-start text-center md:text-left gap-6 max-w-2xl w-full z-10 order-2 lg:order-1"
-        variants={container}
-        initial="hidden"
-        animate="visible"
+        <MdDownload className="text-lg" /> Resume
+      </motion.button>
+      <motion.button
+        onClick={() =>
+          document
+            .getElementById('contact')
+            ?.scrollIntoView({ behavior: 'smooth' })
+        }
+        className="h-11 px-6 rounded-full border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-bold text-sm flex items-center gap-2 cursor-pointer transition-all"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
       >
-        {/* badges row */}
+        <MdSend className="text-lg" /> Contact
+      </motion.button>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — LinkedIn / Facebook profile layout
+════════════════════════════════════════════════════════════ */
+export default function Hero() {
+  return (
+    <section id="home" className="relative w-full pb-10 md:pb-16">
+      {/* ══════════════════════════════════════
+          DESKTOP  (md and up)
+      ══════════════════════════════════════ */}
+      <div className="hidden md:block">
+        {/* ── Banner ── */}
         <motion.div
-          className="flex items-center gap-2 flex-wrap justify-center md:justify-start"
-          variants={item}
+          className="relative w-full h-52 lg:h-64 xl:h-72 rounded-b-2xl overflow-hidden"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
         >
-          <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-surface-dark border border-slate-700 text-sm text-slate-300 font-medium">
-            👋 Hello, I&apos;m
-          </span>
-          <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-400">
+          <Image
+            src="/hakimcolor banner.jpeg"
+            alt="Banner"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          {/* dark overlay so text above is readable */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b1120]/80" />
+
+          {/* Available badge — top right of banner */}
+          <motion.div
+            className="absolute top-4 right-5 inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-black/50 backdrop-blur-sm border border-green-500/40 text-xs font-semibold text-green-400"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.6 }}
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            Available for work
-          </span>
+            Available for Work
+          </motion.div>
         </motion.div>
+
+        {/* ── Profile row (pic + info) ── */}
+        <div className="relative px-6 lg:px-10">
+          {/* Profile picture — overlapping banner */}
+          <motion.div
+            className="absolute -top-16 lg:-top-20 left-6 lg:left-10"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.4, type: 'spring', stiffness: 120 }}
+          >
+            <div className="relative w-32 h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-2xl shadow-green-500/20 ring-2 ring-green-500/30">
+              <Image
+                src="/hakimcolor profile.png"
+                alt="Muhamaad Azizul Hakim"
+                fill
+                className="object-cover object-top"
+                sizes="160px"
+                priority
+              />
+            </div>
+            {/* online dot */}
+            <span className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse" />
+          </motion.div>
+
+          {/* Info card — right of the profile pic */}
+          <motion.div
+            className="ml-40 lg:ml-52 pt-4 pb-2 flex flex-col gap-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.6 }}
+          >
+            {/* Name + role */}
+            <div>
+              <h1 className="text-2xl lg:text-3xl xl:text-4xl font-extrabold tracking-tight leading-tight">
+                <span className="text-white">Muhamaad </span>
+                <span className="text-green-400">Azizul Hakim</span>
+              </h1>
+              <h2 className="text-base lg:text-lg font-semibold mt-0.5 flex items-center gap-1.5 text-slate-300">
+                <MdCode className="text-green-400 text-lg shrink-0" />
+                <RoleTyper />
+              </h2>
+              <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                <MdLocationOn className="text-green-500 text-sm" />
+                Bangladesh · Remote
+              </p>
+            </div>
+
+            {/* tech stack pills */}
+            <div className="flex flex-wrap gap-1.5">
+              {STACK.map(({ label, icon: Icon, color }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-[#151e32] border border-slate-700/60 text-xs text-slate-300 hover:border-green-500/40 transition-colors"
+                >
+                  <Icon style={{ color }} className="w-3 h-3" />
+                  {label}
+                </span>
+              ))}
+            </div>
+
+            {/* bio */}
+            <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+              Full Stack Developer with{' '}
+              <span className="text-green-400 font-semibold">2+ years</span>{' '}
+              building scalable apps with MERN, PostgreSQL, TypeScript &amp;
+              Next.js. Also a{' '}
+              <span className="text-green-400 font-semibold">
+                WordPress Elementor
+              </span>{' '}
+              Developer for fast, SEO-ready sites.
+            </p>
+
+            {/* buttons + socials row */}
+            <div className="flex items-center gap-4 flex-wrap">
+              <CTAButtons />
+              <div className="flex items-center gap-2 border-l border-slate-700 pl-4">
+                {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
+                  <motion.div
+                    key={label}
+                    whileHover={{ scale: 1.2, y: -2 }}
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    <Link
+                      href={href}
+                      target={mail ? undefined : '_blank'}
+                      aria-label={label}
+                      className={`text-slate-400 ${color} transition-colors`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ── Stats bar ── */}
+        <motion.div
+          className="mt-10 mx-6 lg:mx-10 grid grid-cols-4 gap-4 p-5 rounded-2xl bg-[#151e32] border border-slate-800/60"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85 }}
+        >
+          {STATS.map(({ value, label }, i) => (
+            <motion.div
+              key={label}
+              className="flex flex-col items-center gap-0.5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 + i * 0.08 }}
+            >
+              <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none">
+                {value}
+              </span>
+              <span className="text-xs text-slate-500">{label}</span>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* scroll hint */}
+        <motion.div
+          className="flex flex-col items-center gap-1.5 mt-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.6 }}
+        >
+          <span className="text-slate-600 text-xs tracking-widest uppercase">
+            Scroll
+          </span>
+          <motion.div
+            className="w-5 h-9 rounded-full border-2 border-slate-700 flex justify-center pt-1.5"
+            animate={{ borderColor: ['#334155', '#22c55e', '#334155'] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <motion.div
+              className="w-1 h-1 rounded-full bg-green-400"
+              animate={{ y: [0, 14, 0] }}
+              transition={{
+                duration: 1.4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* ══════════════════════════════════════
+          MOBILE  (below md)
+      ══════════════════════════════════════ */}
+      <div className="md:hidden flex flex-col items-center text-center gap-5 px-4 pt-6 pb-4">
+        {/* banner — compact */}
+        <motion.div
+          className="relative w-full h-36 rounded-2xl overflow-hidden"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          <Image
+            src="/hakimcolor banner.jpeg"
+            alt="Banner"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0b1120]/70" />
+
+          {/* profile pic — centred at bottom of banner */}
+          <motion.div
+            className="absolute -bottom-10 left-1/2 -translate-x-1/2"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.35, type: 'spring', stiffness: 130 }}
+          >
+            <div className="relative w-20 h-20 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-xl shadow-green-500/20 ring-2 ring-green-500/30">
+              <Image
+                src="/hakimcolor profile.png"
+                alt="Muhamaad Azizul Hakim"
+                fill
+                className="object-cover object-top"
+                sizes="80px"
+                priority
+              />
+            </div>
+            <span className="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse" />
+          </motion.div>
+        </motion.div>
+
+        {/* spacer for pic overlap */}
+        <div className="h-10" />
+
+        {/* available badge */}
+        <motion.span
+          className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-400"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+          Available for Work
+        </motion.span>
 
         {/* name */}
         <motion.h1
-          className="font-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]"
-          variants={item}
+          className="text-3xl font-extrabold tracking-tight leading-tight"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
         >
-          <AnimatedName />
+          <span className="text-white">Muhamaad </span>
+          <span className="text-green-400">Azizul Hakim</span>
         </motion.h1>
 
-        {/* role typer */}
+        {/* role */}
         <motion.h2
-          className="font-title text-xl sm:text-2xl md:text-3xl font-bold flex items-center gap-2 justify-center md:justify-start flex-wrap"
-          variants={item}
+          className="text-base font-semibold flex items-center justify-center gap-1.5 text-slate-300"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.68 }}
         >
-          <span className="p-1.5 rounded-lg bg-green-500/10">
-            <MdCode className="text-green-400 text-xl sm:text-2xl" />
-          </span>
+          <MdCode className="text-green-400 text-lg" />
           <RoleTyper />
         </motion.h2>
 
-        {/* tech stack pills */}
+        {/* location */}
+        <motion.p
+          className="text-xs text-slate-500 flex items-center justify-center gap-1"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.74 }}
+        >
+          <MdLocationOn className="text-green-500 text-sm" />
+          Bangladesh · Remote
+        </motion.p>
+
+        {/* stack pills */}
         <motion.div
-          className="flex flex-wrap gap-2 justify-center md:justify-start"
-          variants={item}
+          className="flex flex-wrap justify-center gap-1.5"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
         >
           {STACK.map(({ label, icon: Icon, color }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-surface-dark border border-slate-700/60 text-xs text-slate-300 hover:border-green-500/40 transition-colors"
+              className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-[#151e32] border border-slate-700/60 text-xs text-slate-300"
             >
-              <Icon style={{ color }} className="w-3.5 h-3.5" />
+              <Icon style={{ color }} className="w-3 h-3" />
               {label}
             </span>
           ))}
@@ -287,8 +444,10 @@ export default function Hero() {
 
         {/* bio */}
         <motion.p
-          className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-lg"
-          variants={item}
+          className="text-sm text-slate-400 leading-relaxed max-w-sm"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.88 }}
         >
           Full Stack Developer with{' '}
           <span className="text-green-400 font-semibold">2+ years</span>{' '}
@@ -300,58 +459,32 @@ export default function Hero() {
           Developer for fast, SEO-ready sites.
         </motion.p>
 
-        {/* CTA buttons */}
+        {/* CTA */}
         <motion.div
-          className="flex flex-row w-full sm:w-auto gap-3"
-          variants={item}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.95 }}
         >
-          <motion.button
-            onClick={() => {
-              const a = document.createElement('a');
-              a.href =
-                'https://drive.google.com/file/d/1b8rBshfwkjyEOih8A2-Obn7zDqXohPij/view?usp=sharing';
-              a.target = '_blank';
-              a.click();
-            }}
-            className="flex-1 sm:flex-none h-12 sm:h-13 px-6 sm:px-8 rounded-full bg-green-500 hover:bg-green-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-green-500/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: '0 0 24px rgba(34,197,94,0.45)',
-            }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <MdDownload className="text-xl" />
-            Resume
-          </motion.button>
-          <motion.button
-            onClick={() =>
-              document
-                .getElementById('contact')
-                ?.scrollIntoView({ behavior: 'smooth' })
-            }
-            className="flex-1 sm:flex-none h-12 sm:h-13 px-6 sm:px-8 rounded-full border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <MdSend className="text-xl" />
-            Contact
-          </motion.button>
+          <CTAButtons className="justify-center" />
         </motion.div>
 
-        {/* social icons (mobile) */}
+        {/* socials */}
         <motion.div
-          className="flex md:hidden items-center gap-3 pt-3 border-t border-slate-800 w-full justify-center"
-          variants={item}
+          className="flex items-center gap-3 pt-2 border-t border-slate-800 w-full justify-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.05 }}
         >
-          {SOCIALS.map(({ icon: Icon, href, color, mail }, i) => (
+          {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
             <motion.div
-              key={i}
-              whileHover={{ scale: 1.25, y: -3 }}
+              key={label}
+              whileHover={{ scale: 1.25, y: -2 }}
               whileTap={{ scale: 0.9 }}
             >
               <Link
                 href={href}
                 target={mail ? undefined : '_blank'}
+                aria-label={label}
                 className={`text-slate-400 ${color} transition-colors`}
               >
                 <Icon className="w-5 h-5" />
@@ -360,148 +493,25 @@ export default function Hero() {
           ))}
         </motion.div>
 
-        {/* ── stats bar ── */}
+        {/* stats */}
         <motion.div
-          className="grid grid-cols-4 gap-2 sm:gap-4 w-full pt-4 border-t border-slate-800/60"
-          variants={item}
+          className="grid grid-cols-4 gap-3 w-full pt-3 border-t border-slate-800/60"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1 }}
         >
-          {STATS.map(({ value, label }, i) => (
-            <motion.div
-              key={label}
-              className="flex flex-col items-center md:items-start gap-0.5"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 + i * 0.1 }}
-            >
-              <span className="text-xl sm:text-2xl font-extrabold text-green-400 font-title leading-none">
+          {STATS.map(({ value, label }) => (
+            <div key={label} className="flex flex-col items-center gap-0.5">
+              <span className="text-lg font-extrabold text-green-400 leading-none">
                 {value}
               </span>
-              <span className="text-[10px] sm:text-xs text-slate-500 leading-tight">
+              <span className="text-[10px] text-slate-500 leading-tight">
                 {label}
               </span>
-            </motion.div>
+            </div>
           ))}
         </motion.div>
-      </motion.div>
-
-      {/* ════ RIGHT: profile ════ */}
-      <div className="order-1 lg:order-2 z-10">
-        <ProfileCard />
       </div>
-
-      {/* scroll hint */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1.5"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.2 }}
-      >
-        <span className="text-slate-500 text-xs tracking-widest uppercase">
-          Scroll
-        </span>
-        <motion.div
-          className="w-5 h-9 rounded-full border-2 border-slate-700 flex justify-center pt-1.5"
-          animate={{ borderColor: ['#334155', '#22c55e', '#334155'] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <motion.div
-            className="w-1 h-1 rounded-full bg-green-400"
-            animate={{ y: [0, 14, 0] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
-      </motion.div>
     </section>
-  );
-}
-
-/* ════════════════════════════════════════════════════════════
-   PROFILE CARD
-═══════════════════════════════════════════════════════════════ */
-function ProfileCard() {
-  return (
-    <motion.div
-      className="relative shrink-0"
-      initial={{ opacity: 0, x: 70 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.85, type: 'spring', stiffness: 65, delay: 0.4 }}
-    >
-      {/* outer glow ring */}
-      <div className="absolute inset-0 rounded-3xl bg-green-500/10 blur-2xl scale-110 pointer-events-none" />
-
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative"
-      >
-        {/* image */}
-        <div className="relative w-56 h-64 sm:w-72 sm:h-80 md:w-80 md:h-96 lg:w-96 lg:h-[26rem] rounded-3xl overflow-hidden border border-green-500/20 shadow-2xl shadow-green-500/10">
-          <Image
-            src="/hakimcolor.png"
-            alt="Muhamaad Azizul Hakim"
-            fill
-            sizes="(max-width: 768px) 288px, (max-width: 1024px) 320px, 384px"
-            className="object-cover object-top"
-            priority
-          />
-          {/* subtle overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/60 via-transparent to-transparent" />
-        </div>
-
-        {/* corner accents */}
-        {[
-          '-top-2 -left-2 border-t-2 border-l-2 rounded-tl-2xl',
-          '-top-2 -right-2 border-t-2 border-r-2 rounded-tr-2xl',
-          '-bottom-2 -left-2 border-b-2 border-l-2 rounded-bl-2xl',
-          '-bottom-2 -right-2 border-b-2 border-r-2 rounded-br-2xl',
-        ].map((cls, i) => (
-          <div key={i} className={`absolute w-7 h-7 border-green-400 ${cls}`} />
-        ))}
-
-        {/* experience badge */}
-        <motion.div
-          className="absolute -bottom-5 -right-3 sm:-right-6 bg-[#0f172a] border border-green-500/30 px-3 py-2 rounded-2xl shadow-2xl flex items-center gap-2.5"
-          initial={{ opacity: 0, scale: 0.5, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 1.3, type: 'spring', stiffness: 180 }}
-          whileHover={{ scale: 1.06 }}
-        >
-          <div className="flex -space-x-1.5">
-            {[
-              { icon: FaReact, bg: '#61DAFB', color: 'text-black' },
-              { icon: FaNodeJs, bg: '#339933', color: 'text-white' },
-              { icon: SiMongodb, bg: '#fff', color: 'text-green-600' },
-              { icon: SiTypescript, bg: '#3178C6', color: 'text-white' },
-            ].map((t, i) => (
-              <motion.div
-                key={i}
-                className="w-6 h-6 rounded-full flex items-center justify-center border-2 border-[#0f172a] p-0.5"
-                style={{ backgroundColor: t.bg }}
-                whileHover={{ y: -4, zIndex: 10 }}
-                transition={{ type: 'spring', stiffness: 400 }}
-              >
-                <t.icon className={`w-full h-full ${t.color}`} />
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-xs font-title font-bold leading-tight">
-            <span className="block text-green-400">2+ Years</span>
-            <span className="text-slate-400">Experience</span>
-          </div>
-        </motion.div>
-
-        {/* floating "Open to Work" pill */}
-        <motion.div
-          className="absolute -top-4 -left-3 sm:-left-6 bg-[#0f172a] border border-green-500/30 px-3 py-1.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold text-green-400"
-          initial={{ opacity: 0, scale: 0.5, y: -10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 1.6, type: 'spring', stiffness: 180 }}
-          whileHover={{ scale: 1.05 }}
-        >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          Open to Work
-        </motion.div>
-      </motion.div>
-    </motion.div>
   );
 }
