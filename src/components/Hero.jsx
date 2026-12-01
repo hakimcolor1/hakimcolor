@@ -16,7 +16,6 @@ import {
   MdSend,
   MdCode,
   MdLocationOn,
-  MdWork,
 } from 'react-icons/md';
 import {
   SiMongodb,
@@ -25,7 +24,7 @@ import {
   SiPostgresql,
 } from 'react-icons/si';
 
-/* ── data ─────────────────────────────────────────────────── */
+/* ── data ─────────────────────────────────────────────── */
 const STACK = [
   { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
   { label: 'React', icon: FaReact, color: '#61DAFB' },
@@ -70,7 +69,7 @@ const SOCIALS = [
   },
 ];
 
-/* ── role typewriter ──────────────────────────────────────── */
+/* ── role typewriter ─────────────────────────────────── */
 function RoleTyper() {
   const roles = [
     'MERN Stack Developer',
@@ -110,9 +109,11 @@ function RoleTyper() {
   );
 }
 
-/* ── shared CTA buttons ───────────────────────────────────── */
-function CTAButtons({ size = 'md' }) {
-  const h = size === 'sm' ? 'h-10 px-5 text-sm' : 'h-12 px-7 text-sm';
+/* ── CTA buttons ─────────────────────────────────────── */
+function CTAButtons({ small = false }) {
+  const cls = small
+    ? 'h-10 px-5 text-xs rounded-full font-bold flex items-center gap-1.5 cursor-pointer transition-all'
+    : 'h-12 px-7 text-sm rounded-full font-bold flex items-center gap-2 cursor-pointer transition-all';
   return (
     <div className="flex gap-3 flex-wrap">
       <motion.button
@@ -123,11 +124,11 @@ function CTAButtons({ size = 'md' }) {
           a.target = '_blank';
           a.click();
         }}
-        className={`${h} rounded-full bg-green-500 hover:bg-green-400 text-white font-bold shadow-lg shadow-green-500/30 flex items-center gap-2 cursor-pointer transition-all`}
+        className={`${cls} bg-green-500 hover:bg-green-400 text-white shadow-lg shadow-green-500/30`}
         whileHover={{ scale: 1.06, boxShadow: '0 0 28px rgba(34,197,94,0.5)' }}
         whileTap={{ scale: 0.95 }}
       >
-        <MdDownload className="text-lg" /> Resume
+        <MdDownload className="text-base" /> Resume
       </motion.button>
       <motion.button
         onClick={() =>
@@ -135,60 +136,57 @@ function CTAButtons({ size = 'md' }) {
             .getElementById('contact')
             ?.scrollIntoView({ behavior: 'smooth' })
         }
-        className={`${h} rounded-full border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-bold flex items-center gap-2 cursor-pointer transition-all`}
+        className={`${cls} border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white`}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
       >
-        <MdSend className="text-lg" /> Contact
+        <MdSend className="text-base" /> Contact
       </motion.button>
     </div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    HERO
-════════════════════════════════════════════════════════════ */
+════════════════════════════════════════════════════════ */
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full pb-10 md:pb-20">
-      {/* ═══ DESKTOP ═══ */}
+    <section id="home" className="w-full pb-10 md:pb-16">
+      {/* ══════════ DESKTOP ══════════ */}
       <div className="hidden md:block">
-        {/* ── BANNER — edge to edge from the sidebar to the right edge of the viewport ── */}
+        {/* BANNER — 100vw full bleed, escapes sidebar padding + 98% wrapper */}
         <motion.div
-          className="relative overflow-hidden group w-full"
-          style={{ height: 'clamp(240px, 30vw, 420px)' }}
+          className="relative overflow-hidden"
+          style={{
+            width: '100vw',
+            marginLeft: 'calc(50% - 50vw)',
+          }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          {/* actual banner image — slow cinematic zoom-in on load */}
-          <motion.div
-            className="absolute inset-0"
-            initial={{ scale: 1.12 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-          >
+          {/* The banner image — natural aspect ratio, no forced height crop */}
+          <div className="relative w-full" style={{ aspectRatio: '1050/350' }}>
             <Image
               src="/hakimcolor banner.jpeg"
               alt="Hakim Banner"
               fill
               priority
-              className="object-cover object-center transition-transform duration-[1500ms] ease-out group-hover:scale-[1.03]"
+              className="object-fill"
               sizes="100vw"
             />
-          </motion.div>
+          </div>
 
-          {/* layered overlays for depth */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/25 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/60 via-transparent to-transparent pointer-events-none" />
+          {/* bottom fade into page bg */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-transparent pointer-events-none" />
 
-          {/* shimmer line at bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
+          {/* green shimmer line */}
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-green-500/70 to-transparent" />
 
-          {/* ── floating badge top-right ── */}
+          {/* Open to Work badge */}
           <motion.div
-            className="absolute top-5 right-6 lg:right-10 flex items-center gap-2 py-2 px-4 rounded-full bg-[#0b1120]/80 backdrop-blur-md border border-green-500/50 text-xs font-bold text-green-400 shadow-lg shadow-green-500/20"
-            initial={{ opacity: 0, y: -16 }}
+            className="absolute top-4 right-6 flex items-center gap-2 py-1.5 px-4 rounded-full bg-[#0b1120]/80 backdrop-blur-md border border-green-500/50 text-xs font-bold text-green-400 shadow-lg"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
@@ -196,169 +194,163 @@ export default function Hero() {
             Open to Work
           </motion.div>
 
-          {/* ── floating location top-left ── */}
+          {/* Location badge */}
           <motion.div
-            className="absolute top-5 left-6 lg:left-10 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-black/40 backdrop-blur-md border border-slate-600/40 text-xs text-slate-300"
-            initial={{ opacity: 0, y: -16 }}
+            className="absolute top-4 left-6 flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-black/50 backdrop-blur-md border border-slate-600/40 text-xs text-slate-300"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >
             <MdLocationOn className="text-green-400 text-sm" />
             Bangladesh · Remote
           </motion.div>
-        </motion.div>
 
-        {/* ── PROFILE CARD (overlaps banner) ── */}
-        <div className="relative mx-6 lg:mx-10 xl:mx-16">
-          {/* Profile picture */}
+          {/* Profile pic — bottom-left of banner, overlapping */}
           <motion.div
-            className="absolute z-20"
-            style={{ top: 'clamp(-110px, -7vw, -80px)', left: 0 }}
-            initial={{ opacity: 0, scale: 0.6, y: 30 }}
+            className="absolute -bottom-14 left-8 lg:left-14 z-20"
+            initial={{ opacity: 0, scale: 0.5, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{
-              delay: 0.45,
+              delay: 0.5,
               type: 'spring',
-              stiffness: 110,
+              stiffness: 100,
               damping: 14,
             }}
           >
-            {/* glow behind pic */}
-            <div className="absolute inset-0 rounded-full bg-green-400/20 blur-2xl scale-125 pointer-events-none" />
-            <div
-              className="relative rounded-full overflow-hidden border-4 border-[#0b1120] shadow-2xl shadow-green-500/30 ring-2 ring-green-500/50"
-              style={{
-                width: 'clamp(120px, 11vw, 160px)',
-                height: 'clamp(120px, 11vw, 160px)',
-              }}
-            >
+            {/* glow */}
+            <div className="absolute inset-0 rounded-full bg-green-400/25 blur-2xl scale-125 pointer-events-none" />
+            <div className="relative w-28 h-28 lg:w-36 lg:h-36 xl:w-44 xl:h-44 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-2xl shadow-green-500/40 ring-2 ring-green-500/60">
               <Image
                 src="/hakimcolor profile.png"
                 alt="Muhamaad Azizul Hakim"
                 fill
                 priority
                 className="object-cover object-top"
-                sizes="160px"
+                sizes="176px"
               />
             </div>
             {/* online dot */}
-            <span className="absolute bottom-2.5 right-2.5 w-4 h-4 rounded-full bg-green-400 border-[3px] border-[#0b1120] shadow-lg shadow-green-400/50 animate-pulse" />
+            <span className="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-green-400 border-[3px] border-[#0b1120] animate-pulse shadow-md shadow-green-400/60" />
           </motion.div>
+        </motion.div>
 
-          {/* Info row — right of pic */}
+        {/* INFO SECTION — below banner, left-padded to clear the pic */}
+        <div
+          className="relative mx-0"
+          style={{
+            width: '100vw',
+            marginLeft: 'calc(50% - 50vw)',
+            paddingLeft: 'calc((100vw - 100%) / 2)',
+            paddingRight: 'calc((100vw - 100%) / 2)',
+          }}
+        >
           <motion.div
-            className="pt-5 pb-4 flex flex-col gap-4"
-            style={{ marginLeft: 'clamp(136px, 13vw, 180px)' }}
-            initial={{ opacity: 0, y: 24 }}
+            className="px-8 lg:px-14 pt-16 pb-4 flex flex-col gap-4"
+            style={{ paddingLeft: 'clamp(2rem, 5vw, 4rem)' }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
+            transition={{ delay: 0.65 }}
           >
-            {/* name + role */}
-            <div className="flex flex-col gap-1">
-              <h1
-                className="font-extrabold tracking-tight leading-tight"
-                style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.5rem)' }}
-              >
+            {/* name + role row */}
+            <div
+              className="flex flex-col gap-1"
+              style={{ marginLeft: 'clamp(120px, 12vw, 185px)' }}
+            >
+              <h1 className="font-extrabold tracking-tight leading-tight text-2xl lg:text-3xl xl:text-4xl">
                 <span className="text-white">Muhamaad </span>
                 <span className="text-green-400">Azizul Hakim</span>
               </h1>
-              <h2
-                className="font-semibold flex items-center gap-2 text-slate-200"
-                style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.15rem)' }}
-              >
+              <h2 className="font-semibold flex items-center gap-2 text-slate-200 text-sm lg:text-base">
                 <span className="p-1 rounded-md bg-green-500/15">
-                  <MdCode
-                    className="text-green-400"
-                    style={{ fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)' }}
-                  />
+                  <MdCode className="text-green-400 text-base" />
                 </span>
                 <RoleTyper />
               </h2>
             </div>
 
-            {/* stack pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {STACK.map(({ label, icon: Icon, color }) => (
-                <motion.span
-                  key={label}
-                  className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-[#151e32] border border-slate-700/70 text-xs text-slate-300 hover:border-green-500/50 hover:text-white transition-all cursor-default"
-                  whileHover={{ scale: 1.06, y: -1 }}
-                >
-                  <Icon style={{ color }} className="w-3.5 h-3.5" />
-                  {label}
-                </motion.span>
-              ))}
-            </div>
-
-            {/* bio */}
-            <p
-              className="text-slate-400 leading-relaxed max-w-2xl"
-              style={{ fontSize: 'clamp(0.8rem, 1vw, 0.95rem)' }}
-            >
-              Full Stack Developer with{' '}
-              <span className="text-green-400 font-semibold">2+ years</span>{' '}
-              building scalable apps with MERN, PostgreSQL, TypeScript &amp;
-              Next.js. Also a{' '}
-              <span className="text-green-400 font-semibold">
-                WordPress Elementor
-              </span>{' '}
-              Developer for fast, SEO-ready sites.
-            </p>
-
-            {/* buttons + socials */}
-            <div className="flex items-center gap-5 flex-wrap">
-              <CTAButtons />
-              <div className="flex items-center gap-3 pl-5 border-l border-slate-700/70">
-                {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
-                  <motion.div
+            {/* stack + bio + buttons — full width */}
+            <div className="flex flex-col gap-3 max-w-3xl">
+              {/* stack pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {STACK.map(({ label, icon: Icon, color }) => (
+                  <motion.span
                     key={label}
-                    whileHover={{ scale: 1.25, y: -3 }}
-                    whileTap={{ scale: 0.9 }}
+                    className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-[#151e32] border border-slate-700/70 text-xs text-slate-300 hover:border-green-500/50 hover:text-white transition-all cursor-default"
+                    whileHover={{ scale: 1.05, y: -1 }}
                   >
-                    <Link
-                      href={href}
-                      target={mail ? undefined : '_blank'}
-                      aria-label={label}
-                      className={`text-slate-400 ${color} transition-colors`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </Link>
-                  </motion.div>
+                    <Icon style={{ color }} className="w-3.5 h-3.5" />
+                    {label}
+                  </motion.span>
                 ))}
+              </div>
+
+              {/* bio */}
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Full Stack Developer with{' '}
+                <span className="text-green-400 font-semibold">2+ years</span>{' '}
+                building scalable apps with MERN, PostgreSQL, TypeScript &amp;
+                Next.js. Also a{' '}
+                <span className="text-green-400 font-semibold">
+                  WordPress Elementor
+                </span>{' '}
+                Developer for fast, SEO-ready sites.
+              </p>
+
+              {/* buttons + socials */}
+              <div className="flex items-center gap-5 flex-wrap">
+                <CTAButtons />
+                <div className="flex items-center gap-3 pl-5 border-l border-slate-700/70">
+                  {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
+                    <motion.div
+                      key={label}
+                      whileHover={{ scale: 1.25, y: -3 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <Link
+                        href={href}
+                        target={mail ? undefined : '_blank'}
+                        aria-label={label}
+                        className={`text-slate-400 ${color} transition-colors`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>
-        </div>
 
-        {/* ── STATS BAR ── */}
-        <motion.div
-          className="mt-8 mx-6 lg:mx-10 xl:mx-16 grid grid-cols-4 divide-x divide-slate-800/80 rounded-2xl overflow-hidden border border-slate-800/60 bg-[#0f172a]"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.95 }}
-        >
-          {STATS.map(({ value, label, emoji }, i) => (
-            <motion.div
-              key={label}
-              className="flex flex-col items-center justify-center gap-1 py-5 px-4 group hover:bg-green-500/5 transition-colors cursor-default"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 + i * 0.08 }}
-            >
-              <span className="text-xl">{emoji}</span>
-              <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
-                {value}
-              </span>
-              <span className="text-xs text-slate-500 font-medium">
-                {label}
-              </span>
-            </motion.div>
-          ))}
-        </motion.div>
+          {/* STATS BAR */}
+          <motion.div
+            className="mx-8 lg:mx-14 mt-4 grid grid-cols-4 divide-x divide-slate-800/80 rounded-2xl overflow-hidden border border-slate-800/60 bg-[#0f172a]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.95 }}
+          >
+            {STATS.map(({ value, label, emoji }, i) => (
+              <motion.div
+                key={label}
+                className="flex flex-col items-center justify-center gap-1 py-5 group hover:bg-green-500/5 transition-colors cursor-default"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.05 + i * 0.08 }}
+              >
+                <span className="text-xl">{emoji}</span>
+                <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
+                  {value}
+                </span>
+                <span className="text-xs text-slate-500 font-medium">
+                  {label}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
 
         {/* scroll hint */}
         <motion.div
-          className="flex flex-col items-center gap-2 mt-10"
+          className="flex flex-col items-center gap-2 mt-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
@@ -384,53 +376,43 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* ═══ MOBILE ═══ */}
+      {/* ══════════ MOBILE ══════════ */}
       <div className="md:hidden flex flex-col items-center text-center gap-4 pb-4">
-        {/* banner — full bleed on mobile too (parent is 98% wide & centred) */}
+        {/* BANNER — full bleed */}
         <motion.div
-          className="relative"
+          className="relative overflow-hidden"
           style={{
-            height: 'clamp(160px, 42vw, 300px)',
             width: '100vw',
             marginLeft: 'calc(50% - 50vw)',
-            marginRight: 'calc(50% - 50vw)',
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="absolute inset-0 overflow-hidden">
-            <motion.div
-              className="absolute inset-0"
-              initial={{ scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Image
-                src="/hakimcolor banner.jpeg"
-                alt="Banner"
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="100vw"
-              />
-            </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/20 to-transparent" />
+          <div className="relative w-full" style={{ aspectRatio: '1050/400' }}>
+            <Image
+              src="/hakimcolor banner.jpeg"
+              alt="Banner"
+              fill
+              priority
+              className="object-fill"
+              sizes="100vw"
+            />
           </div>
-          {/* shimmer bottom */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
 
-          {/* profile pic centred at bottom of banner */}
+          {/* profile pic — centred, overlapping bottom of banner */}
           <motion.div
-            className="absolute -bottom-11 left-1/2 -translate-x-1/2 z-10"
+            className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-10"
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, type: 'spring', stiffness: 130 }}
           >
             <div className="absolute inset-0 rounded-full bg-green-400/20 blur-xl scale-125 pointer-events-none" />
             <div
-              className="relative w-22 h-22 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-xl shadow-green-500/25 ring-2 ring-green-500/40"
-              style={{ width: 88, height: 88 }}
+              className="relative rounded-full overflow-hidden border-4 border-[#0b1120] shadow-xl shadow-green-500/30 ring-2 ring-green-500/40"
+              style={{ width: 100, height: 100 }}
             >
               <Image
                 src="/hakimcolor profile.png"
@@ -438,15 +420,15 @@ export default function Hero() {
                 fill
                 priority
                 className="object-cover object-top"
-                sizes="88px"
+                sizes="100px"
               />
             </div>
-            <span className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse shadow-md shadow-green-400/60" />
+            <span className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse" />
           </motion.div>
         </motion.div>
 
-        {/* spacer for overlap */}
-        <div className="h-9 w-full px-4" />
+        {/* spacer for pic overlap */}
+        <div className="h-14" />
 
         {/* available */}
         <motion.span
@@ -461,7 +443,7 @@ export default function Hero() {
 
         {/* name */}
         <motion.h1
-          className="text-2xl font-extrabold tracking-tight leading-tight"
+          className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.56 }}
@@ -494,7 +476,7 @@ export default function Hero() {
 
         {/* stack pills */}
         <motion.div
-          className="flex flex-wrap justify-center gap-1.5"
+          className="flex flex-wrap justify-center gap-1.5 px-2"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.74 }}
@@ -511,7 +493,7 @@ export default function Hero() {
 
         {/* bio */}
         <motion.p
-          className="text-xs text-slate-400 leading-relaxed max-w-sm"
+          className="text-xs text-slate-400 leading-relaxed max-w-sm px-2"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
@@ -533,12 +515,12 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.86 }}
         >
-          <CTAButtons size="sm" />
+          <CTAButtons small />
         </motion.div>
 
         {/* socials */}
         <motion.div
-          className="flex items-center gap-4 pt-3 border-t border-slate-800/60 w-full justify-center"
+          className="flex items-center gap-4 pt-3 border-t border-slate-800/60 w-full justify-center px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.92 }}
@@ -563,7 +545,8 @@ export default function Hero() {
 
         {/* stats */}
         <motion.div
-          className="grid grid-cols-4 w-full rounded-xl overflow-hidden border border-slate-800/60 bg-[#0f172a] divide-x divide-slate-800/60"
+          className="grid grid-cols-4 w-full rounded-xl overflow-hidden border border-slate-800/60 bg-[#0f172a] divide-x divide-slate-800/60 mx-2"
+          style={{ width: 'calc(100% - 1rem)' }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.98 }}
