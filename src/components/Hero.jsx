@@ -16,6 +16,7 @@ import {
   MdSend,
   MdCode,
   MdLocationOn,
+  MdWork,
 } from 'react-icons/md';
 import {
   SiMongodb,
@@ -24,7 +25,7 @@ import {
   SiPostgresql,
 } from 'react-icons/si';
 
-/* ─── data ─────────────────────────────────────────────── */
+/* ── data ─────────────────────────────────────────────────── */
 const STACK = [
   { label: 'MongoDB', icon: SiMongodb, color: '#4DB33D' },
   { label: 'React', icon: FaReact, color: '#61DAFB' },
@@ -35,10 +36,10 @@ const STACK = [
 ];
 
 const STATS = [
-  { value: '2+', label: 'Years Exp.' },
-  { value: '30+', label: 'Projects' },
-  { value: '10+', label: 'Clients' },
-  { value: '99%', label: 'Satisfaction' },
+  { value: '2+', label: 'Years Exp.', emoji: '🚀' },
+  { value: '30+', label: 'Projects', emoji: '💼' },
+  { value: '10+', label: 'Clients', emoji: '🤝' },
+  { value: '99%', label: 'Satisfaction', emoji: '⭐' },
 ];
 
 const SOCIALS = [
@@ -69,7 +70,7 @@ const SOCIALS = [
   },
 ];
 
-/* ─── role typewriter ───────────────────────────────────── */
+/* ── role typewriter ──────────────────────────────────────── */
 function RoleTyper() {
   const roles = [
     'MERN Stack Developer',
@@ -81,16 +82,12 @@ function RoleTyper() {
   const [display, setDisplay] = React.useState('');
   const [roleIdx, setRoleIdx] = React.useState(0);
   const [typing, setTyping] = React.useState(true);
-
   React.useEffect(() => {
-    const current = roles[roleIdx];
+    const cur = roles[roleIdx];
     let t;
     if (typing) {
-      if (display.length < current.length)
-        t = setTimeout(
-          () => setDisplay(current.slice(0, display.length + 1)),
-          55
-        );
+      if (display.length < cur.length)
+        t = setTimeout(() => setDisplay(cur.slice(0, display.length + 1)), 55);
       else t = setTimeout(() => setTyping(false), 2200);
     } else {
       if (display.length > 0)
@@ -103,7 +100,6 @@ function RoleTyper() {
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [display, typing, roleIdx]);
-
   const [first, ...rest] = display.split(' ');
   return (
     <span>
@@ -114,10 +110,11 @@ function RoleTyper() {
   );
 }
 
-/* ─── CTA buttons (shared) ──────────────────────────────── */
-function CTAButtons({ className = '' }) {
+/* ── shared CTA buttons ───────────────────────────────────── */
+function CTAButtons({ size = 'md' }) {
+  const h = size === 'sm' ? 'h-10 px-5 text-sm' : 'h-12 px-7 text-sm';
   return (
-    <div className={`flex gap-3 flex-wrap ${className}`}>
+    <div className="flex gap-3 flex-wrap">
       <motion.button
         onClick={() => {
           const a = document.createElement('a');
@@ -126,8 +123,8 @@ function CTAButtons({ className = '' }) {
           a.target = '_blank';
           a.click();
         }}
-        className="h-11 px-6 rounded-full bg-green-500 hover:bg-green-400 text-white font-bold text-sm shadow-lg shadow-green-500/30 flex items-center gap-2 cursor-pointer transition-all"
-        whileHover={{ scale: 1.05, boxShadow: '0 0 22px rgba(34,197,94,0.45)' }}
+        className={`${h} rounded-full bg-green-500 hover:bg-green-400 text-white font-bold shadow-lg shadow-green-500/30 flex items-center gap-2 cursor-pointer transition-all`}
+        whileHover={{ scale: 1.06, boxShadow: '0 0 28px rgba(34,197,94,0.5)' }}
         whileTap={{ scale: 0.95 }}
       >
         <MdDownload className="text-lg" /> Resume
@@ -138,8 +135,8 @@ function CTAButtons({ className = '' }) {
             .getElementById('contact')
             ?.scrollIntoView({ behavior: 'smooth' })
         }
-        className="h-11 px-6 rounded-full border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-bold text-sm flex items-center gap-2 cursor-pointer transition-all"
-        whileHover={{ scale: 1.05 }}
+        className={`${h} rounded-full border-2 border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-bold flex items-center gap-2 cursor-pointer transition-all`}
+        whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
       >
         <MdSend className="text-lg" /> Contact
@@ -149,106 +146,148 @@ function CTAButtons({ className = '' }) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO — LinkedIn / Facebook profile layout
+   HERO
 ════════════════════════════════════════════════════════════ */
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full pb-10 md:pb-16">
-      {/* ══════════════════════════════════════
-          DESKTOP  (md and up)
-      ══════════════════════════════════════ */}
+    <section id="home" className="relative w-full pb-10 md:pb-20">
+      {/* ═══ DESKTOP ═══ */}
       <div className="hidden md:block">
-        {/* ── Banner ── */}
+        {/* ── BANNER ── */}
         <motion.div
-          className="relative w-full h-52 lg:h-64 xl:h-72 rounded-b-2xl overflow-hidden"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          className="relative w-full overflow-hidden"
+          style={{ height: 'clamp(220px, 30vw, 380px)' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
         >
+          {/* actual banner image */}
           <Image
             src="/hakimcolor banner.jpeg"
-            alt="Banner"
+            alt="Hakim Banner"
             fill
             priority
             className="object-cover object-center"
             sizes="100vw"
           />
-          {/* dark overlay so text above is readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b1120]/80" />
 
-          {/* Available badge — top right of banner */}
+          {/* layered overlays for depth */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1120]/60 via-transparent to-transparent" />
+
+          {/* shimmer line at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
+
+          {/* ── floating badge top-right ── */}
           <motion.div
-            className="absolute top-4 right-5 inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-black/50 backdrop-blur-sm border border-green-500/40 text-xs font-semibold text-green-400"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6 }}
+            className="absolute top-5 right-6 flex items-center gap-2 py-2 px-4 rounded-full bg-black/40 backdrop-blur-md border border-green-500/40 text-xs font-bold text-green-400"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            Available for Work
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            Open to Work
+          </motion.div>
+
+          {/* ── floating location top-left ── */}
+          <motion.div
+            className="absolute top-5 left-6 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-black/40 backdrop-blur-md border border-slate-600/40 text-xs text-slate-300"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8 }}
+          >
+            <MdLocationOn className="text-green-400 text-sm" />
+            Bangladesh · Remote
           </motion.div>
         </motion.div>
 
-        {/* ── Profile row (pic + info) ── */}
-        <div className="relative px-6 lg:px-10">
-          {/* Profile picture — overlapping banner */}
+        {/* ── PROFILE CARD (overlaps banner) ── */}
+        <div className="relative mx-6 lg:mx-10 xl:mx-16">
+          {/* Profile picture */}
           <motion.div
-            className="absolute -top-16 lg:-top-20 left-6 lg:left-10"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, type: 'spring', stiffness: 120 }}
+            className="absolute z-20"
+            style={{ top: 'clamp(-90px, -12vw, -110px)', left: 0 }}
+            initial={{ opacity: 0, scale: 0.6, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+              delay: 0.45,
+              type: 'spring',
+              stiffness: 110,
+              damping: 14,
+            }}
           >
-            <div className="relative w-32 h-32 lg:w-40 lg:h-40 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-2xl shadow-green-500/20 ring-2 ring-green-500/30">
+            {/* glow behind pic */}
+            <div className="absolute inset-0 rounded-full bg-green-400/20 blur-2xl scale-125 pointer-events-none" />
+            <div
+              className="relative rounded-full overflow-hidden border-4 border-[#0b1120] shadow-2xl shadow-green-500/30 ring-2 ring-green-500/50"
+              style={{
+                width: 'clamp(120px, 11vw, 160px)',
+                height: 'clamp(120px, 11vw, 160px)',
+              }}
+            >
               <Image
                 src="/hakimcolor profile.png"
                 alt="Muhamaad Azizul Hakim"
                 fill
+                priority
                 className="object-cover object-top"
                 sizes="160px"
-                priority
               />
             </div>
             {/* online dot */}
-            <span className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse" />
+            <span className="absolute bottom-2.5 right-2.5 w-4 h-4 rounded-full bg-green-400 border-[3px] border-[#0b1120] shadow-lg shadow-green-400/50 animate-pulse" />
           </motion.div>
 
-          {/* Info card — right of the profile pic */}
+          {/* Info row — right of pic */}
           <motion.div
-            className="ml-40 lg:ml-52 pt-4 pb-2 flex flex-col gap-3"
-            initial={{ opacity: 0, y: 20 }}
+            className="pt-5 pb-4 flex flex-col gap-4"
+            style={{ marginLeft: 'clamp(136px, 13vw, 180px)' }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.6 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
           >
-            {/* Name + role */}
-            <div>
-              <h1 className="text-2xl lg:text-3xl xl:text-4xl font-extrabold tracking-tight leading-tight">
+            {/* name + role */}
+            <div className="flex flex-col gap-1">
+              <h1
+                className="font-extrabold tracking-tight leading-tight"
+                style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.5rem)' }}
+              >
                 <span className="text-white">Muhamaad </span>
                 <span className="text-green-400">Azizul Hakim</span>
               </h1>
-              <h2 className="text-base lg:text-lg font-semibold mt-0.5 flex items-center gap-1.5 text-slate-300">
-                <MdCode className="text-green-400 text-lg shrink-0" />
+              <h2
+                className="font-semibold flex items-center gap-2 text-slate-200"
+                style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.15rem)' }}
+              >
+                <span className="p-1 rounded-md bg-green-500/15">
+                  <MdCode
+                    className="text-green-400"
+                    style={{ fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)' }}
+                  />
+                </span>
                 <RoleTyper />
               </h2>
-              <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                <MdLocationOn className="text-green-500 text-sm" />
-                Bangladesh · Remote
-              </p>
             </div>
 
-            {/* tech stack pills */}
+            {/* stack pills */}
             <div className="flex flex-wrap gap-1.5">
               {STACK.map(({ label, icon: Icon, color }) => (
-                <span
+                <motion.span
                   key={label}
-                  className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-[#151e32] border border-slate-700/60 text-xs text-slate-300 hover:border-green-500/40 transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-[#151e32] border border-slate-700/70 text-xs text-slate-300 hover:border-green-500/50 hover:text-white transition-all cursor-default"
+                  whileHover={{ scale: 1.06, y: -1 }}
                 >
-                  <Icon style={{ color }} className="w-3 h-3" />
+                  <Icon style={{ color }} className="w-3.5 h-3.5" />
                   {label}
-                </span>
+                </motion.span>
               ))}
             </div>
 
             {/* bio */}
-            <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+            <p
+              className="text-slate-400 leading-relaxed max-w-2xl"
+              style={{ fontSize: 'clamp(0.8rem, 1vw, 0.95rem)' }}
+            >
               Full Stack Developer with{' '}
               <span className="text-green-400 font-semibold">2+ years</span>{' '}
               building scalable apps with MERN, PostgreSQL, TypeScript &amp;
@@ -259,14 +298,14 @@ export default function Hero() {
               Developer for fast, SEO-ready sites.
             </p>
 
-            {/* buttons + socials row */}
-            <div className="flex items-center gap-4 flex-wrap">
+            {/* buttons + socials */}
+            <div className="flex items-center gap-5 flex-wrap">
               <CTAButtons />
-              <div className="flex items-center gap-2 border-l border-slate-700 pl-4">
+              <div className="flex items-center gap-3 pl-5 border-l border-slate-700/70">
                 {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
                   <motion.div
                     key={label}
-                    whileHover={{ scale: 1.2, y: -2 }}
+                    whileHover={{ scale: 1.25, y: -3 }}
                     whileTap={{ scale: 0.9 }}
                   >
                     <Link
@@ -284,38 +323,41 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* ── Stats bar ── */}
+        {/* ── STATS BAR ── */}
         <motion.div
-          className="mt-10 mx-6 lg:mx-10 grid grid-cols-4 gap-4 p-5 rounded-2xl bg-[#151e32] border border-slate-800/60"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-8 mx-6 lg:mx-10 xl:mx-16 grid grid-cols-4 divide-x divide-slate-800/80 rounded-2xl overflow-hidden border border-slate-800/60 bg-[#0f172a]"
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85 }}
+          transition={{ delay: 0.95 }}
         >
-          {STATS.map(({ value, label }, i) => (
+          {STATS.map(({ value, label, emoji }, i) => (
             <motion.div
               key={label}
-              className="flex flex-col items-center gap-0.5"
-              initial={{ opacity: 0, y: 12 }}
+              className="flex flex-col items-center justify-center gap-1 py-5 px-4 group hover:bg-green-500/5 transition-colors cursor-default"
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + i * 0.08 }}
+              transition={{ delay: 1 + i * 0.08 }}
             >
-              <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none">
+              <span className="text-xl">{emoji}</span>
+              <span className="text-2xl lg:text-3xl font-extrabold text-green-400 leading-none group-hover:scale-110 transition-transform">
                 {value}
               </span>
-              <span className="text-xs text-slate-500">{label}</span>
+              <span className="text-xs text-slate-500 font-medium">
+                {label}
+              </span>
             </motion.div>
           ))}
         </motion.div>
 
         {/* scroll hint */}
         <motion.div
-          className="flex flex-col items-center gap-1.5 mt-8"
+          className="flex flex-col items-center gap-2 mt-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.6 }}
+          transition={{ delay: 1.5 }}
         >
-          <span className="text-slate-600 text-xs tracking-widest uppercase">
-            Scroll
+          <span className="text-slate-600 text-[11px] tracking-[0.2em] uppercase">
+            scroll down
           </span>
           <motion.div
             className="w-5 h-9 rounded-full border-2 border-slate-700 flex justify-center pt-1.5"
@@ -335,16 +377,15 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* ══════════════════════════════════════
-          MOBILE  (below md)
-      ══════════════════════════════════════ */}
-      <div className="md:hidden flex flex-col items-center text-center gap-5 px-4 pt-6 pb-4">
-        {/* banner — compact */}
+      {/* ═══ MOBILE ═══ */}
+      <div className="md:hidden flex flex-col items-center text-center gap-4 px-4 pt-4 pb-4">
+        {/* banner */}
         <motion.div
-          className="relative w-full h-36 rounded-2xl overflow-hidden"
-          initial={{ opacity: 0, scale: 0.95 }}
+          className="relative w-full rounded-2xl overflow-hidden"
+          style={{ height: '160px' }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.55 }}
         >
           <Image
             src="/hakimcolor banner.jpeg"
@@ -354,38 +395,44 @@ export default function Hero() {
             className="object-cover object-center"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0b1120]/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120] via-[#0b1120]/20 to-transparent" />
+          {/* shimmer bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
 
-          {/* profile pic — centred at bottom of banner */}
+          {/* profile pic centred at bottom of banner */}
           <motion.div
-            className="absolute -bottom-10 left-1/2 -translate-x-1/2"
-            initial={{ opacity: 0, scale: 0.6 }}
+            className="absolute -bottom-11 left-1/2 -translate-x-1/2 z-10"
+            initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.35, type: 'spring', stiffness: 130 }}
+            transition={{ delay: 0.3, type: 'spring', stiffness: 130 }}
           >
-            <div className="relative w-20 h-20 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-xl shadow-green-500/20 ring-2 ring-green-500/30">
+            <div className="absolute inset-0 rounded-full bg-green-400/20 blur-xl scale-125 pointer-events-none" />
+            <div
+              className="relative w-22 h-22 rounded-full overflow-hidden border-4 border-[#0b1120] shadow-xl shadow-green-500/25 ring-2 ring-green-500/40"
+              style={{ width: 88, height: 88 }}
+            >
               <Image
                 src="/hakimcolor profile.png"
                 alt="Muhamaad Azizul Hakim"
                 fill
-                className="object-cover object-top"
-                sizes="80px"
                 priority
+                className="object-cover object-top"
+                sizes="88px"
               />
             </div>
-            <span className="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse" />
+            <span className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-green-400 border-2 border-[#0b1120] animate-pulse shadow-md shadow-green-400/60" />
           </motion.div>
         </motion.div>
 
-        {/* spacer for pic overlap */}
-        <div className="h-10" />
+        {/* spacer for overlap */}
+        <div className="h-9" />
 
-        {/* available badge */}
+        {/* available */}
         <motion.span
-          className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-semibold text-green-400"
+          className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-green-500/10 border border-green-500/30 text-xs font-bold text-green-400"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.48 }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
           Available for Work
@@ -393,10 +440,10 @@ export default function Hero() {
 
         {/* name */}
         <motion.h1
-          className="text-3xl font-extrabold tracking-tight leading-tight"
-          initial={{ opacity: 0, y: 14 }}
+          className="text-2xl font-extrabold tracking-tight leading-tight"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.56 }}
         >
           <span className="text-white">Muhamaad </span>
           <span className="text-green-400">Azizul Hakim</span>
@@ -404,50 +451,49 @@ export default function Hero() {
 
         {/* role */}
         <motion.h2
-          className="text-base font-semibold flex items-center justify-center gap-1.5 text-slate-300"
-          initial={{ opacity: 0, y: 14 }}
+          className="text-sm font-semibold flex items-center justify-center gap-1.5 text-slate-200"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.68 }}
+          transition={{ delay: 0.63 }}
         >
-          <MdCode className="text-green-400 text-lg" />
+          <MdCode className="text-green-400 text-base shrink-0" />
           <RoleTyper />
         </motion.h2>
 
         {/* location */}
         <motion.p
-          className="text-xs text-slate-500 flex items-center justify-center gap-1"
+          className="text-xs text-slate-500 flex items-center justify-center gap-1 -mt-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.74 }}
+          transition={{ delay: 0.68 }}
         >
-          <MdLocationOn className="text-green-500 text-sm" />
-          Bangladesh · Remote
+          <MdLocationOn className="text-green-500 text-sm" /> Bangladesh ·
+          Remote
         </motion.p>
 
         {/* stack pills */}
         <motion.div
           className="flex flex-wrap justify-center gap-1.5"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
+          transition={{ delay: 0.74 }}
         >
           {STACK.map(({ label, icon: Icon, color }) => (
             <span
               key={label}
               className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-[#151e32] border border-slate-700/60 text-xs text-slate-300"
             >
-              <Icon style={{ color }} className="w-3 h-3" />
-              {label}
+              <Icon style={{ color }} className="w-3 h-3" /> {label}
             </span>
           ))}
         </motion.div>
 
         {/* bio */}
         <motion.p
-          className="text-sm text-slate-400 leading-relaxed max-w-sm"
-          initial={{ opacity: 0, y: 12 }}
+          className="text-xs text-slate-400 leading-relaxed max-w-sm"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.88 }}
+          transition={{ delay: 0.8 }}
         >
           Full Stack Developer with{' '}
           <span className="text-green-400 font-semibold">2+ years</span>{' '}
@@ -461,19 +507,20 @@ export default function Hero() {
 
         {/* CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.95 }}
+          transition={{ delay: 0.86 }}
         >
-          <CTAButtons className="justify-center" />
+          <CTAButtons size="sm" />
         </motion.div>
 
         {/* socials */}
         <motion.div
-          className="flex items-center gap-3 pt-2 border-t border-slate-800 w-full justify-center"
+          className="flex items-center gap-4 pt-3 border-t border-slate-800/60 w-full justify-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.05 }}
+          transition={{ delay: 0.92 }}
         >
           {SOCIALS.map(({ icon: Icon, href, label, color, mail }) => (
             <motion.div
@@ -495,17 +542,21 @@ export default function Hero() {
 
         {/* stats */}
         <motion.div
-          className="grid grid-cols-4 gap-3 w-full pt-3 border-t border-slate-800/60"
-          initial={{ opacity: 0, y: 12 }}
+          className="grid grid-cols-4 w-full rounded-xl overflow-hidden border border-slate-800/60 bg-[#0f172a] divide-x divide-slate-800/60"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1 }}
+          transition={{ delay: 0.98 }}
         >
-          {STATS.map(({ value, label }) => (
-            <div key={label} className="flex flex-col items-center gap-0.5">
-              <span className="text-lg font-extrabold text-green-400 leading-none">
+          {STATS.map(({ value, label, emoji }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center justify-center gap-0.5 py-3 px-1"
+            >
+              <span className="text-sm">{emoji}</span>
+              <span className="text-base font-extrabold text-green-400 leading-none">
                 {value}
               </span>
-              <span className="text-[10px] text-slate-500 leading-tight">
+              <span className="text-[9px] text-slate-500 leading-tight">
                 {label}
               </span>
             </div>
