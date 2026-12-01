@@ -12,17 +12,17 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* surfaces — ink */
-  --color-bg-deep: #060B16;
-  --color-bg: #0A1222;
-  --color-card: #0F1A2E;
-  --color-raised: #16233B;
-  --color-line: rgb(238 240 245 / 0.08);
-  --color-line-strong: rgb(238 240 245 / 0.14);
+  --color-bg-deep: #000000;
+  --color-bg: #050505;
+  --color-card: #0B0B0B;
+  --color-raised: #151515;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
 
   /* text roles */
-  --color-fg: #EEF2F8;
-  --color-fg-2: #A6B3C9;
-  --color-fg-3: #7D8CA6;
+  --color-fg: #FFFFFF;
+  --color-fg-2: rgb(255 255 255 / 0.72);
+  --color-fg-3: rgb(255 255 255 / 0.5);
 
   /* accent — live green */
   --color-accent: #22C55E;
@@ -30,8 +30,8 @@
 
   /* legacy names */
   --color-primary: #22C55E;
-  --color-background-dark: #060B16;
-  --color-surface-dark: #0F1A2E;
+  --color-background-dark: #0A0A0A;
+  --color-surface-dark: #171717;
 
   /* one easing curve, short durations */
   --default-transition-duration: 160ms;
@@ -47,11 +47,11 @@
   background: var(--color-bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1C2B45;
+  background: #22C55E;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #26395A;
+  background: #22C55E;
 }
 
 html {
@@ -82,7 +82,7 @@ section {
 
 ::selection {
   background: var(--color-accent);
-  color: #060B16;
+  color: #0A0A0A;
 }
 
 :focus-visible {
@@ -105,12 +105,10 @@ section {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(59 130 246 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(59 130 246 / 0.07) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.6) 60%, rgb(0 0 0 / 0.9) 100%);
+    linear-gradient(rgb(34 197 94 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 197 94 / 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 80%);
 }
 .backdrop .blob {
   position: absolute;
@@ -128,7 +126,7 @@ section {
 
 /* Gradient text */
 .text-gradient {
-  background: linear-gradient(92deg, #22C55E 0%, #3B82F6 50%, #22C55E 100%);
+  background: linear-gradient(92deg, #22C55E 0%, #86EFAC 50%, #22C55E 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -136,10 +134,7 @@ section {
   animation: shine 8s linear infinite;
 }
 .text-fade {
-  background: linear-gradient(180deg, #ffffff 30%, rgb(238 240 245 / 0.55));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffffff;
 }
 @keyframes shine {
   to { background-position: 200% center; }
@@ -164,7 +159,7 @@ section {
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  background: conic-gradient(from var(--angle), #22C55E, #3B82F6, #22C55E, #3B82F6, #22C55E);
+  background: conic-gradient(from var(--angle), #22C55E, #FFFFFF, #22C55E, #000000, #22C55E);
   animation: spin-angle 7s linear infinite;
   z-index: -1;
 }

@@ -100,7 +100,7 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-[400px] md:max-w-none"
         >
           <div className="glow-ring rounded-[28px]">
-            <div className="rounded-[27px] bg-[#0C1628] p-2.5">
+            <div className="rounded-[27px] bg-[#131313] p-2.5">
               <div className="relative aspect-square overflow-hidden rounded-[20px]">
                 <Image
                   src="/hakimcolor profile.png"
@@ -121,7 +121,7 @@ export default function Hero() {
           {BADGES.map(({ name, pos, delay }) => (
             <span
               key={name}
-              className={`float absolute hidden items-center gap-2 rounded-full border border-white/10 bg-[#0F1A2E]/90 py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-fg shadow-[0_12px_30px_-10px_rgba(0,0,0,0.8)] backdrop-blur sm:inline-flex ${pos}`}
+              className={`float absolute hidden items-center gap-2 rounded-full border border-white/10 bg-[#171717]/90 py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-fg shadow-[0_12px_30px_-10px_rgba(0,0,0,0.8)] backdrop-blur sm:inline-flex ${pos}`}
               style={{ animationDelay: delay }}
               aria-hidden
             >

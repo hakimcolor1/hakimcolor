@@ -4,8 +4,8 @@ const DRIVE_LINK =
   'https://drive.google.com/drive/u/0/folders/19dU9Cn9CHqMgTUnqh-6ijrICSktL0LQ7';
 
 const ISSUER_COLOR = {
-  Grameenphone: '#3B82F6',
-  'Programming Hero': '#3B82F6',
+  Grameenphone: '#22C55E',
+  'Programming Hero': '#22C55E',
   'Codeman BD': '#22C55E',
 };
 

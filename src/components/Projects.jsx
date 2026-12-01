@@ -4,7 +4,7 @@ import { TechIcon } from './tech';
 import { SECTION, SectionHeader, LiveDot, QuietLink } from './ui';
 
 const FRAME_CARD =
-  'group/card rounded-[22px] border border-white/[0.08] bg-[#0F1A2E]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
+  'group/card rounded-[22px] border border-white/[0.08] bg-[#171717]/70 p-2 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[color:var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]';
 
 const projects = [
   {
@@ -102,9 +102,9 @@ const projects = [
 /* What kind of product each one is */
 const COLOR = {
   'Local Chef Bazaar': '#22C55E',
-  FixItNow: '#3B82F6',
+  FixItNow: '#22C55E',
   'Finance Management App': '#22C55E',
-  'Community Cleanliness': '#3B82F6',
+  'Community Cleanliness': '#22C55E',
   'Winter Pet Care': '#22C55E',
 };
 
@@ -191,7 +191,7 @@ function Links({ project }) {
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-bg-deep transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-110"
-        style={{ background: `linear-gradient(90deg, ${COLOR[project.title]}, #ffffff)` }}
+        style={{ background: '#22C55E' }}
       >
         Visit site <span aria-hidden>↗&#xFE0E;</span>
       </a>

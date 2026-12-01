@@ -13,12 +13,13 @@ export default function TechMarquee() {
     <div className="mask-x relative overflow-hidden border-y border-white/[0.06] bg-white/[0.02] py-6">
       <ul className="marquee flex w-max gap-4" aria-label="Technologies I use">
         {row.map((name, i) => {
-          const [Icon, color] = TECH[name];
+          const [Icon] = TECH[name];
+          const color = '#22C55E';
           return (
             <li
               key={i}
               aria-hidden={i >= ITEMS.length}
-              className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-[#0F1A2E]/80 py-2 pl-2 pr-5"
+              className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-[#171717]/80 py-2 pl-2 pr-5"
             >
               <span
                 className="flex h-9 w-9 items-center justify-center rounded-full"

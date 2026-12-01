@@ -14,12 +14,12 @@ function Logo() {
   return (
     <a href="#home" className="flex items-center gap-3" aria-label="hakimcolor — back to top">
       <svg viewBox="0 0 100 100" className="h-8 w-8 rounded-md bg-card p-1" aria-hidden>
-        <rect x="5" y="10" width="12" height="80" fill="#E31B23" />
+        <rect x="5" y="10" width="12" height="80" fill="#22C55E" />
         <rect x="17" y="40" width="12" height="20" fill="#FFFFFF" />
-        <rect x="29" y="10" width="12" height="80" fill="#0891B2" />
-        <rect x="50" y="10" width="12" height="80" fill="#ededed" />
-        <polygon points="62,50 95,10 80,10 62,35" fill="#ededed" />
-        <polygon points="62,50 95,90 80,90 62,65" fill="#ededed" />
+        <rect x="29" y="10" width="12" height="80" fill="#22C55E" />
+        <rect x="50" y="10" width="12" height="80" fill="#FFFFFF" />
+        <polygon points="62,50 95,10 80,10 62,35" fill="#FFFFFF" />
+        <polygon points="62,50 95,90 80,90 62,65" fill="#FFFFFF" />
       </svg>
       <span className="text-base font-medium text-fg">hakimcolor</span>
     </a>
@@ -48,7 +48,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#0b0d14]/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#0C0C0C]/70 backdrop-blur-xl">
       <div className="flex h-16 items-center md:pl-24">
         <div className="mx-auto flex w-[96%] items-center justify-between px-2 md:w-[90%] md:px-0">
           <Logo />

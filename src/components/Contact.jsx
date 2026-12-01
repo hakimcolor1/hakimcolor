@@ -5,15 +5,15 @@ import { MdEmail, MdLocationOn } from 'react-icons/md';
 import { SECTION, SectionHeader, BTN_PRIMARY, LiveDot } from './ui';
 
 const DETAILS = [
-  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#3B82F6'],
-  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#25D366'],
-  ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#3B82F6'],
+  ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', MdEmail, '#22C55E'],
+  ['WhatsApp', '+880 1818 777 856', 'https://wa.me/8801818777856', FaWhatsapp, '#22C55E'],
+  ['Location', 'Dhaka, Bangladesh', null, MdLocationOn, '#22C55E'],
 ];
 
 const ELSEWHERE = [
   ['GitHub', 'https://github.com/hakimcolor1', FaGithub, '#FFFFFF'],
-  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', FaLinkedin, '#0A66C2'],
-  ['Facebook', 'https://www.facebook.com/hakimcolorofficial', FaFacebook, '#1877F2'],
+  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', FaLinkedin, '#22C55E'],
+  ['Facebook', 'https://www.facebook.com/hakimcolorofficial', FaFacebook, '#22C55E'],
 ];
 
 const INPUT =
@@ -120,11 +120,11 @@ export default function Contact() {
 
         <div
           className="relative overflow-hidden rounded-2xl border border-line bg-card p-5 sm:p-6 md:p-8"
-          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 40%, rgba(59,130,246,0.08))' }}
+          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 40%, rgba(34,197,94,0.08))' }}
         >
           <span
             className="absolute inset-x-0 top-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, #22C55E, #3B82F6)' }}
+            style={{ background: 'linear-gradient(90deg, #22C55E, #22C55E)' }}
             aria-hidden
           />
           {status === 'sent' ? (
@@ -164,7 +164,7 @@ export default function Contact() {
                   {status === 'sending' ? 'Sending…' : 'Send message'}
                 </button>
                 {status === 'error' && (
-                  <p className="text-sm text-[#e5484d]">
+                  <p className="text-sm text-white">
                     That didn&apos;t go through. Try again, or email me directly
                   </p>
                 )}

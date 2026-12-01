@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { TechIcon } from './tech';
 import { HiPlus } from 'react-icons/hi';
+import { HiOutlineCodeBracket, HiOutlineCircleStack, HiOutlineShoppingBag } from 'react-icons/hi2';
 import { SECTION, SectionHeader, CARD, CARD_HOVER } from './ui';
 
 export default function About() {
@@ -19,16 +20,33 @@ export default function About() {
 /* ── About ─────────────────────────────────────────── */
 function AboutMe() {
   const facts = [
-    ['Name', 'Muhammad Azizul Hakim', null, '#22C55E'],
-    ['Based in', 'Jashore, Khulna, Bangladesh', null, '#22C55E'],
-    ['Experience', '2+ years', null, '#3B82F6'],
-    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com', '#3B82F6'],
+    ['Name', 'Muhammad Azizul Hakim'],
+    ['Based in', 'Jashore, Bangladesh'],
+    ['Experience', '2+ years'],
+    ['Email', 'hakimcolor777@gmail.com', 'mailto:hakimcolor777@gmail.com'],
   ];
   const languages = [
-    ['Bangla', 'Native', 100, '#22C55E'],
-    ['English', 'Professional', 80, '#3B82F6'],
-    ['Hindi', 'Conversational', 55, '#22C55E'],
-    ['Urdu', 'Basic', 30, '#3B82F6'],
+    ['Bangla', 'Native', 100],
+    ['English', 'Professional', 80],
+    ['Hindi', 'Conversational', 55],
+    ['Urdu', 'Basic', 30],
+  ];
+  const focus = [
+    {
+      icon: HiOutlineCodeBracket,
+      title: 'Full stack apps',
+      text: 'React, Next.js, Node.js and Express, with dashboards and multi-role auth',
+    },
+    {
+      icon: HiOutlineCircleStack,
+      title: 'APIs and databases',
+      text: 'REST APIs, JWT and Firebase auth, MongoDB and PostgreSQL design',
+    },
+    {
+      icon: HiOutlineShoppingBag,
+      title: 'WordPress stores',
+      text: 'Elementor and WooCommerce sites for clients who sell online',
+    },
   ];
 
   return (
@@ -36,48 +54,59 @@ function AboutMe() {
       <SectionHeader
         index="01"
         title="About"
-        intro="Code that loads fast, reads clearly and keeps working after launch"
+        intro={
+          <>
+            Code that loads fast, reads clearly and{' '}
+            <span className="text-accent">keeps working after launch</span>
+          </>
+        }
       />
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
-        <div className="max-w-2xl space-y-6 text-lg leading-8 text-fg-2">
-          <p>
-            <span className="text-fg">I&apos;m Muhammad Azizul Hakim, a </span>
-            <span className="text-accent">full stack developer</span>
-            <span className="text-fg">.</span>{' '}
-            I build web applications with JavaScript, TypeScript, React, Next.js, Node.js, Express,
-            MongoDB, PostgreSQL and SQL. Most of my work is REST APIs, JWT and Firebase
-            authentication, and database design.
-          </p>
-          <p>
-            Whether it&apos;s a full-stack app, an API or a marketing site, I care about the same
-            things: it loads fast, it&apos;s easy to maintain, and it keeps working after launch. I
-            also build WordPress sites with Elementor and WooCommerce for clients who want to sell
-            online.
-          </p>
-          <p>
-            I like clean code, I&apos;m always learning, and I work best with people who
-            communicate clearly. Search <span className="text-accent">&ldquo;hakimcolor&rdquo;</span> on any platform and you&apos;ll
-            find me.
-          </p>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
+        {/* Story + what I do */}
+        <div className="flex flex-col gap-6">
+          <div className={`${CARD} p-6 md:p-8`}>
+            <p className="text-xl leading-9 text-white md:text-2xl md:leading-10">
+              I&apos;m Muhammad Azizul Hakim, a{' '}
+              <span className="text-accent">full stack developer</span> who builds web apps that
+              are fast, easy to maintain and keep working after launch.
+            </p>
+            <div className="mt-6 space-y-4 leading-8 text-fg-2">
+              <p>
+                I work with JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB,
+                PostgreSQL and SQL. Whether it&apos;s a full-stack app, an API or a marketing site,
+                I care about speed, clean code and the details people notice.
+              </p>
+              <p>
+                I&apos;m always learning, and I work best with people who communicate clearly.
+                Search <span className="text-accent">&ldquo;hakimcolor&rdquo;</span> on any
+                platform and you&apos;ll find me.
+              </p>
+            </div>
+          </div>
+
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {focus.map(({ icon: Icon, title, text }) => (
+              <li key={title} className={`${CARD} ${CARD_HOVER} p-5`}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-fg-2">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div
-          className={`${CARD} ${CARD_HOVER} relative self-start overflow-hidden p-6`}
-          style={{ backgroundImage: 'linear-gradient(160deg, rgba(34,197,94,0.10), transparent 45%, rgba(59,130,246,0.08))' }}
-        >
-          <span
-            className="absolute inset-x-0 top-0 h-0.5"
-            style={{ background: 'linear-gradient(90deg, #22C55E, #3B82F6)' }}
-            aria-hidden
-          />
-          <dl className="divide-y divide-line">
-            {facts.map(([label, value, href, color]) => (
-              <div key={label} className="flex justify-between gap-6 py-3 text-sm first:pt-0">
-                <dt className="flex shrink-0 items-center gap-2 text-fg-3">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden />
-                  {label}
-                </dt>
-                <dd className="min-w-0 truncate text-right text-fg">
+        {/* Facts + languages */}
+        <aside className={`${CARD} relative overflow-hidden p-6 md:p-7`}>
+          <span className="absolute inset-x-0 top-0 h-0.5 bg-accent" aria-hidden />
+          <h3 className="text-sm font-medium text-accent">Quick facts</h3>
+          <dl className="mt-3 divide-y divide-white/[0.08]">
+            {facts.map(([label, value, href]) => (
+              <div key={label} className="flex flex-col gap-1 py-3.5">
+                <dt className="text-xs text-fg-3">{label}</dt>
+                <dd className="break-words text-[15px] text-white">
                   {href ? (
                     <a href={href} className="transition-colors hover:text-accent">
                       {value}
@@ -90,21 +119,21 @@ function AboutMe() {
             ))}
           </dl>
 
-          <h3 className="mb-1 mt-8 text-sm text-fg-2">Languages</h3>
-          <dl className="space-y-4 pt-2">
-            {languages.map(([name, level, pct, color]) => (
+          <h3 className="mt-6 text-sm font-medium text-accent">Languages</h3>
+          <dl className="mt-4 space-y-4">
+            {languages.map(([name, level, pct]) => (
               <div key={name} className="text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-fg">{name}</dt>
-                  <dd style={{ color }}>{level}</dd>
+                  <dt className="text-white">{name}</dt>
+                  <dd className="text-fg-3">{level}</dd>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised" aria-hidden>
-                  <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden>
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
                 </div>
               </div>
             ))}
           </dl>
-        </div>
+        </aside>
       </div>
     </section>
   );
@@ -116,7 +145,7 @@ const SKILLS = [
   {
     title: 'Frontend',
     wide: true,
-    color: '#3B82F6',
+    color: '#22C55E',
     skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'DaisyUI'],
   },
   { title: 'Backend', color: '#22C55E', skills: ['Node.js', 'Express.js', 'Firebase', 'Prisma', 'SQL'] },
@@ -124,10 +153,10 @@ const SKILLS = [
   {
     title: 'Tools',
     wide: true,
-    color: '#3B82F6',
+    color: '#22C55E',
     skills: ['VS Code', 'Git', 'GitHub', 'npm', 'Docker', 'Postman', 'Beekeeper Studio', 'CI/CD'],
   },
-  { title: 'WordPress', color: '#3B82F6', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
+  { title: 'WordPress', color: '#22C55E', skills: ['WordPress', 'Elementor', 'WooCommerce'] },
   { title: 'Payments and hosting', wide: true, color: '#22C55E', skills: ['Stripe', 'SSLCommerz', 'Vercel', 'Netlify'] },
 ]
 
@@ -224,7 +253,7 @@ function Experience() {
     {
       title: 'Full stack web development training',
       place: 'Programming Hero',
-      color: '#3B82F6',
+      color: '#22C55E',
       period: '2024 – 2025',
       bullets: [
         'Intensive full-stack training focused on system architecture and API design',
@@ -260,7 +289,7 @@ function Education() {
     {
       title: 'BBA in Management',
       place: 'National University, Bangladesh',
-      color: '#3B82F6',
+      color: '#22C55E',
       period: '2023 – 2027',
       live: true,
       text: 'Currently studying for a Bachelor of Business Administration in Management.',
@@ -327,7 +356,7 @@ function FAQ() {
                   <span className="flex items-center gap-4">
                     <span
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs tabular-nums"
-                      style={{ color: ['#22C55E', '#3B82F6', '#22C55E', '#3B82F6'][i], backgroundColor: `${['#22C55E', '#3B82F6', '#22C55E', '#3B82F6'][i]}1f` }}
+                      style={{ color: ['#22C55E', '#22C55E', '#22C55E', '#22C55E'][i], backgroundColor: `${['#22C55E', '#22C55E', '#22C55E', '#22C55E'][i]}1f` }}
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>

@@ -14,13 +14,13 @@ import { useLenis } from './useLenis';
 
 /* Official brand colours, kept on request. Quiet tiles, no glow. */
 const SOCIAL_LINKS = [
-  { href: 'https://github.com/hakimcolor1', icon: FaGithub, label: 'GitHub', color: '#ededed' },
-  { href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', icon: FaLinkedin, label: 'LinkedIn', color: '#0A66C2' },
-  { href: 'https://x.com/hakimcolor', icon: FaXTwitter, label: 'X', color: '#ededed' },
-  { href: 'https://www.instagram.com/hakim.color/', icon: FaInstagram, label: 'Instagram', color: '#E4405F' },
-  { href: 'https://www.facebook.com/hakimcolorofficial', icon: FaFacebook, label: 'Facebook', color: '#1877F2' },
-  { href: 'https://wa.me/8801818777856', icon: FaWhatsapp, label: 'WhatsApp', color: '#25D366' },
-  { href: 'mailto:hakimcolor777@gmail.com', icon: MdEmail, label: 'Email', color: '#EA4335', mail: true },
+  { href: 'https://github.com/hakimcolor1', icon: FaGithub, label: 'GitHub', color: '#FFFFFF' },
+  { href: 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', icon: FaLinkedin, label: 'LinkedIn', color: '#22C55E' },
+  { href: 'https://x.com/hakimcolor', icon: FaXTwitter, label: 'X', color: '#FFFFFF' },
+  { href: 'https://www.instagram.com/hakim.color/', icon: FaInstagram, label: 'Instagram', color: '#22C55E' },
+  { href: 'https://www.facebook.com/hakimcolorofficial', icon: FaFacebook, label: 'Facebook', color: '#22C55E' },
+  { href: 'https://wa.me/8801818777856', icon: FaWhatsapp, label: 'WhatsApp', color: '#22C55E' },
+  { href: 'mailto:hakimcolor777@gmail.com', icon: MdEmail, label: 'Email', color: '#22C55E', mail: true },
 ];
 
 export default function Sidebar() {
@@ -45,7 +45,7 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop rail */}
-      <aside className="fixed left-0 top-0 z-40 hidden h-full w-24 flex-col items-center justify-center gap-2 border-r border-white/[0.06] bg-[#07080d]/70 pt-16 backdrop-blur-xl md:flex">
+      <aside className="fixed left-0 top-0 z-40 hidden h-full w-24 flex-col items-center justify-center gap-2 border-r border-white/[0.06] bg-[#070707]/70 pt-16 backdrop-blur-xl md:flex">
         {SOCIAL_LINKS.map(({ href, icon: Icon, label, color, mail }) => (
           <a
             key={label}
@@ -74,7 +74,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.06] bg-[#07080d]/85 backdrop-blur-xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.06] bg-[#070707]/85 backdrop-blur-xl md:hidden">
         <div className="h-0.5 w-full bg-raised">
           <div className="h-full bg-accent" style={{ width: `${percent}%` }} />
         </div>

@@ -1,8 +1,8 @@
 const LINKS = [
   ['GitHub', 'https://github.com/hakimcolor1', '#22C55E'],
-  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', '#3B82F6'],
+  ['LinkedIn', 'https://www.linkedin.com/in/md-azizul-hakim-b646b22a7', '#22C55E'],
   ['X', 'https://x.com/hakimcolor', '#22C55E'],
-  ['Instagram', 'https://www.instagram.com/hakim.color/', '#3B82F6'],
+  ['Instagram', 'https://www.instagram.com/hakim.color/', '#22C55E'],
   ['Facebook', 'https://www.facebook.com/hakimcolorofficial', '#22C55E'],
 ];
 
@@ -16,7 +16,7 @@ export default function Footer() {
     >
       <span
         className="absolute inset-x-0 top-0 h-0.5"
-        style={{ background: 'linear-gradient(90deg, #22C55E, #3B82F6, #22C55E)' }}
+        style={{ background: 'linear-gradient(90deg, #22C55E, #22C55E, #22C55E)' }}
         aria-hidden
       />
       <div className="mx-auto w-[96%] px-2 md:w-[90%] md:px-0">
