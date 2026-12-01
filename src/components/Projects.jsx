@@ -180,15 +180,18 @@ function Tags({ tags }) {
   );
 }
 
-function Links({ project }) {
+function Links({ project, primary = false }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-bg-deep transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-110"
-        style={{ background: '#22C55E' }}
+        className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 ${
+          primary
+            ? 'bg-accent text-black hover:bg-accent-hover'
+            : 'border border-white/15 text-white hover:border-white/30 hover:bg-white/[0.05]'
+        }`}
       >
         Visit site <span aria-hidden>↗&#xFE0E;</span>
       </a>
@@ -213,9 +216,9 @@ export default function Projects() {
   return (
     <section id="projects" className={SECTION}>
       <SectionHeader
-        index="06"
+        index="05"
         title="Projects"
-        intro="Things I've designed, built and shipped. Every one is live, so click through and use it"
+        intro="Selected work, all live and ready to try"
         action={<QuietLink href="https://github.com/hakimcolor1">More on GitHub</QuietLink>}
       />
 
@@ -234,7 +237,7 @@ export default function Projects() {
           <p className="leading-relaxed text-fg-2">{featured.description}</p>
           <Tags tags={featured.tags} />
           <div className="pt-1">
-            <Links project={featured} />
+            <Links project={featured} primary />
           </div>
         </div>
       </article>

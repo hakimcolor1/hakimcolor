@@ -54,7 +54,7 @@ export default function Contact() {
   return (
     <section id="contact" className={SECTION}>
       <SectionHeader
-        index="08"
+        index="07"
         title="Contact"
         intro="Let's talk about your next project"
       />

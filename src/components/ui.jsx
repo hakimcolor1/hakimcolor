@@ -2,11 +2,11 @@
 
 export const CONTAINER = 'mx-auto w-[96%] max-w-[96%] px-2 md:w-[90%] md:max-w-[90%] md:px-0';
 
-export const SECTION = `${CONTAINER} reveal py-16 md:py-20`;
+export const SECTION = `${CONTAINER} reveal py-14 md:py-[72px]`;
 
 export function SectionHeader({ index, title, intro, action }) {
   return (
-    <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+    <div className="mb-8 flex flex-col gap-5 md:mb-12 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
         {index && (
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 font-mono text-xs text-fg-2 backdrop-blur">

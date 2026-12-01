@@ -2,7 +2,13 @@
 import { useState } from 'react';
 import { TechIcon } from './tech';
 import { HiPlus } from 'react-icons/hi';
-import { HiOutlineCodeBracket, HiOutlineCircleStack, HiOutlineShoppingBag } from 'react-icons/hi2';
+import {
+  HiOutlineCodeBracket,
+  HiOutlineCircleStack,
+  HiOutlineShoppingBag,
+  HiOutlineBriefcase,
+  HiOutlineAcademicCap,
+} from 'react-icons/hi2';
 import { SECTION, SectionHeader, CARD, CARD_HOVER } from './ui';
 
 export default function About() {
@@ -10,8 +16,7 @@ export default function About() {
     <>
       <AboutMe />
       <Skills />
-      <Experience />
-      <Education />
+      <Journey />
       <FAQ />
     </>
   );
@@ -207,109 +212,97 @@ function Skills() {
 }
 
 /* ── Experience and Education ──────────────────────── */
-function TimelineRow({ period, live, title, place, color = '#22C55E', children }) {
+/* One timeline column: a vertical line with a dot per entry */
+function Timeline({ heading, icon: Icon, items, id }) {
   return (
-    <div
-      className={`${CARD} ${CARD_HOVER} relative grid gap-3 overflow-hidden p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-8`}
-      style={{ '--c': color }}
-    >
-      <span className="absolute inset-y-6 left-0 w-0.5 rounded-full bg-accent/70" aria-hidden />
-      <p className="self-start md:pt-1">
-        <span
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 font-mono text-xs tabular-nums text-fg-2"
-          
-        >
-          {live && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
-          {period}
+    <div id={id} className={`${CARD} scroll-mt-24 p-6 md:p-8`}>
+      <div className="mb-8 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white">
+          <Icon className="h-5 w-5" aria-hidden />
         </span>
-      </p>
-      <div>
-        <h3 className="text-xl tracking-[-0.01em] text-fg">{title}</h3>
-        <p className="mt-1 text-sm text-fg-3">
-          {place}
-        </p>
-        {children}
+        <h3 className="text-xl font-semibold tracking-[-0.01em] text-white">{heading}</h3>
       </div>
+
+      <ol className="relative space-y-10 border-l border-white/10 pl-7">
+        {items.map(({ title, place, period, live, bullets, text }) => (
+          <li key={title} className="relative">
+            <span
+              className={`absolute -left-[33px] top-1.5 flex h-3 w-3 items-center justify-center rounded-full ring-4 ring-[#0B0B0B] ${
+                live ? 'bg-accent' : 'bg-white/40'
+              }`}
+              aria-hidden
+            />
+            <p className="flex items-center gap-2 font-mono text-xs tabular-nums text-fg-3">
+              {period}
+              {live && <span className="rounded-full border border-accent/30 px-2 py-0.5 text-[10px] text-accent">Current</span>}
+            </p>
+            <h4 className="mt-2 text-lg font-semibold text-white">{title}</h4>
+            <p className="mt-0.5 text-sm text-fg-3">{place}</p>
+            {text && <p className="mt-3 text-[15px] leading-7 text-fg-2">{text}</p>}
+            {bullets && (
+              <ul className="mt-3 space-y-2 text-[15px] leading-7 text-fg-2">
+                {bullets.map((b) => (
+                  <li key={b} className="flex gap-3">
+                    <span className="mt-3 h-1 w-1 shrink-0 rounded-full bg-white/50" aria-hidden />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
-function Experience() {
-  const items = [
-    {
-      title: 'Freelance full stack developer',
-      place: 'Self-employed',
-      color: '#22C55E',
-      period: '2023 – now',
-      live: true,
-      bullets: [
-        'Building responsive full-stack applications with user dashboards and multi-role authentication',
-        'Designing databases for clients with MongoDB, PostgreSQL and NeonDB',
-        'Building WordPress sites with Elementor and WooCommerce, including custom theme work',
-      ],
-    },
-    {
-      title: 'Full stack web development training',
-      place: 'Programming Hero',
-      color: '#22C55E',
-      period: '2024 – 2025',
-      bullets: [
-        'Intensive full-stack training focused on system architecture and API design',
-        'Relational and non-relational databases (PostgreSQL, MongoDB) and deployment pipelines',
-        'Built and deployed projects with React, Node.js, Express, Firebase and JWT',
-      ],
-    },
-  ];
+const EXPERIENCE = [
+  {
+    title: 'Freelance full stack developer',
+    place: 'Self-employed',
+    period: '2023 – now',
+    live: true,
+    bullets: [
+      'Building responsive full-stack applications with user dashboards and multi-role authentication',
+      'Designing databases for clients with MongoDB, PostgreSQL and NeonDB',
+      'Building WordPress sites with Elementor and WooCommerce, including custom theme work',
+    ],
+  },
+  {
+    title: 'Full stack web development training',
+    place: 'Programming Hero',
+    period: '2024 – 2025',
+    bullets: [
+      'Intensive full-stack training focused on system architecture and API design',
+      'Relational and non-relational databases (PostgreSQL, MongoDB) and deployment pipelines',
+      'Built and deployed projects with React, Node.js, Express, Firebase and JWT',
+    ],
+  },
+];
 
+const EDUCATION = [
+  {
+    title: 'BBA in Management',
+    place: 'National University, Bangladesh',
+    period: '2023 – 2027',
+    live: true,
+    text: 'Currently studying for a Bachelor of Business Administration in Management.',
+  },
+  {
+    title: 'Full stack certification',
+    place: 'Programming Hero',
+    period: '2025',
+    text: 'Bootcamp covering MERN stack development and deployment.',
+  },
+];
+
+function Journey() {
   return (
     <section id="experience" className={SECTION}>
-      <SectionHeader index="03" title="Experience" intro="Where I have been building" />
-      <div className="space-y-4">
-        {items.map(({ bullets, ...e }) => (
-          <TimelineRow key={e.title} {...e}>
-            <ul className="mt-4 space-y-2 leading-relaxed text-fg-2">
-              {bullets.map((b) => (
-                <li key={b} className="flex gap-3">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--c)]" aria-hidden />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </TimelineRow>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Education() {
-  const items = [
-    {
-      title: 'BBA in Management',
-      place: 'National University, Bangladesh',
-      color: '#22C55E',
-      period: '2023 – 2027',
-      live: true,
-      text: 'Currently studying for a Bachelor of Business Administration in Management.',
-    },
-    {
-      title: 'Full stack certification',
-      place: 'Programming Hero',
-      color: '#22C55E',
-      period: '2025',
-      text: 'Bootcamp covering MERN stack development and deployment.',
-    },
-  ];
-
-  return (
-    <section id="education" className={SECTION}>
-      <SectionHeader index="04" title="Education" intro="Study alongside the work" />
-      <div className="space-y-4">
-        {items.map(({ text, ...e }) => (
-          <TimelineRow key={e.title} {...e}>
-            <p className="mt-4 leading-relaxed text-fg-2">{text}</p>
-          </TimelineRow>
-        ))}
+      <SectionHeader index="03" title="Experience and education" intro="Where I have been building and learning" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <Timeline heading="Experience" icon={HiOutlineBriefcase} items={EXPERIENCE} />
+        <Timeline id="education" heading="Education" icon={HiOutlineAcademicCap} items={EDUCATION} />
       </div>
     </section>
   );
@@ -340,7 +333,7 @@ function FAQ() {
   return (
     <section id="faq" className={SECTION}>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-start lg:gap-16">
-        <SectionHeader index="05" title="Questions" intro="What clients usually ask before we start" />
+        <SectionHeader index="04" title="Questions" intro="What clients usually ask before we start" />
         <div className="border-b border-line">
           {faqs.map((f, i) => {
             const isOpen = open === i;
